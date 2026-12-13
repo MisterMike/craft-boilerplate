@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  676e5d4b-a660-437e-b155-4f8fcf672fec:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bf537191-3d40-4f39-a5e8-f43aab4c8dd3 # Akzent
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 571ccbbf-f2c4-4887-86c9-c25132033e34
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7e4eeaf5-6f1b-4776-9976-95abacd31071 # Assets mehrere
+            handle: sliderImages
+            instructions: null
+            label: Bilder
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1ca9dbe4-5cd9-4a1b-9ead-c34811273d6a
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: 8a7db3bd-7f31-4d15-add4-34741369623f
+        userCondition: null
+    thumbFieldKey: null
+handle: imageSlider
+hasTitleField: false
+icon: film
+name: Bilder-Slider
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

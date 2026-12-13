@@ -1,0 +1,53 @@
+{#
+ # Inhaltsseite (Structure): Breadcrumbs, Seitenkopf, Inhaltsblöcke und Unterseiten.
+ #}
+
+{% extends '_layouts/base.twig' %}
+
+{# Breadcrumbs aus den Vorfahren, eine Abfrage #}
+{% set breadcrumbItems = [{ label: 'Home'|t, url: siteUrl() }]
+    |merge(entry.ancestors.all()|map(ancestor => { label: ancestor.title, url: ancestor.url }))
+    |merge([{ label: entry.title, url: entry.url }]) %}
+
+{# Unterseiten als Teaser, mit Titelbild in derselben Abfrage #}
+{% set childPages = entry.children.with(['heroImage']).all() %}
+
+{% block hero %}
+    <div class="wrapper wrapper--wide pt-4">
+        {% include '_components/navigation/breadcrumbs/breadcrumbs.twig' with { items: breadcrumbItems } only %}
+    </div>
+
+    {% include '_components/content/hero/hero.twig' with {
+        title: entry.title,
+        text: entry.summary ?: null,
+        image: entry.heroImage.one(),
+    } only %}
+{% endblock %}
+
+{% block content %}
+    {% include '_partials/content-blocks.twig' with { entry: entry } only %}
+
+    {% if childPages is not empty %}
+        <section class="section">
+            <div class="wrapper">
+                {% include '_components/content/teaser/teaser.twig' with {
+                    title: 'More on this topic'|t,
+                    items: childPages|map(child => {
+                        title: child.title,
+                        url: child.url,
+                        text: child.summary,
+                        image: child.heroImage.one(),
+                    }),
+                } only %}
+            </div>
+        </section>
+    {% elseif not entry.contentMatrix.exists() %}
+        <section class="section">
+            <div class="wrapper">
+                {% include '_components/ui/empty-state/empty-state.twig' with {
+                    title: 'This page has no content yet'|t,
+                } only %}
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,47 @@
+{#
+ # Hero – Seitenkopf mit Titel, Einleitung, optionalem Bild und Aktionen.
+ #
+ # @param string      title   Hauptüberschrift (h1)
+ # @param string|null text    Einleitung
+ # @param mixed       image   Asset oder Bilddaten für media/image; wird priorisiert geladen
+ # @param array       actions Liste von Button-Parametern
+ # @param string|null eyebrow Kurzer Text über dem Titel
+ #}
+
+{%- set image = image ?? null -%}
+
+<header {{ attr({ class: ['hero', image ? 'hero--with-image'] }) }}>
+    <div class="wrapper hero__inner">
+        <div class="hero__content stack">
+            {% if eyebrow ?? null %}
+                <p class="hero__eyebrow">{{ eyebrow }}</p>
+            {% endif %}
+
+            <h1 class="hero__title">{{ title }}</h1>
+
+            {% if text ?? null %}
+                <p class="hero__text">{{ text|nl2br }}</p>
+            {% endif %}
+
+            {% if actions ?? [] is not empty %}
+                <div class="cluster">
+                    {% for action in actions %}
+                        {% include '_components/ui/button/button.twig' with action|merge({
+                            variant: action.variant ?? (loop.first ? 'primary' : 'outline'),
+                        }) only %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        {% if image %}
+            <div class="hero__media">
+                {% include '_components/media/image/image.twig' with {
+                    image: image,
+                    profile: 'hero',
+                    priority: true,
+                } only %}
+            </div>
+        {% endif %}
+    </div>
+</header>

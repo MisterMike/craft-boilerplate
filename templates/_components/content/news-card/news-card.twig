@@ -1,0 +1,24 @@
+{#
+ # News-Card – UI-Beispiel für Meldungen mit Datum und Kategorie.
+ # Nutzt die generische Card; Daten werden vor dem Aufruf aufbereitet.
+ #
+ # @param string        title    Titel
+ # @param string|null   url      Ziel der Meldung
+ # @param string|null   text     Anriss
+ # @param DateTime|null date     Publikationsdatum
+ # @param string|null   category Kategorie als Badge
+ # @param mixed         image    Asset oder Bilddaten
+ #}
+
+{%- set date = date ?? null -%}
+
+<div class="news-card">
+    {% include '_components/content/card/card.twig' with {
+        title: title,
+        url: url ?? null,
+        text: text ?? null,
+        image: image ?? null,
+        badge: category ?? null,
+        meta: date ? date|date('long') : null,
+    } only %}
+</div>

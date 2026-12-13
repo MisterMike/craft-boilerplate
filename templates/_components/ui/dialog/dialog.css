@@ -1,0 +1,58 @@
+/* Dialog: zentrierte Fläche mit abgedunkeltem Hintergrund. */
+
+@layer components {
+    .dialog {
+        inline-size: min(100% - 2 * var(--wrapper-gutter), 36rem);
+        max-block-size: min(100dvh - 2 * var(--wrapper-gutter), 48rem);
+        margin: auto;
+        padding: 0;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+        background: var(--color-background);
+        color: var(--color-ink);
+        box-shadow: var(--shadow-overlay);
+    }
+
+    .dialog--lg {
+        inline-size: min(100% - 2 * var(--wrapper-gutter), 60rem);
+    }
+
+    .dialog::backdrop {
+        background: var(--color-overlay);
+    }
+
+    .dialog__header {
+        display: flex;
+        gap: var(--gap-small);
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--gap-small) var(--gap-small) var(--gap-small) var(--gap-medium);
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .dialog__title {
+        font-size: var(--text-h4);
+        line-height: var(--leading-heading);
+    }
+
+    .dialog__body {
+        padding: var(--gap-medium);
+    }
+
+    .dialog__body > * + * {
+        margin-block-start: var(--gap-small);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .dialog[open] {
+            animation: dialog-in var(--duration-normal) var(--ease-standard);
+        }
+    }
+
+    @keyframes dialog-in {
+        from {
+            opacity: 0;
+            transform: translateY(0.5rem);
+        }
+    }
+}

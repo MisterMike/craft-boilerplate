@@ -1,0 +1,22 @@
+{#
+ # Startseite (Single). Ohne Inhaltsblöcke erscheint eine neutrale Einführung,
+ # damit der erste Seitenaufruf ohne Kundendaten sinnvoll ist.
+ #}
+
+{% extends '_layouts/base.twig' %}
+
+{% block hero %}
+    {% include '_components/content/hero/hero.twig' with {
+        title: entry.title,
+        text: entry.summary ?: null,
+        image: entry.heroImage.one(),
+    } only %}
+{% endblock %}
+
+{% block content %}
+    {% if entry.contentMatrix.exists() %}
+        {% include '_partials/content-blocks.twig' with { entry: entry } only %}
+    {% else %}
+        {% include '_partials/first-run.twig' only %}
+    {% endif %}
+{% endblock %}

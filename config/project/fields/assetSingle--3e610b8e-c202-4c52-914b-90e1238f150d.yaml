@@ -1,0 +1,39 @@
+columnSuffix: null
+handle: assetSingle
+instructions: null
+name: 'Asset einzeln'
+searchable: false
+settings:
+  allowSelfRelations: false
+  allowSubfolders: false
+  allowUploads: true
+  allowedKinds: null
+  branchLimit: null
+  defaultPlacement: end
+  defaultUploadLocationSource: 'volume:a971d7a9-0bf4-4e89-b703-37c1c727aea8' # Bilder
+  defaultUploadLocationSubpath: null
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: null
+  previewMode: full
+  restrictFiles: false
+  restrictLocation: false
+  restrictedDefaultUploadSubpath: null
+  restrictedLocationSource: 'volume:a971d7a9-0bf4-4e89-b703-37c1c727aea8' # Bilder
+  restrictedLocationSubpath: null
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  sources:
+    - 'volume:a971d7a9-0bf4-4e89-b703-37c1c727aea8' # Bilder
+    - 'volume:af0eb5dc-9069-448a-9b55-5509ed852cfe' # Dokumente
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: thumbs
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Assets
+warning: null

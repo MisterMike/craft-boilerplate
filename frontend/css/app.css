@@ -1,0 +1,20 @@
+/* Globaler CSS-Einstieg: Layer-Reihenfolge, Tailwind, Tokens und globale Regeln.
+   Komponenten-Styles werden in app.js automatisch eingebunden und liegen im Layer components. */
+
+@layer theme, base, vendors, layout, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@import "./theme.css";
+@import "./base/base.css";
+@import "./base/typography.css";
+@import "./base/forms.css";
+@import "./layout/primitives.css";
+@import "./utilities/utilities.css";
+
+/* Quellen für Utility-Klassen: Templates und Skripte, ohne Styleguide-Demo */
+@source "../../templates";
+@source "../js";
+@source not "../../templates/_styleguide";

@@ -1,0 +1,45 @@
+{#
+ # Radiogruppe – native Radiobuttons in einem Fieldset.
+ # Nutzt die Stile von forms/checkbox (.choice) und forms/fieldset.
+ #
+ # @param string      name     Feldname
+ # @param string      legend   Beschriftung der Gruppe
+ # @param array       options  Liste von { value, label, disabled? }
+ # @param string|null id       Eindeutiges Präfix (Standard: aus dem Namen erzeugt)
+ # @param string|null value    Ausgewählter Wert
+ # @param string|null help     Hilfetext
+ # @param string|null error    Fehlermeldung
+ # @param bool        required
+ #}
+
+{%- set id = id ?? 'field-' ~ name|kebab ~ '-' ~ random() -%}
+{%- set describedBy = [(help ?? null) ? id ~ '-help', (error ?? null) ? id ~ '-error']|filter|join(' ') -%}
+
+{% embed '_components/forms/fieldset/fieldset.twig' with {
+    id: id,
+    legend: legend,
+    help: help ?? null,
+    error: error ?? null,
+    required: required ?? false,
+    describedBy: describedBy,
+    name: name,
+    options: options ?? [],
+    value: value ?? null,
+} only %}
+    {% block content %}
+        {% for option in options %}
+            <div class="choice">
+                <input {{ attr({
+                    id: id ~ '-' ~ loop.index,
+                    type: 'radio',
+                    name: name,
+                    value: option.value,
+                    checked: option.value == value,
+                    required: required,
+                    disabled: option.disabled ?? false,
+                }) }}>
+                <label for="{{ id }}-{{ loop.index }}">{{ option.label }}</label>
+            </div>
+        {% endfor %}
+    {% endblock %}
+{% endembed %}

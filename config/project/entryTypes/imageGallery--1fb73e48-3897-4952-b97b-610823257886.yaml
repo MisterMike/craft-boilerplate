@@ -1,0 +1,43 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  8874f026-c9c1-4ad3-8cb0-bc3f588f74e8:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7e4eeaf5-6f1b-4776-9976-95abacd31071 # Assets mehrere
+            handle: galleryImages
+            instructions: null
+            label: Bilder
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c7f20a3e-6b82-4d09-bd8d-18ae6f2a628f
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: c23b1073-792c-438e-8194-45cb0366a173
+        userCondition: null
+    thumbFieldKey: null
+handle: imageGallery
+hasTitleField: false
+icon: images
+name: Bildergalerie
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

@@ -1,0 +1,69 @@
+columnSuffix: null
+handle: akzent
+instructions: null
+name: Akzent
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Neutral
+        -
+          - value
+          - neutral
+        -
+          - default
+          - '1'
+        -
+          - icon
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Dezent hinterlegt'
+        -
+          - value
+          - subtle
+        -
+          - default
+          - ''
+        -
+          - icon
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Betont
+        -
+          - value
+          - strong
+        -
+          - default
+          - ''
+        -
+          - icon
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Markenfarbe
+        -
+          - value
+          - brand
+        -
+          - default
+          - ''
+        -
+          - icon
+          - ''
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: null

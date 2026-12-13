@@ -1,0 +1,43 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  b56a631e-8a19-4e76-ab40-8a5d00700073:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7e4eeaf5-6f1b-4776-9976-95abacd31071 # Assets mehrere
+            handle: downloadItems
+            instructions: null
+            label: Dateien
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e63e87e0-36b3-4b4f-a181-52e6f70d45c8
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: 4b7dc856-b7c0-4063-879c-a8c5cd81b544
+        userCondition: null
+    thumbFieldKey: null
+handle: downloads
+hasTitleField: false
+icon: download
+name: Downloads
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

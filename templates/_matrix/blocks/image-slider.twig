@@ -1,0 +1,11 @@
+{#
+ # Adapter Bilder-Slider: sliderImages; Nicht-Bilder werden ignoriert.
+ #
+ # @param Entry block Matrix-Eintrag vom Typ imageSlider
+ #}
+
+<div class="wrapper">
+    {% include '_components/media/slider/slider.twig' with {
+        images: block.sliderImages.all()|filter(asset => asset.kind == 'image'),
+    } only %}
+</div>

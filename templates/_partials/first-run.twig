@@ -1,0 +1,22 @@
+{#
+ # Hinweis für neue Installationen, solange die Startseite keine Inhalte hat.
+ # Links zum Control Panel und Styleguide erscheinen nur in der Entwicklungsumgebung.
+ #}
+
+{%- set isDev = craft.app.config.env == 'dev' -%}
+
+<section class="section">
+    <div class="wrapper">
+        {% include '_components/ui/empty-state/empty-state.twig' with {
+            title: 'This page has no content yet'|t,
+            text: 'Add content blocks to the homepage in the control panel.'|t,
+            action: isDev ? { label: 'Open control panel'|t, url: cpUrl('entries/homepage') } : null,
+        } only %}
+
+        {% if isDev %}
+            <p class="mt-6 text-center">
+                <a href="{{ url('styleguide') }}">{{ 'Open the styleguide'|t }}</a>
+            </p>
+        {% endif %}
+    </div>
+</section>

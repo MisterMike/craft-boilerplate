@@ -1,0 +1,15 @@
+{#
+ # Adapter Text: optionaler Titel (headline) und Rich Text.
+ #
+ # @param Entry block Matrix-Eintrag vom Typ text
+ #}
+
+<div class="wrapper">
+    <div class="measure stack">
+        {% if block.headline ?? null %}
+            <h2>{{ block.headline }}</h2>
+        {% endif %}
+
+        {% include '_components/content/rich-text/rich-text.twig' with { html: block.richText ?? null } only %}
+    </div>
+</div>

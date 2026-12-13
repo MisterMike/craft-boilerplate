@@ -1,0 +1,25 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 3b40c83f-be9e-44b7-9cb0-b4a423a20c4d # Seite
+handle: pages
+maxAuthors: 1
+minAuthors: 1
+name: Seiten
+previewTargets:
+  -
+    label: Seite
+    refresh: true
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  eb027733-4a31-486a-b08e-21443b9cd9ec: # $CRAFT_SITE_NAME
+    enabledByDefault: true
+    hasUrls: true
+    template: _entries/page
+    uriFormat: '{parent.uri}/{slug}'
+structure:
+  maxLevels: 3
+  uid: deadc968-1b25-4287-9210-97e08c084bd3
+type: structure

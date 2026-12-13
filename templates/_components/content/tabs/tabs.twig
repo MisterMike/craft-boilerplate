@@ -1,0 +1,39 @@
+{#
+ # Tabs – Registerkarten nach ARIA-Muster mit Pfeiltasten, Pos1 und Ende.
+ # Ohne JavaScript werden alle Inhalte untereinander angezeigt.
+ #
+ # @param string id    Eindeutiges Präfix pro Seite
+ # @param string label Zugänglicher Name der Tab-Liste
+ # @param array  items Liste von { title, content }; content darf HTML enthalten
+ #}
+
+<div class="tabs" x-data="tabs">
+    <div class="tabs__list" role="tablist" aria-label="{{ label }}" x-cloak x-on:keydown="onKeydown($event)">
+        {% for item in items %}
+            <button
+                type="button"
+                role="tab"
+                class="tabs__tab"
+                id="{{ id }}-tab-{{ loop.index }}"
+                aria-controls="{{ id }}-panel-{{ loop.index }}"
+                x-bind:aria-selected="(active === {{ loop.index0 }}).toString()"
+                x-bind:tabindex="active === {{ loop.index0 }} ? 0 : -1"
+                x-on:click="select({{ loop.index0 }})"
+            >{{ item.title }}</button>
+        {% endfor %}
+    </div>
+
+    {% for item in items %}
+        <section
+            role="tabpanel"
+            class="tabs__panel"
+            id="{{ id }}-panel-{{ loop.index }}"
+            aria-labelledby="{{ id }}-tab-{{ loop.index }}"
+            tabindex="0"
+            x-bind:hidden="active !== {{ loop.index0 }}"
+        >
+            <h3 class="tabs__fallback-title">{{ item.title }}</h3>
+            {{ item.content|raw }}
+        </section>
+    {% endfor %}
+</div>

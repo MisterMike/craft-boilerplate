@@ -1,0 +1,105 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  c7a4ebd9-ee82-439d-ac15-078f6f24c68c:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 597f9ed6-6e5e-4592-a64b-591d22c98d39
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: fc924cd3-242b-49e8-94b4-530f9d2cc109 # Text mehrzeilig
+            handle: summary
+            instructions: 'Erscheint im Seitenkopf, in Teasern und als Meta-Beschreibung.'
+            label: Kurzbeschreibung
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 20d67b9a-fbf2-4eed-aff2-f2eba8b0c857
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3e610b8e-c202-4c52-914b-90e1238f150d # Asset einzeln
+            handle: heroImage
+            instructions: 'Wird im Seitenkopf und in Teasern verwendet.'
+            label: Titelbild
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 08a6e3ef-91c2-4fbc-beb5-b67a1e89dba0
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e79478c1-031b-4fe9-998b-5bb46f59c44d # Inhaltsblöcke
+            handle: null
+            instructions: null
+            label: Inhalt
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: fcbdfbe6-86f3-4d51-88d6-04ab33cff4fb
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: 50baeafc-5e89-4bea-99b0-3fe7a9b9eb78
+        userCondition: null
+    thumbFieldKey: null
+handle: homepage
+hasTitleField: true
+icon: house
+name: Startseite
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

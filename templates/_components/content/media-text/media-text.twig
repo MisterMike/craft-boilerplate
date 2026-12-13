@@ -1,0 +1,21 @@
+{#
+ # Text und Bild – zweispaltige Darstellung auf Basis des Split-Layouts.
+ #
+ # @param mixed       image   Asset oder Bilddaten; ohne Bild nur Text
+ # @param string|null html    Inhalt aus dem Rich-Text-Feld
+ # @param bool        reverse Bild rechts statt links
+ #}
+
+{%- set image = image ?? null -%}
+
+<div {{ attr({ class: ['split', 'media-text', (reverse ?? false) ? 'split--reverse'] }) }}>
+    <div class="split__inner">
+        {% if image %}
+            <div class="media-text__media">
+                {% include '_components/media/image/image.twig' with { image: image, profile: 'content' } only %}
+            </div>
+        {% endif %}
+
+        {% include '_components/content/rich-text/rich-text.twig' with { html: html ?? null } only %}
+    </div>
+</div>

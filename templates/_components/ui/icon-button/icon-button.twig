@@ -1,0 +1,33 @@
+{#
+ # Icon-Button – Button nur mit Icon und unsichtbarem, zugänglichem Namen.
+ #
+ # @param string      icon       Icon-Name aus templates/_icons
+ # @param string      label      Zugänglicher Name (Pflicht)
+ # @param string      variant    outline | ghost | primary (Standard: ghost)
+ # @param string      size       md | sm (Standard: md)
+ # @param string|null url        Mit URL entsteht ein Link, ausser bei disabled
+ # @param bool        disabled
+ # @param array       attributes Zusätzliche HTML-Attribute
+ #}
+
+{%- set classes = [
+    'icon-button',
+    'icon-button--' ~ (variant ?? 'ghost'),
+    (size ?? 'md') == 'sm' ? 'icon-button--sm',
+] -%}
+
+{%- set content -%}
+    {% include '_components/ui/icon/icon.twig' with { name: icon } only %}
+    <span class="sr-only">{{ label }}</span>
+{%- endset -%}
+
+{#- Deaktivierte Links werden als deaktivierter Button ausgegeben -#}
+{%- if (url ?? null) and not (disabled ?? false) -%}
+    <a {{ attr({ class: classes, href: url }|merge(attributes ?? {})) }}>{{ content }}</a>
+{%- else -%}
+    <button {{ attr({
+        class: classes,
+        type: 'button',
+        disabled: disabled ?? false,
+    }|merge(attributes ?? {})) }}>{{ content }}</button>
+{%- endif -%}

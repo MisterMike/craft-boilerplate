@@ -1,0 +1,30 @@
+{#
+ # Tooltip – kurzer ergänzender Text bei Hover und Fokus. Die Blase bleibt beim
+ # Überfahren sichtbar und lässt sich mit Esc schliessen (WCAG 1.4.13).
+ # Nur für ergänzende Hinweise verwenden, nicht für unverzichtbare Informationen.
+ #
+ # @param string      id    Eindeutige ID pro Seite
+ # @param string      text  Tooltip-Text
+ # @param string|null label Sichtbarer Text des Auslösers; ohne Label ein Info-Icon
+ #}
+
+{%- set tooltipId = id ~ '-tooltip' -%}
+
+<span
+    class="tooltip"
+    x-data="tooltip"
+    x-bind:data-dismissed="dismissed"
+    x-on:keydown.escape.window="dismiss()"
+    x-on:mouseleave="reset()"
+    x-on:focusout="reset()"
+>
+    <button type="button" class="tooltip__trigger" aria-describedby="{{ tooltipId }}">
+        {%- if label ?? null -%}
+            {{ label }}
+        {%- else -%}
+            {% include '_components/ui/icon/icon.twig' with { name: 'info' } only %}
+            <span class="sr-only">{{ 'More information'|t }}</span>
+        {%- endif -%}
+    </button>
+    <span id="{{ tooltipId }}" role="tooltip" class="tooltip__bubble">{{ text }}</span>
+</span>

@@ -1,0 +1,51 @@
+/* Badge: kompakte Kennzeichnung mit semantischen Farben. */
+
+@layer components {
+    .badge {
+        --badge-bg: var(--color-surface);
+        --badge-text: var(--color-ink);
+        --badge-border: var(--color-border);
+
+        display: inline-flex;
+        align-items: center;
+        padding: 0.15em 0.6em;
+        border: 1px solid var(--badge-border);
+        border-radius: 999px;
+        background: var(--badge-bg);
+        color: var(--badge-text);
+        font-size: var(--text-small);
+        font-weight: var(--font-weight-semibold);
+        line-height: 1.5;
+        white-space: nowrap;
+    }
+
+    .badge--primary {
+        --badge-bg: var(--color-surface-strong);
+        --badge-text: var(--color-link);
+        --badge-border: transparent;
+    }
+
+    .badge--info {
+        --badge-bg: color-mix(in oklch, var(--color-info) 15%, var(--color-surface));
+        --badge-text: var(--color-info);
+        --badge-border: color-mix(in oklch, var(--color-info) 45%, transparent);
+    }
+
+    .badge--success {
+        --badge-bg: color-mix(in oklch, var(--color-success) 15%, var(--color-surface));
+        --badge-text: var(--color-success);
+        --badge-border: color-mix(in oklch, var(--color-success) 45%, transparent);
+    }
+
+    .badge--warning {
+        --badge-bg: color-mix(in oklch, var(--color-warning) 15%, var(--color-surface));
+        --badge-text: var(--color-warning);
+        --badge-border: color-mix(in oklch, var(--color-warning) 45%, transparent);
+    }
+
+    .badge--danger {
+        --badge-bg: color-mix(in oklch, var(--color-danger) 15%, var(--color-surface));
+        --badge-text: var(--color-danger);
+        --badge-border: color-mix(in oklch, var(--color-danger) 45%, transparent);
+    }
+}

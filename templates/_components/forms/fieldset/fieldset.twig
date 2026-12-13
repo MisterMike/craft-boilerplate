@@ -1,0 +1,37 @@
+{#
+ # Fieldset – gruppiert zusammengehörige Felder mit Legende, Hilfe und Fehler.
+ # Inhalt über den Block "content" per embed.
+ #
+ # @param string      id          Eindeutige ID
+ # @param string      legend      Beschriftung der Gruppe
+ # @param string|null help        Hilfetext
+ # @param string|null error       Fehlermeldung
+ # @param bool        required    Kennzeichnet die Gruppe als Pflicht
+ # @param string|null describedBy IDs für aria-describedby
+ #}
+
+{%- set error = error ?? null -%}
+
+<fieldset {{ attr({
+    class: ['fieldset', error ? 'fieldset--invalid'],
+    'aria-describedby': (describedBy ?? '') ?: null,
+}) }}>
+    <legend class="fieldset__legend">
+        {{ legend }}
+        {%- if required ?? false -%}
+            <span class="field__required" aria-hidden="true"> *</span>
+        {%- endif -%}
+    </legend>
+
+    {% if help ?? null %}
+        <p class="field__help" id="{{ id }}-help">{{ help }}</p>
+    {% endif %}
+
+    <div class="fieldset__content">
+        {% block content %}{% endblock %}
+    </div>
+
+    {% if error %}
+        <p class="field__error" id="{{ id }}-error">{{ error }}</p>
+    {% endif %}
+</fieldset>

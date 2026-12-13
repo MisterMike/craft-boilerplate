@@ -1,0 +1,40 @@
+# Umgebung und Zugangsdaten
+/.env
+/.env.*
+!/.env.example
+/auth.json
+/.npmrc
+
+# Lizenzschlüssel erzeugt Craft pro Installation; er bleibt auf dem Server und
+# wird nicht deployt (siehe docs/DEPLOYMENT.md, deployment-exclude-list.txt)
+/config/license.key
+
+# Abhängigkeiten
+/vendor/
+/node_modules/
+
+# Build und Laufzeit
+/web/dist/
+/web/cpresources/*
+!/web/cpresources/.gitignore
+/web/uploads/
+/storage/*
+!/storage/.gitkeep
+
+# Tests
+/test-results/
+/playwright-report/
+/tests/e2e/.auth/
+/coverage/
+
+# Referenzmaterial aus Fremdprojekten (enthält Lizenzschlüssel)
+/docs/project.zip
+
+# Editor und System
+.DS_Store
+/.idea/
+/.vscode/*
+!/.vscode/extensions.json
+*.log
+.eslintcache
+.stylelintcache

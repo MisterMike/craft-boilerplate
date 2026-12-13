@@ -1,0 +1,76 @@
+{#
+ # Styleguide: Bild, Figure, Video, Galerie und Slider mit lokalen Beispielbildern.
+ # Transforms, srcset und Formate mit echten Craft-Assets prüft der Integrationstest
+ # (siehe tests/e2e/matrix.spec.js).
+ #
+ # @param array samples Beispieldaten
+ #}
+
+{% set context = { samples: samples } %}
+
+{% set code %}{% verbatim %}
+<div class="grid gap-6 md:grid-cols-3">
+    {% include '_components/media/image/image.twig' with { image: samples.images[0], profile: 'card' } only %}
+    {% include '_components/media/image/image.twig' with { image: samples.images[1], profile: 'gallery' } only %}
+    {% include '_components/media/image/image.twig' with { image: samples.images[2], profile: 'full', decorative: true } only %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with {
+    title: 'Bild',
+    description: 'Statische Bilder erhalten Seitenverhältnis und Lazy Loading; Craft-Assets zusätzlich Transforms, srcset, Focal Point und moderne Formate. Das dritte Bild ist dekorativ (leerer Alt-Text).',
+    code: code,
+    context: context,
+} only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/media/figure/figure.twig' with {
+    image: samples.images[0],
+    caption: 'Bildlegende mit Quellenangabe',
+    narrow: true,
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Figure', code: code, context: context } only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/media/video/video.twig' with {
+    title: 'Beispielvideo',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ',
+    watchUrl: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+    provider: 'YouTube',
+    poster: samples.images[2].url,
+    caption: 'Die Einbettung lädt erst nach dem Klick.',
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with {
+    title: 'Video',
+    context: context,
+    description: 'Zwei-Klick-Lösung: Erst nach dem Klick werden Daten an YouTube übertragen. Für eigene Dateien den Parameter src verwenden.',
+    code: code,
+} only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/media/gallery/gallery.twig' with {
+    id: 'sg-gallery',
+    title: 'Beispielgalerie',
+    images: samples.images,
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with {
+    title: 'Galerie',
+    description: 'Grossansicht im nativen Dialog; Pfeiltasten wechseln, Esc schliesst.',
+    code: code,
+    context: context,
+} only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/media/slider/slider.twig' with {
+    title: 'Beispiel-Slider',
+    images: samples.images,
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with {
+    title: 'Slider',
+    description: 'Scroll-Snap ohne Bibliothek und ohne automatische Rotation.',
+    code: code,
+    context: context,
+} only %}

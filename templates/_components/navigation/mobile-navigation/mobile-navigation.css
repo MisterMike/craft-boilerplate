@@ -1,0 +1,89 @@
+/* Mobile Navigation: Offcanvas von rechts, nur unterhalb grosser Bildschirme. */
+
+@layer components {
+    @media (width >= 64rem) {
+        .mobile-navigation {
+            display: none;
+        }
+    }
+
+    .mobile-navigation__panel {
+        inline-size: min(100%, 22rem);
+        max-inline-size: 100%;
+        block-size: 100dvh;
+        max-block-size: none;
+        margin: 0 0 0 auto;
+        padding: var(--gap-small) var(--gap-medium) var(--gap-large);
+        border: 0;
+        border-inline-start: 1px solid var(--color-border);
+        background: var(--color-background);
+        color: var(--color-ink);
+        box-shadow: var(--shadow-overlay);
+    }
+
+    .mobile-navigation__panel::backdrop {
+        background: var(--color-overlay);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .mobile-navigation__panel[open] {
+            animation: offcanvas-in var(--duration-normal) var(--ease-standard);
+        }
+    }
+
+    .mobile-navigation__header {
+        display: flex;
+        gap: var(--gap-small);
+        align-items: center;
+        justify-content: space-between;
+        margin-block-end: var(--gap-medium);
+    }
+
+    .mobile-navigation__list,
+    .mobile-navigation__sublist {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .mobile-navigation__list > li {
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .mobile-navigation__sublist {
+        padding-block-end: 0.5rem;
+        padding-inline-start: var(--gap-medium);
+    }
+
+    .mobile-navigation__link {
+        display: block;
+        padding-block: 0.75rem;
+        color: var(--color-ink);
+        font-size: var(--text-lead);
+        font-weight: var(--font-weight-medium);
+        text-decoration: none;
+    }
+
+    .mobile-navigation__link--child {
+        padding-block: 0.5rem;
+        font-size: var(--text-body);
+    }
+
+    .mobile-navigation__link:is(.is-active, [aria-current="page"]) {
+        color: var(--color-link);
+    }
+
+    .mobile-navigation__panel .language-switcher {
+        margin-block-start: var(--gap-medium);
+    }
+
+    :root.has-open-dialog {
+        overflow: hidden;
+    }
+
+    @keyframes offcanvas-in {
+        from {
+            transform: translateX(100%);
+        }
+    }
+}

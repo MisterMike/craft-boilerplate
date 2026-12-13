@@ -1,0 +1,24 @@
+/* Zitat: grosse Schrift mit Akzentlinie. */
+
+@layer components {
+    .quote {
+        padding-inline-start: var(--gap-medium);
+        border-inline-start: 4px solid var(--color-primary);
+    }
+
+    .quote__text {
+        color: var(--color-heading);
+        font-size: var(--text-h4);
+        line-height: var(--leading-heading);
+    }
+
+    .quote__caption {
+        margin-block-start: 0.5rem;
+        color: var(--color-muted);
+        font-size: var(--text-small);
+    }
+
+    .quote__author {
+        font-weight: var(--font-weight-semibold);
+    }
+}

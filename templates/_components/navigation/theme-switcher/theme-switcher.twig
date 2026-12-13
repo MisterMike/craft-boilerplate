@@ -1,0 +1,33 @@
+{#
+ # Theme-Umschalter – Hell, Dunkel oder System als native Radiogruppe.
+ # Benötigt JavaScript und bleibt bis zur Initialisierung von Alpine verborgen;
+ # ohne JavaScript gilt die Systemeinstellung.
+ #
+ # @param string id Eindeutige ID pro Instanz (Standard: theme-switcher)
+ #}
+
+{%- set id = id ?? 'theme-switcher' -%}
+{%- set options = [
+    { value: 'light', label: 'Light'|t, icon: 'sun' },
+    { value: 'dark', label: 'Dark'|t, icon: 'moon' },
+    { value: 'system', label: 'System'|t, icon: 'monitor' },
+] -%}
+
+<fieldset class="theme-switcher" x-data x-cloak>
+    <legend class="sr-only">{{ 'Color scheme'|t }}</legend>
+
+    {% for option in options %}
+        <label class="theme-switcher__option" title="{{ option.label }}">
+            <input
+                type="radio"
+                class="sr-only"
+                name="{{ id }}"
+                value="{{ option.value }}"
+                x-bind:checked="$store.theme.preference === '{{ option.value }}'"
+                x-on:change="$store.theme.set('{{ option.value }}')"
+            >
+            {% include '_components/ui/icon/icon.twig' with { name: option.icon } only %}
+            <span class="sr-only">{{ option.label }}</span>
+        </label>
+    {% endfor %}
+</fieldset>

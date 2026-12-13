@@ -1,0 +1,24 @@
+{#
+ # Breadcrumbs – Pfad zur aktuellen Seite; der letzte Eintrag ist die aktuelle Seite.
+ #
+ # @param array items Liste von { label, url }
+ #}
+
+{%- set items = items ?? [] -%}
+
+{% if items|length > 1 %}
+    <nav class="breadcrumbs" aria-label="{{ 'Breadcrumb'|t }}">
+        <ol class="breadcrumbs__list" role="list">
+            {% for item in items %}
+                <li class="breadcrumbs__item">
+                    {% if loop.last %}
+                        <span aria-current="page">{{ item.label }}</span>
+                    {% else %}
+                        <a href="{{ item.url }}">{{ item.label }}</a>
+                        {% include '_components/ui/icon/icon.twig' with { name: 'chevron-right', size: 'sm', class: 'breadcrumbs__separator' } only %}
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    </nav>
+{% endif %}

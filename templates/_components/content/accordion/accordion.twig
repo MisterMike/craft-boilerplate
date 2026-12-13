@@ -1,0 +1,28 @@
+{#
+ # Accordion – native <details>-Elemente, ohne JavaScript bedienbar.
+ #
+ # @param array       items     Liste von { title, content, open? }; content darf HTML enthalten
+ # @param string|null name      Gleicher Name schliesst andere Einträge beim Öffnen (exklusiv)
+ # @param string      headingLevel Ebene für die Titel (Standard: h3)
+ #}
+
+{%- set headingTag = headingLevel ?? 'h3' -%}
+
+<div class="accordion">
+    {% for item in items ?? [] %}
+        <details {{ attr({
+            class: 'accordion__item',
+            name: name ?? null,
+            open: item.open ?? false,
+        }) }}>
+            <summary class="accordion__summary">
+                <{{ headingTag }} class="accordion__title">{{ item.title }}</{{ headingTag }}>
+                {% include '_components/ui/icon/icon.twig' with {
+                    name: 'chevron-down',
+                    class: 'accordion__icon',
+                } only %}
+            </summary>
+            <div class="accordion__content">{{ item.content|raw }}</div>
+        </details>
+    {% endfor %}
+</div>

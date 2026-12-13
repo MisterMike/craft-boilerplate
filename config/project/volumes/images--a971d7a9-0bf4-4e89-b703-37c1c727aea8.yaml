@@ -1,0 +1,75 @@
+altTranslationKeyFormat: null
+altTranslationMethod: site
+fieldLayouts:
+  79ab0be1-782d-456f-86de-18bfbddd436d:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AssetTitleField
+            uid: b6feb0a1-0fd1-49e2-b221-f6c18850ce51
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            attribute: alt
+            class: null
+            cols: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            instructions: 'Beschreibt den Bildinhalt für Screenreader. Leer lassen, wenn das Bild rein dekorativ ist.'
+            label: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: true
+            required: false
+            rows: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AltField
+            uid: ee9e8307-9eae-4414-8226-5886828679ff
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: 28171a0b-70e1-4219-97b8-fbdfd7e72886
+        userCondition: null
+    thumbFieldKey: null
+fs: imagesLocal
+handle: images
+name: Bilder
+propagationMethod: custom
+sortOrder: 1
+subpath: ''
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+transformFs: ''
+transformSubpath: _transforms

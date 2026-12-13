@@ -1,0 +1,23 @@
+/* Eigene Varianten und Utilities, die Tailwind nicht mitbringt. */
+
+/* dark: folgt dem gewählten Theme, ohne JavaScript der Systemeinstellung */
+
+/* Tailwind setzt den Scoping-Root für & in @custom-variant selbst ein */
+/* stylelint-disable nesting-selector-no-missing-scoping-root */
+@custom-variant dark {
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+        @slot;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+            @slot;
+        }
+    }
+}
+/* stylelint-enable nesting-selector-no-missing-scoping-root */
+
+/* Tabellarische Ziffern für Zahlen in Listen und Tabellen */
+@utility tabular-figures {
+    font-variant-numeric: tabular-nums;
+}

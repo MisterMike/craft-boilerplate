@@ -1,0 +1,111 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  ec826506-c898-4e8d-98ed-822aa4f63e43:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3e610b8e-c202-4c52-914b-90e1238f150d # Asset einzeln
+            handle: imageAsset
+            instructions: null
+            label: Bild
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a40ea25a-4307-46bd-8ec1-d9a900e806e8
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 84c99c48-daf3-4cee-ab7c-ffe18784796f # Text einzeilig
+            handle: imageCaption
+            instructions: null
+            label: Bildlegende
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 12abb6ff-e6cc-44c1-a1a4-f773ca5d0759
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bf537191-3d40-4f39-a5e8-f43aab4c8dd3 # Akzent
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 06a1e724-7eb7-47b6-874a-181472a27beb
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 432a5199-fe38-497d-b7ab-e4b3a846e366 # Bilddarstellung
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5c41bcaa-2224-4987-a7c3-da0e1d1a4e72
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 97adf3cc-d936-4d3c-8bf2-94adba8f9dc2 # Schalter
+            handle: isNarrow
+            instructions: null
+            label: 'Schmale Darstellung'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 68d6addc-b146-4344-a9a0-e891fda39b1f
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: 4e1f724e-b7a7-49b6-b803-82ac2c769d69
+        userCondition: null
+    thumbFieldKey: null
+handle: image
+hasTitleField: false
+icon: image
+name: Bild
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: '{imageCaption}'
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

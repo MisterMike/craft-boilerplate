@@ -1,0 +1,95 @@
+columnSuffix: null
+handle: contentMatrix
+instructions: null
+name: Inhaltsblöcke
+searchable: false
+settings:
+  createButtonLabel: 'Inhaltsblock hinzufügen'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - e3f76b40-81ca-4aa9-866f-383338a63117 # Bild
+        -
+          - group
+          - Allgemein
+    -
+      __assoc__:
+        -
+          - uid
+          - b79a28c3-afb4-4b97-be3c-b8fe3638b191 # Text
+        -
+          - group
+          - Allgemein
+    -
+      __assoc__:
+        -
+          - uid
+          - 01cacac4-0c77-4e61-b0e8-3cea7f58d8cf # Text und Bild
+        -
+          - group
+          - Allgemein
+    -
+      __assoc__:
+        -
+          - uid
+          - 533d66e1-54f3-4369-aec3-5663b74b3d69 # Call to Action
+        -
+          - group
+          - Allgemein
+    -
+      __assoc__:
+        -
+          - uid
+          - b4fe390a-a600-42d8-b327-e16c11715f15 # Infobox
+        -
+          - group
+          - Allgemein
+    -
+      __assoc__:
+        -
+          - uid
+          - 1fb73e48-3897-4952-b97b-610823257886 # Bildergalerie
+        -
+          - group
+          - Allgemein
+    -
+      __assoc__:
+        -
+          - uid
+          - a391ad21-88d2-4794-b75b-3df1bc1726b8 # Bilder-Slider
+        -
+          - group
+          - Allgemein
+    -
+      __assoc__:
+        -
+          - uid
+          - 861fa049-8154-4bca-adbd-ff56eb1b5d99 # Farbbox
+        -
+          - group
+          - Allgemein
+    -
+      __assoc__:
+        -
+          - uid
+          - de777a3f-04b8-47c0-ace7-fa7b02f9e07e # Downloads
+        -
+          - group
+          - Allgemein
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

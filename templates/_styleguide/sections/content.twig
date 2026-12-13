@@ -1,0 +1,189 @@
+{#
+ # Styleguide: Inhaltskomponenten mit Beispieldaten und Grenzfällen.
+ #
+ # @param array samples Beispieldaten
+ #}
+
+{% set context = { samples: samples } %}
+
+{% set code %}{% verbatim %}
+{% include '_components/content/hero/hero.twig' with {
+    eyebrow: 'Willkommen',
+    title: 'Ein neutraler Seitenkopf',
+    text: 'Kurze Einleitung zur Seite, die das Thema in ein bis zwei Sätzen zusammenfasst.',
+    image: samples.images[0],
+    actions: [{ label: 'Mehr erfahren', url: '#' }, { label: 'Kontakt', url: '#' }],
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Hero mit Bild', code: code, context: context } only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/content/hero/hero.twig' with {
+    title: 'Hero ohne Bild mit einem sehr langen Titel, der über mehrere Zeilen umbricht',
+    text: samples.longText,
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Hero ohne Bild', code: code, context: context } only %}
+
+{% set code %}{% verbatim %}
+<div class="grid gap-6 md:grid-cols-3">
+    {% include '_components/content/card/card.twig' with { title: 'Karte mit Bild', url: '#', text: 'Kurzer Anriss.', image: samples.images[2] } only %}
+    {% include '_components/content/card/card.twig' with { title: 'Karte ohne Bild', url: '#', text: samples.longText, badge: 'Neu' } only %}
+    {% include '_components/content/card/card.twig' with { title: 'Ohne Link und Text' } only %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Card', code: code, context: context } only %}
+
+{% set code %}{% verbatim %}
+<div class="grid gap-6 md:grid-cols-2">
+    {% include '_components/content/news-card/news-card.twig' with {
+        title: 'Neue Öffnungszeiten ab Januar',
+        url: '#',
+        text: 'Ab dem neuen Jahr gelten angepasste Öffnungszeiten.',
+        date: date('2026-12-01'),
+        category: 'Mitteilung',
+        image: samples.images[0],
+    } only %}
+    {% include '_components/content/news-card/news-card.twig' with {
+        title: 'Meldung ohne Bild',
+        url: '#',
+        date: date('2026-11-15'),
+    } only %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with {
+    title: 'News-Card',
+    description: 'UI-Beispiel; im Grundsetup gibt es keine News-Section.',
+    code: code,
+    context: context,
+} only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/content/teaser/teaser.twig' with {
+    title: 'Mehr zum Thema',
+    items: [
+        { title: 'Angebot', url: '#', text: 'Überblick über das Angebot.', image: samples.images[3] },
+        { title: 'Über uns', url: '#', text: 'Team und Geschichte.', image: samples.images[1] },
+        { title: 'Kontakt', url: '#', text: 'So erreichen Sie uns.' },
+    ],
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Teaser', code: code, context: context } only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/content/accordion/accordion.twig' with {
+    name: 'sg-faq',
+    items: [
+        { title: 'Wie lange dauert die Bearbeitung?', content: '<p>In der Regel drei Werktage.</p>', open: true },
+        { title: 'Welche Unterlagen brauche ich?', content: '<ul><li>Ausweis</li><li>Formular</li></ul>' },
+        { title: 'Ein sehr langer Titel, der auf kleinen Bildschirmen umbricht und trotzdem bedienbar bleibt', content: '<p>Inhalt.</p>' },
+    ],
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with {
+    title: 'Accordion',
+    description: 'Native details-Elemente; mit name schliessen sich die anderen Einträge.',
+    code: code,
+} only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/content/tabs/tabs.twig' with {
+    id: 'sg-tabs',
+    label: 'Beispiel-Tabs',
+    items: [
+        { title: 'Übersicht', content: '<p>Inhalt der ersten Registerkarte.</p>' },
+        { title: 'Details', content: '<p>Inhalt der zweiten Registerkarte.</p>' },
+        { title: 'Downloads', content: '<p>Inhalt der dritten Registerkarte.</p>' },
+    ],
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with {
+    title: 'Tabs',
+    description: 'Pfeiltasten wechseln, Pos1 und Ende springen. Ohne JavaScript stehen alle Inhalte untereinander.',
+    code: code,
+} only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/content/quote/quote.twig' with {
+    text: 'Gute Gestaltung ist so wenig Gestaltung wie möglich.',
+    author: 'Dieter Rams',
+    source: 'Designer',
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Zitat', code: code } only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/content/table/table.twig' with {
+    caption: 'Öffnungszeiten',
+    headers: ['Tag', 'Vormittag', 'Nachmittag', 'Bemerkung'],
+    rows: [
+        ['Montag', '08:00–12:00', '13:30–17:00', '–'],
+        ['Dienstag', '08:00–12:00', '13:30–18:30', 'Abendverkauf'],
+        ['Mittwoch', '08:00–12:00', 'geschlossen', 'Nachmittag nur auf Voranmeldung, sehr lange Bemerkung'],
+    ],
+    rowHeaders: true,
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Responsive Tabelle', code: code } only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/content/rich-text/rich-text.twig' with { html: samples.richText, class: 'measure' } only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Rich Text', code: code, context: context } only %}
+
+{% set code %}{% verbatim %}
+<div class="stack">
+    {% include '_components/content/call-to-action/call-to-action.twig' with {
+        headline: 'Bereit für den nächsten Schritt?',
+        text: 'Kurzer Text, der zur Aktion auffordert.',
+        url: '#',
+        buttonText: 'Termin vereinbaren',
+        image: samples.images[1],
+    } only %}
+    {% include '_components/content/call-to-action/call-to-action.twig' with {
+        headline: 'Ohne Bild und ohne Buttontext',
+        url: '#',
+    } only %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Call to Action', code: code, context: context } only %}
+
+{% set code %}{% verbatim %}
+<div class="stack">
+    {% for color in ['neutral', 'primary', 'contrast'] %}
+        {% include '_components/content/colorbox/colorbox.twig' with {
+            color: color,
+            html: '<h3>Farbbox ' ~ color ~ '</h3><p>Inhalt mit <a href="#">Link</a>.</p>',
+            iconSvg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>',
+        } only %}
+    {% endfor %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Farbbox', code: code } only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/content/download-list/download-list.twig' with {
+    title: 'Unterlagen',
+    items: [
+        { title: 'Merkblatt Anmeldung', url: '#', extension: 'pdf', size: 245760 },
+        { title: 'Formular mit einem sehr langen Dateinamen für den Umbruchtest', url: '#', extension: 'docx', size: 1048576 },
+        { title: 'Ohne Grösse', url: '#', extension: 'zip', size: null },
+    ],
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Download-Liste', code: code } only %}
+
+{% set code %}{% verbatim %}
+<div class="stack stack--l">
+    {% include '_components/content/media-text/media-text.twig' with {
+        image: samples.images[0],
+        html: '<h3>Text und Bild</h3><p>Bild links, Text rechts.</p>',
+    } only %}
+    {% include '_components/content/media-text/media-text.twig' with {
+        image: samples.images[3],
+        html: '<h3>Umgekehrt</h3><p>Bild rechts.</p>',
+        reverse: true,
+    } only %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Text und Bild', code: code, context: context } only %}

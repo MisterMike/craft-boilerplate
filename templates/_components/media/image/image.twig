@@ -1,0 +1,153 @@
+{#
+ # Bild – zentrale Bildkomponente für Craft-Assets und statische Bilder.
+ #
+ # Erzeugt Transforms mit srcset, sizes, Breite und Höhe, berücksichtigt den
+ # Focal Point, skaliert nie hoch und liefert AVIF oder WebP nur, wenn der Server
+ # sie erzeugen kann. Ausserhalb des ersten Sichtbereichs wird lazy geladen.
+ #
+ # @param Asset|array|null image      Craft-Asset oder { url, width, height, alt } für statische Bilder
+ # @param string           profile    hero | content | card | gallery | thumb | full (Standard: content)
+ # @param string           mode       crop | fit (Standard: aus dem Profil)
+ # @param string|null      ratio      Seitenverhältnis überschreiben, z. B. "4/3"
+ # @param string|null      sizes      sizes-Attribut überschreiben
+ # @param string|null      alt        Alt-Text überschreiben
+ # @param bool             decorative Rein dekorativ: leerer Alt-Text
+ # @param bool             priority   Im ersten Sichtbereich: eager und fetchpriority="high"
+ # @param string|null      class      Klassen für das <img>
+ # @param array            sources    Art Direction: Liste von { media, image, profile?, ratio? }
+ #}
+
+{#- Bildprofile: Breiten, Seitenverhältnis, sizes und Modus -#}
+{%- set profiles = {
+    hero: { widths: [640, 960, 1280, 1600, 2000], ratio: 16 / 10, sizes: '(min-width: 64rem) 50vw, 100vw', mode: 'crop' },
+    content: { widths: [480, 768, 1024, 1440], ratio: 3 / 2, sizes: '(min-width: 76rem) 38rem, (min-width: 44rem) 50vw, 100vw', mode: 'crop' },
+    card: { widths: [360, 540, 720, 960], ratio: 3 / 2, sizes: '(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 100vw', mode: 'crop' },
+    gallery: { widths: [320, 480, 640, 960], ratio: 1, sizes: '(min-width: 64rem) 18rem, (min-width: 40rem) 33vw, 50vw', mode: 'crop' },
+    thumb: { widths: [160, 320], ratio: 1, sizes: '10rem', mode: 'crop' },
+    full: { widths: [640, 1024, 1600, 2400], ratio: null, sizes: '(min-width: 76rem) 76rem, 100vw', mode: 'fit' },
+} -%}
+
+{%- set image = image ?? null -%}
+{%- set profileName = profile ?? 'content' -%}
+{%- set settings = profiles[profileName] ?? profiles.content -%}
+{%- set mode = mode ?? settings.mode -%}
+{%- set priority = priority ?? false -%}
+
+{#- Seitenverhältnis als Zahl; "4/3" oder 1.5 sind möglich -#}
+{%- set ratioValue = settings.ratio -%}
+{%- if ratio ?? null -%}
+    {%- set ratioParts = (ratio ~ '')|split('/') -%}
+    {%- set ratioValue = ratioParts|length == 2 ? ratioParts[0] / ratioParts[1] : ratio -%}
+{%- endif -%}
+{%- if mode == 'fit' and not (ratio ?? null) -%}
+    {%- set ratioValue = null -%}
+{%- endif -%}
+
+{%- set loadingAttributes = {
+    loading: priority ? 'eager' : 'lazy',
+    fetchpriority: priority ? 'high' : null,
+    decoding: priority ? null : 'async',
+} -%}
+
+{%- if image is instance of('craft\\elements\\Asset') -%}
+    {%- set altText = (decorative ?? false) ? '' : (alt ?? image.alt ?? '') -%}
+    {%- set canTransform = image.kind == 'image' and image.extension|lower not in ['svg', 'gif'] -%}
+
+    {%- if canTransform -%}
+        {#- Nur Breiten, die ohne Hochskalierung erreichbar sind; beim Zuschneiden
+            begrenzt auch die Höhe des Originals die mögliche Breite -#}
+        {%- set maxWidth = ratioValue and mode == 'crop'
+            ? min(image.width, (image.height * ratioValue)|round(0, 'floor'))
+            : image.width -%}
+        {%- set widths = settings.widths|filter(width => width <= maxWidth) -%}
+        {%- set widths = widths is empty ? [maxWidth] : widths -%}
+        {#- Craft nutzt beim Zuschneiden automatisch den Focal Point -#}
+        {%- set baseTransform = {
+            mode: mode,
+            width: widths|last,
+            height: ratioValue ? (widths|last / ratioValue)|round : null,
+            quality: 80,
+        }|filter(value => value is not null) -%}
+
+        {#- Moderne Formate nur, wenn der Server sie erzeugen kann -#}
+        {%- set formats = [] -%}
+        {%- if craft.app.images.supportsAvif -%}
+            {%- set formats = formats|merge(['avif']) -%}
+        {%- endif -%}
+        {%- if craft.app.images.supportsWebP -%}
+            {%- set formats = formats|merge(['webp']) -%}
+        {%- endif -%}
+
+        {#- srcset pro Format; "original" behält das Ausgangsformat als Fallback -#}
+        {%- set srcsets = {} -%}
+        {%- for format in ['original']|merge(formats) -%}
+            {%- set candidates = [] -%}
+            {%- for width in widths -%}
+                {%- set transform = baseTransform|merge({
+                    width: width,
+                    height: ratioValue ? (width / ratioValue)|round : null,
+                    format: format != 'original' ? format : null,
+                })|filter(value => value is not null) -%}
+                {%- set candidates = candidates|merge([image.getUrl(transform) ~ ' ' ~ width ~ 'w']) -%}
+            {%- endfor -%}
+            {%- set srcsets = srcsets|merge({ (format): candidates|join(', ') }) -%}
+        {%- endfor -%}
+
+        {%- set imgAttributes = {
+            src: image.getUrl(baseTransform),
+            srcset: srcsets.original,
+            sizes: sizes ?? settings.sizes,
+            width: image.getWidth(baseTransform),
+            height: image.getHeight(baseTransform),
+            alt: altText,
+            class: class ?? null,
+            style: image.hasFocalPoint
+                ? 'object-position: ' ~ (image.focalPoint.x * 100)|round ~ '% ' ~ (image.focalPoint.y * 100)|round ~ '%'
+                : null,
+        }|merge(loadingAttributes) -%}
+
+        <picture>
+            {#- Art Direction: alternative Bilder für bestimmte Media Queries -#}
+            {%- for source in sources ?? [] -%}
+                {%- set sourceSettings = profiles[source.profile ?? profileName] ?? settings -%}
+                {%- set sourceWidths = sourceSettings.widths|filter(width => width <= source.image.width) -%}
+                {%- set sourceWidths = sourceWidths is empty ? [source.image.width] : sourceWidths -%}
+                {%- set sourceCandidates = [] -%}
+                {%- for width in sourceWidths -%}
+                    {%- set sourceTransform = {
+                        mode: 'crop',
+                        width: width,
+                        height: sourceSettings.ratio ? (width / sourceSettings.ratio)|round : null,
+                    }|filter(value => value is not null) -%}
+                    {%- set sourceCandidates = sourceCandidates|merge([source.image.getUrl(sourceTransform) ~ ' ' ~ width ~ 'w']) -%}
+                {%- endfor -%}
+                <source media="{{ source.media }}" sizes="{{ sourceSettings.sizes }}" srcset="{{ sourceCandidates|join(', ') }}">
+            {%- endfor -%}
+
+            {%- for format in formats -%}
+                <source type="image/{{ format }}" srcset="{{ srcsets[format] }}" sizes="{{ imgAttributes.sizes }}">
+            {%- endfor -%}
+
+            <img {{ attr(imgAttributes) }}>
+        </picture>
+    {%- else -%}
+        {#- SVG, GIF und Nicht-Bilder unverändert ausgeben -#}
+        <img {{ attr({
+            src: image.url,
+            width: image.width ?: null,
+            height: image.height ?: null,
+            alt: altText,
+            class: class ?? null,
+        }|merge(loadingAttributes)) }}>
+    {%- endif -%}
+{%- elseif image.url ?? null -%}
+    {#- Statische Bilder, z. B. Beispieldaten im Styleguide -#}
+    <img {{ attr({
+        src: image.url,
+        width: image.width ?? null,
+        height: image.height ?? null,
+        alt: (decorative ?? false) ? '' : (alt ?? image.alt ?? ''),
+        class: class ?? null,
+        style: ratioValue and mode == 'crop' ? 'aspect-ratio: ' ~ ratioValue ~ '; object-fit: cover' : null,
+    }|merge(loadingAttributes)) }}>
+{%- endif -%}

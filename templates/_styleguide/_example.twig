@@ -1,0 +1,42 @@
+{#
+ # Styleguide-Beispiel: rendert den Twig-Code und zeigt ihn kopierbar an.
+ #
+ # @param string      title       Titel des Beispiels
+ # @param string      code        Twig-Code; wird gerendert und angezeigt
+ # @param string|null description Hinweis zum Beispiel
+ # @param array       context     Variablen für den Code (z. B. samples)
+ #}
+
+{%- set exampleId = 'sg-example-' ~ title|kebab -%}
+{%- set source = (code ~ '')|trim -%}
+
+<article class="sg-example" aria-labelledby="{{ exampleId }}-title">
+    <header class="sg-example__header">
+        <h2 class="sg-example__title" id="{{ exampleId }}-title">{{ title }}</h2>
+        {% include '_components/ui/button/button.twig' with {
+            label: 'Copy code'|t,
+            variant: 'ghost',
+            size: 'sm',
+            icon: 'copy',
+            iconPosition: 'start',
+            attributes: {
+                'data-copy-target': exampleId ~ '-code',
+                'data-copy-success': 'Copied to clipboard'|t,
+                'data-copy-error': 'Copying failed'|t,
+            },
+        } only %}
+    </header>
+
+    {% if description ?? null %}
+        <p class="px-4 pt-3 text-small text-muted">{{ description }}</p>
+    {% endif %}
+
+    <div class="sg-example__preview">
+        {{ craft.app.view.renderString(source, context ?? {})|raw }}
+    </div>
+
+    <details class="sg-example__code">
+        <summary>Twig-Aufruf</summary>
+        <pre><code id="{{ exampleId }}-code">{{ source|e }}</code></pre>
+    </details>
+</article>

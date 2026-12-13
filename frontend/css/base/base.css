@@ -1,0 +1,78 @@
+/* Grundstile für native Elemente: Farben, Links, Fokus und Medien.
+   Schriften und Überschriften stehen in typography.css. */
+
+@layer base {
+    html {
+        font-size: 100%;
+        color: var(--color-ink);
+        background: var(--color-background);
+        text-size-adjust: 100%;
+        -webkit-font-smoothing: antialiased;
+        scroll-padding-top: 5rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html:focus-within {
+            scroll-behavior: smooth;
+        }
+    }
+
+    /* Mindestens Fensterhöhe; main füllt den Rest, damit der Footer bei wenig
+       Inhalt unten bleibt. Lange Wörter umbrechen statt horizontal überlaufen */
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100dvh;
+        overflow-wrap: break-word;
+    }
+
+    body > main {
+        flex: 1 0 auto;
+    }
+
+    :is(p, li, dd, figcaption, blockquote) {
+        hyphens: auto;
+    }
+
+    a {
+        color: var(--color-link);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+    }
+
+    a:hover {
+        text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+        outline: var(--focus-width) solid var(--color-focus);
+        outline-offset: var(--focus-offset);
+    }
+
+    /* Markierung als Tönung, damit sie auch auf Akzentflächen lesbar bleibt */
+    ::selection {
+        background: color-mix(in oklch, var(--color-focus) 25%, transparent);
+    }
+
+    img,
+    svg,
+    video {
+        max-width: 100%;
+        height: auto;
+    }
+
+    hr {
+        border-top: 1px solid var(--color-border);
+    }
+
+    code,
+    kbd,
+    pre {
+        font-family: var(--font-mono);
+        font-size: 0.9em;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}

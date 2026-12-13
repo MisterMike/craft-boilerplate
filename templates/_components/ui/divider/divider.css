@@ -1,0 +1,25 @@
+/* Trenner: feine Linie, optional mit mittiger Beschriftung. */
+
+@layer components {
+    .divider {
+        margin-block: var(--gap-medium);
+        border: 0;
+        border-block-start: 1px solid var(--color-border);
+    }
+
+    .divider--labelled {
+        display: flex;
+        gap: var(--gap-small);
+        align-items: center;
+        border: 0;
+        color: var(--color-muted);
+        font-size: var(--text-small);
+    }
+
+    .divider--labelled::before,
+    .divider--labelled::after {
+        flex: 1;
+        border-block-start: 1px solid var(--color-border);
+        content: "";
+    }
+}

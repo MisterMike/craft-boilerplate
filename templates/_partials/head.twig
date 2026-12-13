@@ -1,0 +1,31 @@
+{#
+ # Gemeinsamer <head>-Inhalt: Meta-Daten, Theme vor dem ersten Paint und Assets.
+ #
+ # @param string      title       Seitentitel ohne Site-Name
+ # @param string|null description Meta-Beschreibung
+ # @param array       alternates  hreflang-Links { lang, url }
+ # @param string      entry       Vite-Einstiegspunkt (Standard: frontend/js/app.js)
+ #}
+
+{%- set siteName = siteName ?? currentSite.name -%}
+{%- set fullTitle = title and title != siteName ? title ~ ' – ' ~ siteName : siteName -%}
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ fullTitle }}</title>
+
+{% if description ?? null %}
+    <meta name="description" content="{{ description|striptags|trim|slice(0, 160) }}">
+{% endif %}
+
+{# Theme vor dem ersten Paint setzen, ohne Render-Blocking durch Netzwerk #}
+<meta name="color-scheme" content="light dark">
+{% include '_partials/theme-init.twig' only %}
+
+{# Sprachvarianten #}
+{% for alternate in alternates ?? [] %}
+    <link rel="alternate" hreflang="{{ alternate.lang }}" href="{{ alternate.url }}">
+{% endfor %}
+
+{# CSS und JS aus dem Vite-Build bzw. vom Dev-Server #}
+{{ craft.vite.script(entry ?? 'frontend/js/app.js', false) }}

@@ -1,0 +1,117 @@
+/* Rich Text: Abstände und Stile für Überschriften, Listen, Links, Tabellen,
+   Bilder, Zitate und eingebettete Medien aus CKEditor. */
+
+@layer components {
+    .rich-text > * + * {
+        margin-block-start: 1em;
+    }
+
+    .rich-text > :is(h2, h3, h4) {
+        margin-block-start: 1.6em;
+    }
+
+    .rich-text > :is(h2, h3, h4) + * {
+        margin-block-start: 0.5em;
+    }
+
+    /* Kein zusätzlicher Abstand am Anfang des Textblocks */
+    .rich-text > :first-child {
+        margin-block-start: 0;
+    }
+
+    .rich-text h2 {
+        font-size: var(--text-h3);
+        line-height: var(--leading-heading);
+    }
+
+    .rich-text h3 {
+        font-size: var(--text-h4);
+        line-height: var(--leading-heading);
+    }
+
+    .rich-text h4 {
+        font-size: var(--text-lead);
+        line-height: var(--leading-body);
+    }
+
+    .rich-text :is(ul, ol) {
+        padding-inline-start: 1.4em;
+    }
+
+    .rich-text ul {
+        list-style: disc;
+    }
+
+    .rich-text ol {
+        list-style: decimal;
+    }
+
+    .rich-text li + li {
+        margin-block-start: 0.35em;
+    }
+
+    .rich-text li::marker {
+        color: var(--color-muted);
+    }
+
+    .rich-text a {
+        overflow-wrap: anywhere;
+    }
+
+    .rich-text strong {
+        font-weight: var(--font-weight-bold);
+    }
+
+    .rich-text blockquote {
+        padding-inline-start: var(--gap-medium);
+        border-inline-start: 4px solid var(--color-primary);
+        color: var(--color-heading);
+        font-size: var(--text-lead);
+    }
+
+    /* Bilder und Tabellen werden von CKEditor in <figure> gesetzt */
+    .rich-text figure.image img {
+        border-radius: var(--radius-card);
+    }
+
+    .rich-text figcaption {
+        margin-block-start: 0.4em;
+        color: var(--color-muted);
+        font-size: var(--text-small);
+    }
+
+    .rich-text figure.table {
+        overflow-x: auto;
+    }
+
+    .rich-text table {
+        inline-size: 100%;
+        border-collapse: collapse;
+        font-size: var(--text-small);
+    }
+
+    .rich-text :is(th, td) {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--color-border);
+        text-align: start;
+        vertical-align: top;
+    }
+
+    .rich-text th {
+        background: var(--color-surface);
+        color: var(--color-heading);
+    }
+
+    /* Eingebettete Medien im Format 16:9 */
+    .rich-text figure.media :is(iframe, video) {
+        inline-size: 100%;
+        aspect-ratio: 16 / 9;
+        block-size: auto;
+        border: 0;
+        border-radius: var(--radius-card);
+    }
+
+    .rich-text hr {
+        margin-block: 2em;
+    }
+}

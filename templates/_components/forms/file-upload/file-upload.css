@@ -1,0 +1,14 @@
+/* Dateiupload: Auswahlfläche mit gestricheltem Rahmen. */
+
+@layer components {
+    .field input[type="file"] {
+        padding: var(--gap-small);
+        border: 1px dashed var(--color-border-strong);
+        border-radius: var(--radius-input);
+        background: var(--color-surface);
+    }
+
+    .field input[type="file"][aria-invalid="true"] {
+        border-color: var(--color-danger);
+    }
+}

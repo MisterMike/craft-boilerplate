@@ -1,0 +1,8 @@
+{#
+ # Badge – kurze Kennzeichnung wie Kategorie oder Status.
+ #
+ # @param string label   Text
+ # @param string variant neutral | primary | info | success | warning | danger (Standard: neutral)
+ #}
+
+<span class="badge badge--{{ variant ?? 'neutral' }}">{{ label }}</span>

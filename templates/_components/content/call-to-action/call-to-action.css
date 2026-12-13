@@ -1,0 +1,38 @@
+/* Call to Action: abgesetzte Fläche, mit Bild ab ausreichender Breite zweispaltig. */
+
+@layer components {
+    .cta {
+        container-type: inline-size;
+        display: grid;
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+        background: var(--color-surface);
+    }
+
+    .cta__body {
+        padding: var(--gap-large) var(--gap-medium);
+    }
+
+    .cta__title {
+        font-size: var(--text-h3);
+        line-height: var(--leading-heading);
+    }
+
+    .cta__text {
+        max-inline-size: 55ch;
+        color: var(--color-muted);
+    }
+
+    .cta__media img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+    }
+
+    @container (min-width: 40rem) {
+        .cta--with-image {
+            grid-template-columns: 2fr 3fr;
+        }
+    }
+}

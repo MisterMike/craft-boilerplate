@@ -1,0 +1,77 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  91059696-0dd9-44c6-bd94-7119050bad4c:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b84afc09-560a-4cdc-972f-2c4a27571cfe # Rich Text
+            handle: boxText
+            instructions: null
+            label: Text
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7a4d9bb9-6e46-4ce9-9f91-1ac126dd2bca
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 43933a8b-75fd-4e86-a268-a2b869362ddf # Icon
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3f0781db-399d-4924-bd39-4dcde9c2d5f9
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 198589dd-93c1-4bb2-bb4a-c0621c6552c7 # Farbbox-Farbe
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e0df7f75-fe43-49ec-aa7a-817a238ce3ed
+            userCondition: null
+            warning: null
+            width: 50
+        name: Inhalt
+        uid: 60fc3928-90a3-4243-949c-eadc2c51e1e9
+        userCondition: null
+    thumbFieldKey: null
+handle: colorbox
+hasTitleField: false
+icon: palette
+name: Farbbox
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

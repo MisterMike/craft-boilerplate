@@ -1,0 +1,7 @@
+{#
+ # Skip-Link – erster fokussierbarer Link, springt zum Hauptinhalt.
+ #
+ # @param string target ID des Ziels ohne # (Standard: main)
+ #}
+
+<a class="skip-link" href="#{{ target ?? 'main' }}">{{ 'Skip to content'|t }}</a>

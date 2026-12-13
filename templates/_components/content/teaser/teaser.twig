@@ -1,0 +1,30 @@
+{#
+ # Teaser – Raster aus Karten, z. B. für Unterseiten.
+ # Die Einträge werden vor dem Aufruf in Card-Parameter umgewandelt.
+ #
+ # @param string|null title Überschrift des Abschnitts
+ # @param array       items Liste von Card-Parametern
+ # @param string      headingLevel Ebene der Abschnittsüberschrift (Standard: h2)
+ #}
+
+{%- set items = items ?? [] -%}
+{%- set headingTag = headingLevel ?? 'h2' -%}
+{%- set headingId = (title ?? null) ? 'teaser-' ~ title|kebab : null -%}
+
+{% if items is not empty %}
+    <section {{ attr({ class: 'teaser stack', 'aria-labelledby': headingId }) }}>
+        {% if headingId %}
+            <{{ headingTag }} id="{{ headingId }}" class="teaser__title">{{ title }}</{{ headingTag }}>
+        {% endif %}
+
+        <ul class="teaser__grid" role="list">
+            {% for item in items %}
+                <li>
+                    {% include '_components/content/card/card.twig' with item|merge({
+                        headingLevel: headingTag == 'h2' ? 'h3' : 'h4',
+                    }) only %}
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}

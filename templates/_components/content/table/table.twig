@@ -1,0 +1,36 @@
+{#
+ # Responsive Tabelle – horizontal scrollbar, mit Beschriftung und Tastaturfokus.
+ #
+ # @param string     caption Tabellenbeschriftung (Pflicht für Barrierefreiheit)
+ # @param array      headers Spaltenüberschriften
+ # @param array      rows    Zeilen als Listen von Zellwerten
+ # @param bool       rowHeaders Erste Spalte als Zeilenüberschrift (Standard: false)
+ #}
+
+{%- set rowHeaders = rowHeaders ?? false -%}
+
+<div class="table-scroll" role="region" aria-label="{{ caption }}" tabindex="0">
+    <table class="table">
+        <caption class="table__caption">{{ caption }}</caption>
+        <thead>
+            <tr>
+                {% for header in headers %}
+                    <th scope="col">{{ header }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+                <tr>
+                    {% for cell in row %}
+                        {% if loop.first and rowHeaders %}
+                            <th scope="row">{{ cell }}</th>
+                        {% else %}
+                            <td>{{ cell }}</td>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

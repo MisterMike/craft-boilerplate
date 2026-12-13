@@ -1,0 +1,36 @@
+{#
+ # Feld-Wrapper – Label, Hilfetext und Fehlermeldung für ein Formularelement.
+ # Wird von input, textarea, select und file-upload per embed genutzt; das
+ # Element selbst steht im Block "control" und verweist per aria-describedby
+ # auf Hilfe- und Fehlertext.
+ #
+ # @param string      id       ID des Elements
+ # @param string      label    Beschriftung
+ # @param string|null help     Hilfetext
+ # @param string|null error    Fehlermeldung
+ # @param bool        required Pflichtfeld, wird im Label gekennzeichnet
+ #}
+
+{%- set error = error ?? null -%}
+
+<div {{ attr({ class: ['field', error ? 'field--invalid'] }) }}>
+    <label class="field__label" for="{{ id }}">
+        {{ label }}
+        {%- if required ?? false -%}
+            <span class="field__required" aria-hidden="true"> *</span>
+        {%- endif -%}
+    </label>
+
+    {% if help ?? null %}
+        <p class="field__help" id="{{ id }}-help">{{ help }}</p>
+    {% endif %}
+
+    {% block control %}{% endblock %}
+
+    {% if error %}
+        <p class="field__error" id="{{ id }}-error">
+            {% include '_components/ui/icon/icon.twig' with { name: 'x-circle', size: 'sm' } only %}
+            {{ error }}
+        </p>
+    {% endif %}
+</div>

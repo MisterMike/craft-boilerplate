@@ -1,0 +1,35 @@
+/* Theme-Umschalter: segmentierte Auswahl mit sichtbarem Fokus. */
+
+@layer components {
+    .theme-switcher {
+        display: inline-flex;
+        gap: 0.15rem;
+        margin: 0;
+        padding: 0.2rem;
+        border: 1px solid var(--color-border);
+        border-radius: 999px;
+    }
+
+    .theme-switcher__option {
+        display: inline-grid;
+        place-items: center;
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+        border-radius: 999px;
+        color: var(--color-muted);
+    }
+
+    .theme-switcher__option:hover {
+        color: var(--color-heading);
+    }
+
+    .theme-switcher__option:has(:checked) {
+        background: var(--color-hover);
+        color: var(--color-heading);
+    }
+
+    .theme-switcher__option:has(:focus-visible) {
+        outline: var(--focus-width) solid var(--color-focus);
+        outline-offset: 1px;
+    }
+}

@@ -1,0 +1,54 @@
+/* Tooltip: Blase oberhalb des Auslösers, sichtbar bei :hover und :focus-within. */
+
+@layer components {
+    .tooltip {
+        position: relative;
+        display: inline-flex;
+    }
+
+    .tooltip__trigger {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 1.5rem;
+        padding: 0 0.15em;
+        border: 0;
+        background: none;
+        color: var(--color-link);
+        text-decoration: underline dotted;
+        text-underline-offset: 0.2em;
+        cursor: help;
+    }
+
+    .tooltip__bubble {
+        position: absolute;
+        inset-block-end: calc(100% + 0.4rem);
+        inset-inline-start: 50%;
+        z-index: var(--z-tooltip);
+        inline-size: max-content;
+        max-inline-size: min(18rem, 80vw);
+        padding: 0.4rem 0.6rem;
+        border-radius: var(--radius-input);
+        background: var(--color-ink);
+        color: var(--color-background);
+        font-size: var(--text-small);
+        line-height: 1.4;
+        display: none;
+        transform: translateX(-50%);
+    }
+
+    /* display statt opacity, damit verborgene Blasen keinen Überlauf erzeugen */
+    .tooltip:is(:hover, :focus-within):not([data-dismissed="true"]) .tooltip__bubble {
+        display: block;
+    }
+}
+
+/* Unsichtbare Brücke, damit die Blase beim Überfahren sichtbar bleibt */
+@layer components {
+    .tooltip__bubble::after {
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline: 0;
+        block-size: 0.5rem;
+        content: "";
+    }
+}

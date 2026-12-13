@@ -1,0 +1,39 @@
+{#
+ # Textarea – mehrzeiliges Eingabefeld mit Label, Hilfe und Fehler.
+ #
+ # @param string      name       Feldname
+ # @param string      label      Beschriftung
+ # @param string|null id         Eindeutige ID (Standard: aus dem Namen erzeugt)
+ # @param string|null value      Wert
+ # @param int         rows       Sichtbare Zeilen (Standard: 5)
+ # @param string|null help       Hilfetext
+ # @param string|null error      Fehlermeldung
+ # @param bool        required
+ # @param bool        disabled
+ # @param array       attributes Zusätzliche Attribute
+ #}
+
+{%- set id = id ?? 'field-' ~ name|kebab ~ '-' ~ random() -%}
+{%- set describedBy = [(help ?? null) ? id ~ '-help', (error ?? null) ? id ~ '-error']|filter|join(' ') -%}
+
+{% embed '_components/forms/field/field.twig' with {
+    id: id,
+    label: label,
+    help: help ?? null,
+    error: error ?? null,
+    required: required ?? false,
+    value: value ?? '',
+    textareaAttributes: {
+        id: id,
+        name: name,
+        rows: rows ?? 5,
+        required: required ?? false,
+        disabled: disabled ?? false,
+        'aria-invalid': (error ?? null) ? 'true' : null,
+        'aria-describedby': describedBy ?: null,
+    }|merge(attributes ?? {}),
+} only %}
+    {% block control %}
+        <textarea {{ attr(textareaAttributes) }}>{{ value }}</textarea>
+    {% endblock %}
+{% endembed %}

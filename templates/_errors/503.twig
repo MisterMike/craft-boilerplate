@@ -1,0 +1,8 @@
+{# Wartungsseite 503: Website vorübergehend nicht verfügbar. #}
+
+{% extends '_layouts/error.twig' %}
+
+{% set statusCode = 503 %}
+{% set errorTitle = 'Maintenance in progress'|t %}
+{% set errorText = 'The website is being updated and will be available again shortly.'|t %}
+{% set showHomeLink = false %}

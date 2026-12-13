@@ -1,0 +1,63 @@
+{#
+ # Video – eigene Videodatei oder Einbettung (YouTube, Vimeo) im Format 16:9.
+ # Einbettungen laden erst nach einem Klick (Datenschutz, keine Drittanfragen beim
+ # Seitenaufruf). Ohne JavaScript führt ein Link zum Video auf der Plattform.
+ #
+ # @param string      title    Zugänglicher Titel (Pflicht)
+ # @param string|null src      URL einer eigenen Videodatei (MP4/WebM)
+ # @param string|null embedUrl Einbettungs-URL, z. B. https://www.youtube-nocookie.com/embed/<id>
+ # @param string|null watchUrl Link zum Video auf der Plattform (Standard: embedUrl)
+ # @param string|null provider Name der Plattform für den Hinweis, z. B. "YouTube"
+ # @param string|null poster   Vorschaubild
+ # @param string|null caption  Legende oder Transkript-Hinweis
+ #}
+
+{%- set embedUrl = embedUrl ?? null -%}
+{%- set poster = poster ?? null -%}
+
+<figure class="video">
+    <div class="video__frame">
+        {% if embedUrl %}
+            <div class="video__embed" x-data="video">
+                <div class="video__consent" x-show="!loaded">
+                    {% if poster %}
+                        <img class="video__poster" src="{{ poster }}" alt="" loading="lazy">
+                    {% endif %}
+                    <div class="video__consent-body">
+                        <button type="button" class="video__play" x-on:click="load()" hidden x-bind:hidden="false">
+                            {% include '_components/ui/icon/icon.twig' with { name: 'play', size: 'lg' } only %}
+                            <span>{{ 'Load video: {title}'|t(params = { title: title }) }}</span>
+                        </button>
+                        <p class="video__notice">
+                            {{ 'Loading the video transfers data to {provider}.'|t(params = { provider: provider ?? 'the provider'|t }) }}
+                            <a href="{{ watchUrl ?? embedUrl }}" target="_blank" rel="noopener">
+                                {{- 'Open video on {provider}'|t(params = { provider: provider ?? 'the provider'|t }) -}}
+                                <span class="sr-only"> {{ '(opens in a new tab)'|t }}</span>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                <template x-if="loaded">
+                    <iframe
+                        src="{{ embedUrl }}"
+                        title="{{ title }}"
+                        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                        x-init="$nextTick(() => $el.focus())"
+                    ></iframe>
+                </template>
+            </div>
+        {% elseif src ?? null %}
+            <video {{ attr({ controls: true, preload: 'metadata', poster: poster, 'aria-label': title }) }}>
+                <source src="{{ src }}">
+                {{ 'Your browser cannot play this video.'|t }}
+                <a href="{{ src }}">{{ 'Download video'|t }}</a>
+            </video>
+        {% endif %}
+    </div>
+
+    {% if caption ?? null %}
+        <figcaption class="video__caption">{{ caption }}</figcaption>
+    {% endif %}
+</figure>

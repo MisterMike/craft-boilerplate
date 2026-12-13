@@ -1,0 +1,38 @@
+{
+    "name": "craft-starter",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Craft CMS 5 Starterkit für Kundenwebsites",
+    "engines": {
+        "node": ">=24.15.0 <25"
+    },
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "lint": "eslint . && stylelint \"frontend/**/*.css\" \"templates/**/*.css\" && node scripts/lint-twig.js",
+        "lint:fix": "eslint . --fix && stylelint \"frontend/**/*.css\" \"templates/**/*.css\" --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "check": "node scripts/check-components.js && node scripts/check-tokens.js && npm run lint && npm run format:check",
+        "analyze": "node scripts/analyze-bundle.js",
+        "component": "node scripts/make-component.js",
+        "test:e2e": "playwright test"
+    },
+    "dependencies": {
+        "alpinejs": "^3.17.6"
+    },
+    "devDependencies": {
+        "@axe-core/playwright": "^4.14.1",
+        "@eslint/js": "^10.0.1",
+        "@playwright/test": "^1.66.0",
+        "@tailwindcss/vite": "^4.3.5",
+        "eslint": "^10.17.0",
+        "globals": "^17.15.0",
+        "prettier": "^3.10.2",
+        "stylelint": "^18.2.0",
+        "stylelint-config-standard": "^41.1.0",
+        "tailwindcss": "^4.3.5",
+        "vite": "^8.4.2"
+    }
+}

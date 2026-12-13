@@ -1,0 +1,81 @@
+dateModified: 1797069680
+email:
+  fromEmail: $CRAFT_MAIL_FROM_EMAIL
+  fromName: $CRAFT_SYSTEM_NAME
+  transportType: craft\mail\transportadapters\Sendmail
+fs:
+  documentsLocal:
+    hasUrls: true
+    name: 'Dokumente (lokal)'
+    settings:
+      path: '@webroot/uploads/documents'
+    type: craft\fs\Local
+    url: '@web/uploads/documents'
+  imagesLocal:
+    hasUrls: true
+    name: 'Bilder (lokal)'
+    settings:
+      path: '@webroot/uploads/images'
+    type: craft\fs\Local
+    url: '@web/uploads/images'
+meta:
+  __names__:
+    01cacac4-0c77-4e61-b0e8-3cea7f58d8cf: 'Text und Bild' # Text und Bild
+    1fb73e48-3897-4952-b97b-610823257886: Bildergalerie # Bildergalerie
+    3b40c83f-be9e-44b7-9cb0-b4a423a20c4d: Seite # Seite
+    3e610b8e-c202-4c52-914b-90e1238f150d: 'Asset einzeln' # Asset einzeln
+    3f84e363-869f-4e36-a160-248a940facfe: Datum # Datum
+    3fb90913-2bc7-480b-8f3e-3d8367cfb0af: 'Datum und Zeit' # Datum und Zeit
+    4d6667c7-0a6e-4db2-8e05-158c49faf69b: Uhrzeit # Uhrzeit
+    6f40c66f-1789-4971-87ea-b7e1c7bbf8a8: Startseite # Startseite
+    7e4eeaf5-6f1b-4776-9976-95abacd31071: 'Assets mehrere' # Assets mehrere
+    15a93129-ff1f-43ef-b653-52d59db9d67e: Website # Website
+    84c99c48-daf3-4cee-ab7c-ffe18784796f: 'Text einzeilig' # Text einzeilig
+    97adf3cc-d936-4d3c-8bf2-94adba8f9dc2: Schalter # Schalter
+    137e396a-853f-4dc8-99ac-69518c57687f: 'Public Schema' # Public Schema
+    432a5199-fe38-497d-b7ab-e4b3a846e366: Bilddarstellung # Bilddarstellung
+    533d66e1-54f3-4369-aec3-5663b74b3d69: 'Call to Action' # Call to Action
+    751bde20-70eb-4e81-a727-28a79fd05720: Link # Link
+    861fa049-8154-4bca-adbd-ff56eb1b5d99: Farbbox # Farbbox
+    43933a8b-75fd-4e86-a268-a2b869362ddf: Icon # Icon
+    198589dd-93c1-4bb2-bb4a-c0621c6552c7: Farbbox-Farbe # Farbbox-Farbe
+    599343e2-dfb5-477e-87d7-c918162e3bf1: Ganzzahl # Ganzzahl
+    a391ad21-88d2-4794-b75b-3df1bc1726b8: Bilder-Slider # Bilder-Slider
+    a971d7a9-0bf4-4e89-b703-37c1c727aea8: Bilder # Bilder
+    aedd8652-8146-41e3-95a8-a339c777bb0e: Seiten # Seiten
+    af0eb5dc-9069-448a-9b55-5509ed852cfe: Dokumente # Dokumente
+    af204841-46b3-49be-9305-759db860b324: Box-Typ # Box-Typ
+    b4fe390a-a600-42d8-b327-e16c11715f15: Infobox # Infobox
+    b34b85cd-2835-4341-8926-cece1fc8bc36: Startseite # Startseite
+    b59cfcd2-598f-4f91-80b3-06c285ab6b39: 'Einträge mehrere' # Einträge mehrere
+    b79a28c3-afb4-4b97-be3c-b8fe3638b191: Text # Text
+    b84afc09-560a-4cdc-972f-2c4a27571cfe: 'Rich Text' # Rich Text
+    bf537191-3d40-4f39-a5e8-f43aab4c8dd3: Akzent # Akzent
+    de777a3f-04b8-47c0-ace7-fa7b02f9e07e: Downloads # Downloads
+    e3f76b40-81ca-4aa9-866f-383338a63117: Bild # Bild
+    e79478c1-031b-4fe9-998b-5bb46f59c44d: Inhaltsblöcke # Inhaltsblöcke
+    eb027733-4a31-486a-b08e-21443b9cd9ec: $CRAFT_SITE_NAME # $CRAFT_SITE_NAME
+    fc924cd3-242b-49e8-94b4-530f9d2cc109: 'Text mehrzeilig' # Text mehrzeilig
+    ff378b4f-a5ec-42ad-8f94-4ea7fb194cdf: 'Eintrag einzeln' # Eintrag einzeln
+plugins:
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 5.6.0.0
+  vite:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+system:
+  edition: solo
+  live: true
+  name: $CRAFT_SYSTEM_NAME
+  schemaVersion: 5.12.0.2
+  timeZone: Europe/Zurich
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

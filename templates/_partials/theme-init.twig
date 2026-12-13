@@ -1,0 +1,89 @@
+{#
+ # Theme vor dem ersten Paint: setzt data-theme und data-theme-preference am
+ # <html>-Element und stellt window.themeController für den Alpine-Store
+ # (frontend/js/stores/theme.js) bereit.
+ #
+ # Wird synchron im <head> ausgegeben, bewusst als klassisches Skript ohne
+ # Module, Abhängigkeiten oder Netzwerkanfrage. Liegt unter templates/, weil
+ # frontend/ nicht auf den Server deployt wird.
+ #}
+
+{% verbatim %}
+<script>
+    (function () {
+        var STORAGE_KEY = 'theme-preference';
+        var PREFERENCES = ['light', 'dark', 'system'];
+        var root = document.documentElement;
+        var media = window.matchMedia('(prefers-color-scheme: dark)');
+        var memoryPreference = 'system';
+
+        // Gespeicherte Präferenz lesen; ohne Storage-Zugriff gilt der Wert im Speicher
+        function read() {
+            try {
+                var stored = window.localStorage.getItem(STORAGE_KEY);
+
+                return PREFERENCES.indexOf(stored) > -1 ? stored : 'system';
+            } catch (error) {
+                return memoryPreference;
+            }
+        }
+
+        function write(preference) {
+            memoryPreference = preference;
+
+            try {
+                if (preference === 'system') {
+                    window.localStorage.removeItem(STORAGE_KEY);
+                } else {
+                    window.localStorage.setItem(STORAGE_KEY, preference);
+                }
+            } catch (error) {
+                // Storage gesperrt, etwa im privaten Modus: Wert bleibt bis zum Neuladen erhalten
+            }
+        }
+
+        function resolve(preference) {
+            if (preference === 'system') {
+                return media.matches ? 'dark' : 'light';
+            }
+
+            return preference;
+        }
+
+        function apply(preference) {
+            var resolved = resolve(preference);
+
+            root.setAttribute('data-theme', resolved);
+            root.setAttribute('data-theme-preference', preference);
+            root.dispatchEvent(
+                new CustomEvent('theme:change', {
+                    detail: { preference: preference, resolved: resolved },
+                }),
+            );
+        }
+
+        // Im Systemmodus auf Änderungen des Betriebssystems reagieren
+        media.addEventListener('change', function () {
+            if (read() === 'system') {
+                apply('system');
+            }
+        });
+
+        window.themeController = {
+            preferences: PREFERENCES.slice(),
+            get: read,
+            resolve: resolve,
+            set: function (preference) {
+                if (PREFERENCES.indexOf(preference) === -1) {
+                    return;
+                }
+
+                write(preference);
+                apply(preference);
+            },
+        };
+
+        apply(read());
+    })();
+</script>
+{% endverbatim %}

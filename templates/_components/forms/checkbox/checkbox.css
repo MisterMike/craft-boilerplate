@@ -1,0 +1,24 @@
+/* Checkbox und Radio: Auswahl links, Text rechts, grosse Trefferfläche. */
+
+@layer components {
+    .choice {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+    }
+
+    .choice input {
+        flex-shrink: 0;
+        margin-block-start: 0.2em;
+    }
+
+    .choice__text {
+        display: grid;
+        gap: 0.2rem;
+    }
+
+    .choice--invalid input {
+        outline: 2px solid var(--color-danger);
+        outline-offset: 1px;
+    }
+}

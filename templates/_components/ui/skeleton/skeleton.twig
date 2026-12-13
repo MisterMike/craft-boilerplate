@@ -1,0 +1,18 @@
+{#
+ # Skeleton – Platzhalter während Inhalte laden.
+ #
+ # @param string variant text | block | circle (Standard: text)
+ # @param int    lines   Anzahl Zeilen bei variant "text" (Standard: 3)
+ # @param string ratio   Seitenverhältnis bei variant "block", z. B. "16 / 9"
+ #}
+
+{%- set variant = variant ?? 'text' -%}
+
+<div class="skeleton skeleton--{{ variant }}" aria-hidden="true"
+    {%- if variant == 'block' %} style="aspect-ratio: {{ ratio ?? '16 / 9' }}"{% endif %}>
+    {%- if variant == 'text' -%}
+        {%- for line in 1..(lines ?? 3) -%}
+            <span class="skeleton__line"></span>
+        {%- endfor -%}
+    {%- endif -%}
+</div>

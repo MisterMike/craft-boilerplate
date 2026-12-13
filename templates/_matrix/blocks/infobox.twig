@@ -1,0 +1,21 @@
+{#
+ # Adapter Infobox: boxTitle, boxText, boxTyp → Alert-Variante.
+ #
+ # @param Entry block Matrix-Eintrag vom Typ infobox
+ #}
+
+{#- Auswahlwerte auf unterstützte Varianten abbilden; Unbekanntes wird zu info -#}
+{%- set variant = block.boxTyp.value ?? 'info' -%}
+{%- set variant = variant in ['info', 'success', 'warning', 'danger'] ? variant : 'info' -%}
+
+{% if block.boxText ?? null %}
+    <div class="wrapper">
+        <div class="measure">
+            {% include '_components/ui/alert/alert.twig' with {
+                variant: variant,
+                title: block.boxTitle ?? null,
+                text: block.boxText,
+            } only %}
+        </div>
+    </div>
+{% endif %}

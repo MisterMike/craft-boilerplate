@@ -1,0 +1,62 @@
+{#
+ # Styleguide: Layout-Bausteine Wrapper, Section, Stack, Cluster, Split und Lesebreite.
+ #
+ # @param array samples Beispieldaten
+ #}
+
+{% set demoBox = 'rounded-input border border-dashed border-border-strong bg-surface p-3 text-small' %}
+
+{% include '_styleguide/_example.twig' with {
+    title: 'Stack',
+    description: 'Gleichmässiger vertikaler Abstand; Varianten stack--s und stack--l.',
+    context: { demoBox: demoBox },
+    code: '<div class="stack">
+    <div class="' ~ demoBox ~ '">Erstes Element</div>
+    <div class="' ~ demoBox ~ '">Zweites Element</div>
+    <div class="' ~ demoBox ~ '">Drittes Element</div>
+</div>',
+} only %}
+
+{% include '_styleguide/_example.twig' with {
+    title: 'Cluster',
+    description: 'Umbrechende Reihe, etwa für Buttons oder Tags.',
+    code: '<div class="cluster">
+    {% for label in ["Bern", "Basel", "Zürich", "Lausanne", "Lugano", "St. Gallen"] %}
+        {% include "_components/ui/badge/badge.twig" with { label: label } only %}
+    {% endfor %}
+</div>',
+} only %}
+
+{% include '_styleguide/_example.twig' with {
+    title: 'Split',
+    description: 'Zweispaltig ab 44rem Containerbreite (Container Query), sonst gestapelt.',
+    code: '<div class="split">
+    <div class="split__inner">
+        <div class="' ~ demoBox ~ '">Linke Spalte</div>
+        <div class="' ~ demoBox ~ '">Rechte Spalte</div>
+    </div>
+</div>',
+} only %}
+
+{% include '_styleguide/_example.twig' with {
+    title: 'Section und Wrapper',
+    description: 'Abstände: section--compact (--section-small), Standard (--section-medium), section--large (--section-large). Hintergründe über data-accent (subtle, strong, brand). section--joined entfernt den oberen Abstand nach einem Abschnitt mit gleichem Hintergrund. Wrapper begrenzt die Breite.',
+    code: '<div class="section section--compact" data-accent="subtle">
+    <div class="wrapper wrapper--narrow">Kompakter Abschnitt auf dezentem Hintergrund</div>
+</div>
+<div class="section" data-accent="strong">
+    <div class="wrapper wrapper--narrow">Standardabschnitt auf betontem Hintergrund</div>
+</div>
+<div class="section section--joined" data-accent="strong">
+    <div class="wrapper wrapper--narrow">Gleicher Hintergrund, Abstand nur einmal</div>
+</div>
+<div class="section section--large" data-accent="brand">
+    <div class="wrapper wrapper--narrow">Grosser Abschnitt, z. B. für Einstiege</div>
+</div>',
+} only %}
+
+{% include '_styleguide/_example.twig' with {
+    title: 'Lesebreite',
+    context: { samples: samples },
+    code: '<p class="measure">{{ samples.longText }} {{ samples.longText }}</p>',
+} only %}

@@ -1,0 +1,41 @@
+columnSuffix: null
+handle: imageTransformSettings
+instructions: null
+name: Bilddarstellung
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Zuschneiden
+        -
+          - value
+          - crop
+        -
+          - default
+          - '1'
+        -
+          - icon
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Einpassen
+        -
+          - value
+          - fit
+        -
+          - default
+          - ''
+        -
+          - icon
+          - ''
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: null

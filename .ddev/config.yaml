@@ -1,0 +1,28 @@
+# DDEV-Konfiguration des Craft-Starters. setup.sh setzt den Projektnamen.
+name: craft-starter
+type: craftcms
+docroot: web
+# Benutzer-Uploads (relativ zu web/) nicht über Mutagen synchronisieren
+upload_dirs:
+  - uploads
+php_version: "8.4"
+webserver_type: apache-fpm
+xdebug_enabled: false
+additional_hostnames: []
+additional_fqdns: []
+database:
+  type: mariadb
+  version: "11.4"
+nodejs_version: "24"
+corepack_enable: false
+use_dns_when_possible: true
+composer_version: "2"
+timezone: Europe/Zurich
+# Vite-Dev-Server über den DDEV-Router mit HTTPS erreichbar machen
+web_extra_exposed_ports:
+  - name: vite
+    container_port: 5173
+    http_port: 5172
+    https_port: 5173
+# .env wird von setup.sh verwaltet, nicht von DDEV
+disable_settings_management: true

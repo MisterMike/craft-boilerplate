@@ -1,0 +1,51 @@
+{#
+ # Select – native Auswahlliste mit Label, Hilfe und Fehler.
+ #
+ # @param string      name        Feldname
+ # @param string      label       Beschriftung
+ # @param array       options     Liste von { value, label, disabled? }
+ # @param string|null id          Eindeutige ID (Standard: aus dem Namen erzeugt)
+ # @param string|null value       Ausgewählter Wert
+ # @param string|null placeholder Leere erste Option, z. B. "Bitte wählen"
+ # @param string|null help        Hilfetext
+ # @param string|null error       Fehlermeldung
+ # @param bool        required
+ # @param bool        disabled
+ #}
+
+{%- set id = id ?? 'field-' ~ name|kebab ~ '-' ~ random() -%}
+{%- set describedBy = [(help ?? null) ? id ~ '-help', (error ?? null) ? id ~ '-error']|filter|join(' ') -%}
+
+{% embed '_components/forms/field/field.twig' with {
+    id: id,
+    label: label,
+    help: help ?? null,
+    error: error ?? null,
+    required: required ?? false,
+    options: options ?? [],
+    value: value ?? null,
+    placeholder: placeholder ?? null,
+    selectAttributes: {
+        id: id,
+        name: name,
+        required: required ?? false,
+        disabled: disabled ?? false,
+        'aria-invalid': (error ?? null) ? 'true' : null,
+        'aria-describedby': describedBy ?: null,
+    },
+} only %}
+    {% block control %}
+        <select {{ attr(selectAttributes) }}>
+            {% if placeholder %}
+                <option value="">{{ placeholder }}</option>
+            {% endif %}
+            {% for option in options %}
+                <option {{ attr({
+                    value: option.value,
+                    selected: option.value == value,
+                    disabled: option.disabled ?? false,
+                }) }}>{{ option.label }}</option>
+            {% endfor %}
+        </select>
+    {% endblock %}
+{% endembed %}

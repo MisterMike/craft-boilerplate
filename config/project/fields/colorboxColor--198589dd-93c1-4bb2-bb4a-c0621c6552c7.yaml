@@ -1,0 +1,55 @@
+columnSuffix: null
+handle: colorboxColor
+instructions: null
+name: Farbbox-Farbe
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Neutral
+        -
+          - value
+          - neutral
+        -
+          - default
+          - '1'
+        -
+          - icon
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Primärfarbe
+        -
+          - value
+          - primary
+        -
+          - default
+          - ''
+        -
+          - icon
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Kontrast
+        -
+          - value
+          - contrast
+        -
+          - default
+          - ''
+        -
+          - icon
+          - ''
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: null

@@ -1,0 +1,83 @@
+{#
+ # Styleguide: Formularelemente mit Hilfe-, Fehler-, Pflicht- und deaktivierten Zuständen.
+ #
+ # @param array samples Beispieldaten
+ #}
+
+{% set code %}{% verbatim %}
+<form class="stack measure" novalidate>
+    {% include '_components/forms/input/input.twig' with {
+        id: 'sg-name', name: 'name', label: 'Name', autocomplete: 'name', required: true,
+    } only %}
+    {% include '_components/forms/input/input.twig' with {
+        id: 'sg-email', name: 'email', label: 'E-Mail', type: 'email', autocomplete: 'email',
+        help: 'Wir verwenden die Adresse nur für Rückfragen.',
+        error: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+        value: 'name@',
+        required: true,
+    } only %}
+    {% include '_components/forms/input/input.twig' with {
+        id: 'sg-disabled', name: 'customerNumber', label: 'Kundennummer', value: 'CH-1234', disabled: true,
+    } only %}
+    {% include '_components/forms/textarea/textarea.twig' with {
+        id: 'sg-message', name: 'message', label: 'Nachricht', help: 'Maximal 1000 Zeichen.',
+    } only %}
+    {% include '_components/forms/select/select.twig' with {
+        id: 'sg-canton', name: 'canton', label: 'Kanton', placeholder: 'Bitte wählen',
+        options: [
+            { value: 'be', label: 'Bern' },
+            { value: 'bs', label: 'Basel-Stadt' },
+            { value: 'zh', label: 'Zürich' },
+        ],
+    } only %}
+    {% include '_components/forms/radio/radio.twig' with {
+        id: 'sg-contact', name: 'contact', legend: 'Bevorzugter Kontakt', value: 'email', required: true,
+        options: [
+            { value: 'email', label: 'E-Mail' },
+            { value: 'phone', label: 'Telefon' },
+            { value: 'post', label: 'Post (nicht verfügbar)', disabled: true },
+        ],
+    } only %}
+    {% include '_components/forms/checkbox/checkbox.twig' with {
+        id: 'sg-newsletter', name: 'newsletter', label: 'Newsletter abonnieren', help: 'Abmeldung jederzeit möglich.',
+    } only %}
+    {% include '_components/forms/checkbox/checkbox.twig' with {
+        id: 'sg-privacy', name: 'privacy', label: 'Ich akzeptiere die Datenschutzerklärung.', required: true,
+        error: 'Bitte bestätigen Sie die Datenschutzerklärung.',
+    } only %}
+    {% include '_components/forms/switch/switch.twig' with {
+        id: 'sg-notifications', name: 'notifications', label: 'Benachrichtigungen', checked: true,
+    } only %}
+    {% include '_components/forms/switch/switch.twig' with {
+        id: 'sg-switch-disabled', name: 'locked', label: 'Gesperrt', disabled: true,
+    } only %}
+    {% include '_components/forms/file-upload/file-upload.twig' with {
+        id: 'sg-file', name: 'attachment', label: 'Anhang', accept: '.pdf,image/*',
+        help: 'PDF oder Bild, maximal 10 MB.',
+    } only %}
+    <div class="cluster">
+        {% include '_components/ui/button/button.twig' with { label: 'Senden', type: 'submit' } only %}
+        {% include '_components/ui/button/button.twig' with { label: 'Zurücksetzen', type: 'reset', variant: 'ghost' } only %}
+    </div>
+</form>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with {
+    title: 'Formular',
+    description: 'Native Elemente; Hilfe- und Fehlertexte sind per aria-describedby verknüpft.',
+    code: code,
+} only %}
+
+{% set code %}{% verbatim %}
+{% embed '_components/forms/fieldset/fieldset.twig' with { id: 'sg-address', legend: 'Adresse', help: 'Für die Zustellung.' } only %}
+    {% block content %}
+        {% include '_components/forms/input/input.twig' with { id: 'sg-street', name: 'street', label: 'Strasse und Nr.', autocomplete: 'street-address' } only %}
+        <div class="grid gap-4 sm:grid-cols-3">
+            {% include '_components/forms/input/input.twig' with { id: 'sg-zip', name: 'zip', label: 'PLZ', autocomplete: 'postal-code' } only %}
+            <div class="sm:col-span-2">
+                {% include '_components/forms/input/input.twig' with { id: 'sg-city', name: 'city', label: 'Ort', autocomplete: 'address-level2' } only %}
+            </div>
+        </div>
+    {% endblock %}
+{% endembed %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Fieldset', code: code } only %}

@@ -1,0 +1,81 @@
+{#
+ # Mobile Navigation – Offcanvas im nativen Dialog unterhalb grosser Bildschirme.
+ # Fokus bleibt im Dialog, Esc schliesst, der Fokus kehrt zum Menü-Button zurück.
+ # Öffnen und Schliessen funktionieren über commandfor/command auch ohne JavaScript.
+ #
+ # @param array  items     Liste von { label, url, current?, active?, children? }
+ # @param string id        Eindeutige ID (Standard: mobile-navigation)
+ # @param array  languages Optionale Sprachen für den Sprachwechsel
+ #}
+
+{%- set id = id ?? 'mobile-navigation' -%}
+
+<div class="mobile-navigation" x-data="mobileNavigation">
+    {% include '_components/ui/icon-button/icon-button.twig' with {
+        icon: 'menu',
+        label: 'Open menu'|t,
+        variant: 'outline',
+        attributes: {
+            'aria-haspopup': 'dialog',
+            'aria-controls': id,
+            commandfor: id,
+            command: 'show-modal',
+            'x-ref': 'toggle',
+            'x-on:click': 'open()',
+        },
+    } only %}
+
+    <dialog
+        id="{{ id }}"
+        class="mobile-navigation__panel"
+        aria-label="{{ 'Menu'|t }}"
+        x-ref="dialog"
+        x-on:click="closeOnBackdrop($event)"
+        x-on:close="onClose()"
+    >
+        <div class="mobile-navigation__header">
+            {% include '_components/navigation/theme-switcher/theme-switcher.twig' with { id: id ~ '-theme' } only %}
+            {% include '_components/ui/icon-button/icon-button.twig' with {
+                icon: 'close',
+                label: 'Close menu'|t,
+                attributes: {
+                    commandfor: id,
+                    command: 'close',
+                    'x-on:click': 'close()',
+                },
+            } only %}
+        </div>
+
+        <nav aria-label="{{ 'Main navigation'|t }}">
+            <ul class="mobile-navigation__list" role="list">
+                {% for item in items ?? [] %}
+                    <li>
+                        <a {{ attr({
+                            class: ['mobile-navigation__link', (item.active ?? false) ? 'is-active'],
+                            href: item.url,
+                            'aria-current': (item.current ?? false) ? 'page' : null,
+                        }) }}>{{ item.label }}</a>
+
+                        {% if item.children ?? [] is not empty %}
+                            <ul class="mobile-navigation__sublist" role="list">
+                                {% for child in item.children %}
+                                    <li>
+                                        <a {{ attr({
+                                            class: 'mobile-navigation__link mobile-navigation__link--child',
+                                            href: child.url,
+                                            'aria-current': (child.current ?? false) ? 'page' : null,
+                                        }) }}>{{ child.label }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+
+        {% if languages ?? [] is not empty %}
+            {% include '_components/navigation/language-switcher/language-switcher.twig' with { languages: languages } only %}
+        {% endif %}
+    </dialog>
+</div>

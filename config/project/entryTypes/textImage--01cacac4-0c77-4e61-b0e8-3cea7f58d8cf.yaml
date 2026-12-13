@@ -1,0 +1,94 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  84c8b1e2-3d7d-4f28-b663-402fbe0d1260:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3e610b8e-c202-4c52-914b-90e1238f150d # Asset einzeln
+            handle: image
+            instructions: null
+            label: Bild
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 352ad1dc-31b7-454b-a6f1-ac13e4a9d4b8
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b84afc09-560a-4cdc-972f-2c4a27571cfe # Rich Text
+            handle: null
+            instructions: null
+            label: Text
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0436eee6-1cda-47af-a1e6-d5e282214d0c
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 97adf3cc-d936-4d3c-8bf2-94adba8f9dc2 # Schalter
+            handle: reverse
+            instructions: null
+            label: 'Bild rechts anzeigen'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 117866f9-80a6-4451-9419-3e939910b545
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bf537191-3d40-4f39-a5e8-f43aab4c8dd3 # Akzent
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f5dd8759-35b9-4652-854c-7aff6ff0e441
+            userCondition: null
+            warning: null
+            width: 50
+        name: Inhalt
+        uid: 3730dfeb-b913-48ed-9c15-259590dac162
+        userCondition: null
+    thumbFieldKey: null
+handle: textImage
+hasTitleField: false
+icon: image-landscape
+name: 'Text und Bild'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

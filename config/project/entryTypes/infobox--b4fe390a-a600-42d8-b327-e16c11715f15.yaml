@@ -1,0 +1,94 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  b18721c1-12ce-41a4-9727-00affec2f905:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 84c99c48-daf3-4cee-ab7c-ffe18784796f # Text einzeilig
+            handle: boxTitle
+            instructions: null
+            label: Titel
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7963d46d-7b1c-4a12-93d0-8bd653f25b19
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b84afc09-560a-4cdc-972f-2c4a27571cfe # Rich Text
+            handle: boxText
+            instructions: null
+            label: Text
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 889d82b1-ac90-4512-836a-34796fa8aabd
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: af204841-46b3-49be-9305-759db860b324 # Box-Typ
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f83a0aff-eeba-4180-97c5-2890fc13bf45
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bf537191-3d40-4f39-a5e8-f43aab4c8dd3 # Akzent
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1a8f1043-2802-4c30-9eda-02ffc15a692b
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: de53338d-755d-4022-b85a-3008fbb32cee
+        userCondition: null
+    thumbFieldKey: null
+handle: infobox
+hasTitleField: false
+icon: circle-info
+name: Infobox
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: '{boxTitle}'
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

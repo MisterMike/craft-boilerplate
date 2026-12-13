@@ -1,0 +1,42 @@
+/* Spinner: drehender Ring; bei reduzierter Bewegung langsam pulsierend. */
+
+@layer components {
+    .spinner {
+        display: inline-block;
+        flex-shrink: 0;
+        inline-size: 1.5rem;
+        block-size: 1.5rem;
+        border: 0.2em solid currentcolor;
+        border-inline-end-color: transparent;
+        border-radius: 50%;
+        animation: spinner-rotate 0.8s linear infinite;
+    }
+
+    .spinner--sm {
+        inline-size: 1em;
+        block-size: 1em;
+    }
+
+    .spinner--lg {
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .spinner {
+            animation: spinner-pulse 1.6s ease-in-out infinite;
+        }
+    }
+
+    @keyframes spinner-rotate {
+        to {
+            transform: rotate(1turn);
+        }
+    }
+
+    @keyframes spinner-pulse {
+        50% {
+            opacity: 0.4;
+        }
+    }
+}

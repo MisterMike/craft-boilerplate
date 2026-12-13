@@ -1,0 +1,75 @@
+{#
+ # Styleguide – nur in der Entwicklungsumgebung erreichbar (Route in config/routes.php,
+ # zusätzlich hier geprüft). Zeigt Tokens und alle Komponenten mit lokalen Beispieldaten.
+ #
+ # Variablen aus der Route: section (optional). Mit ?frame=1 ohne Styleguide-Navigation,
+ # für die responsive Vorschau im iframe.
+ #}
+
+{% if craft.app.config.env != 'dev' %}
+    {% exit 404 %}
+{% endif %}
+
+{% extends '_layouts/base.twig' %}
+
+{# Abschnitte des Styleguides #}
+{% set sections = {
+    foundations: 'Grundlagen',
+    layout: 'Layout',
+    ui: 'UI',
+    content: 'Inhalt',
+    navigation: 'Navigation',
+    media: 'Medien',
+    forms: 'Formulare',
+    matrix: 'Matrix-Blöcke',
+    preview: 'Responsive Vorschau',
+} %}
+{% set currentSection = section ?? 'foundations' %}
+{% if sections[currentSection] is not defined %}
+    {% exit 404 %}
+{% endif %}
+{% set isFrame = craft.app.request.getQueryParam('frame') == '1' %}
+{% set pageTitle = 'Styleguide: ' ~ sections[currentSection] %}
+
+{# Lokale Beispieldaten, unabhängig von redaktionellen Inhalten #}
+{% set samples = {
+    images: [
+        { url: craft.vite.asset('frontend/images/samples/landscape.jpg'), width: 1600, height: 1000, alt: 'Abstrakte Landschaft in Blau' },
+        { url: craft.vite.asset('frontend/images/samples/portrait.jpg'), width: 900, height: 1200, alt: 'Abstrakte Form in Grün' },
+        { url: craft.vite.asset('frontend/images/samples/wide.jpg'), width: 2000, height: 900, alt: 'Abstraktes Panorama in Violett' },
+        { url: craft.vite.asset('frontend/images/samples/square.jpg'), width: 1000, height: 1000, alt: 'Abstrakte Fläche in Ocker' },
+    ],
+    longText: 'Donaudampfschifffahrtsgesellschaftskapitänskajütenschlüsselanhänger und weitere sehr lange Wörter prüfen den Umbruch, während dieser Satz absichtlich lang ist, um mehrere Zeilen zu füllen und Abstände sichtbar zu machen.',
+    richText: '<h2>Zwischentitel</h2><p>Absatz mit <strong>fettem</strong>, <em>kursivem</em> Text und einem <a href="#">Link</a>.</p><ul><li>Erster Punkt</li><li>Zweiter Punkt mit etwas mehr Text</li></ul><ol><li>Nummeriert</li><li>Zweitens</li></ol><blockquote><p>Ein Zitat aus dem Editor.</p></blockquote><figure class="table"><table><thead><tr><th>Spalte</th><th>Wert</th></tr></thead><tbody><tr><td>Alpha</td><td>1</td></tr><tr><td>Beta</td><td>2</td></tr></tbody></table></figure><h3>Unterzwischentitel</h3><p>Weiterer Absatz.</p><hr><p>Nach der Trennlinie.</p>',
+} %}
+
+{% block head %}
+    {{ craft.vite.script('frontend/js/styleguide.js', false) }}
+    <meta name="robots" content="noindex">
+{% endblock %}
+
+{% block content %}
+    <div class="wrapper wrapper--wide section">
+        <div class="{{ isFrame ? '' : 'sg-layout' }}">
+            {% if not isFrame %}
+                <nav class="sg-nav" aria-label="Styleguide">
+                    <ul role="list">
+                        {% for handle, label in sections %}
+                            <li>
+                                <a {{ attr({
+                                    href: url('styleguide/' ~ handle),
+                                    'aria-current': handle == currentSection ? 'page' : null,
+                                }) }}>{{ label }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+            {% endif %}
+
+            <div class="stack stack--l min-w-0">
+                <h1>{{ sections[currentSection] }}</h1>
+                {% include '_styleguide/sections/' ~ currentSection ~ '.twig' with { samples: samples } only %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,46 @@
+/* Accordion: aufklappbare Einträge mit drehendem Pfeil. */
+
+@layer components {
+    .accordion {
+        border-block-start: 1px solid var(--color-border);
+    }
+
+    .accordion__item {
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .accordion__summary {
+        display: flex;
+        gap: var(--gap-small);
+        align-items: center;
+        justify-content: space-between;
+        padding-block: var(--gap-small);
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .accordion__summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .accordion__title {
+        font-size: var(--text-lead);
+        line-height: var(--leading-body);
+    }
+
+    .accordion__icon {
+        transition: transform var(--duration-normal) var(--ease-standard);
+    }
+
+    .accordion__item[open] .accordion__icon {
+        transform: rotate(180deg);
+    }
+
+    .accordion__content {
+        padding-block-end: var(--gap-medium);
+    }
+
+    .accordion__content > * + * {
+        margin-block-start: 0.75em;
+    }
+}

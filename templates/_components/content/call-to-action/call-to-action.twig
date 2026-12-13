@@ -1,0 +1,41 @@
+{#
+ # Call to Action – Aufforderung mit Titel, Text, optionalem Bild und Button.
+ #
+ # @param string      headline   Titel
+ # @param string|null text       Kurzer Text (mehrzeilig)
+ # @param mixed       image      Asset oder Bilddaten
+ # @param string|null url        Ziel des Buttons; ohne URL entfällt der Button
+ # @param string|null buttonText Beschriftung; Standard "Learn more" übersetzt
+ # @param bool        external   Link öffnet in neuem Tab
+ # @param string      headingLevel h2–h4 (Standard: h2)
+ #}
+
+{%- set image = image ?? null -%}
+{%- set headingTag = headingLevel ?? 'h2' -%}
+
+<div {{ attr({ class: ['cta', image ? 'cta--with-image'] }) }}>
+    {% if image %}
+        <div class="cta__media">
+            {% include '_components/media/image/image.twig' with { image: image, profile: 'card' } only %}
+        </div>
+    {% endif %}
+
+    <div class="cta__body stack">
+        <{{ headingTag }} class="cta__title">{{ headline }}</{{ headingTag }}>
+
+        {% if text ?? null %}
+            <p class="cta__text">{{ text|nl2br }}</p>
+        {% endif %}
+
+        {% if url ?? null %}
+            <div>
+                {% include '_components/ui/button/button.twig' with {
+                    label: (buttonText ?? null)|default('Learn more'|t),
+                    url: url,
+                    icon: 'arrow-right',
+                    external: external ?? false,
+                } only %}
+            </div>
+        {% endif %}
+    </div>
+</div>

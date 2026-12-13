@@ -1,0 +1,23 @@
+{#
+ # Zitat – hervorgehobenes Zitat mit optionaler Quelle.
+ #
+ # @param string      text   Zitattext
+ # @param string|null author Name der zitierten Person
+ # @param string|null source Funktion oder Quelle
+ # @param string|null cite   URL der Quelle
+ #}
+
+<figure class="quote">
+    <blockquote {{ attr({ class: 'quote__text', cite: cite ?? null }) }}>
+        <p>{{ text|nl2br }}</p>
+    </blockquote>
+
+    {% if author ?? null %}
+        <figcaption class="quote__caption">
+            <span class="quote__author">{{ author }}</span>
+            {%- if source ?? null -%}
+                <span class="quote__source">, {{ source }}</span>
+            {%- endif -%}
+        </figcaption>
+    {% endif %}
+</figure>

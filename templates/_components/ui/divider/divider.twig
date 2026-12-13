@@ -1,0 +1,13 @@
+{#
+ # Trenner – thematische Trennung, optional mit Beschriftung.
+ #
+ # @param string|null label Text in der Mitte der Linie
+ #}
+
+{%- if label ?? null -%}
+    <div class="divider divider--labelled" role="separator" aria-label="{{ label }}">
+        <span aria-hidden="true">{{ label }}</span>
+    </div>
+{%- else -%}
+    <hr class="divider">
+{%- endif -%}

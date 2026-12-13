@@ -1,0 +1,43 @@
+{#
+ # Input – einzeiliges Eingabefeld mit Label, Hilfe und Fehler.
+ #
+ # @param string      name         Feldname
+ # @param string      label        Beschriftung
+ # @param string|null id           Eindeutige ID (Standard: aus dem Namen erzeugt)
+ # @param string      type         text | email | tel | url | number | date | password | search (Standard: text)
+ # @param string|null value        Wert
+ # @param string|null help         Hilfetext
+ # @param string|null error        Fehlermeldung
+ # @param string|null autocomplete Autocomplete-Token, z. B. "email"
+ # @param string|null placeholder  Platzhalter, ersetzt kein Label
+ # @param bool        required
+ # @param bool        disabled
+ # @param array       attributes   Zusätzliche Attribute für das <input>
+ #}
+
+{%- set id = id ?? 'field-' ~ name|kebab ~ '-' ~ random() -%}
+{%- set describedBy = [(help ?? null) ? id ~ '-help', (error ?? null) ? id ~ '-error']|filter|join(' ') -%}
+
+{% embed '_components/forms/field/field.twig' with {
+    id: id,
+    label: label,
+    help: help ?? null,
+    error: error ?? null,
+    required: required ?? false,
+    inputAttributes: {
+        id: id,
+        name: name,
+        type: type ?? 'text',
+        value: value ?? null,
+        autocomplete: autocomplete ?? null,
+        placeholder: placeholder ?? null,
+        required: required ?? false,
+        disabled: disabled ?? false,
+        'aria-invalid': (error ?? null) ? 'true' : null,
+        'aria-describedby': describedBy ?: null,
+    }|merge(attributes ?? {}),
+} only %}
+    {% block control %}
+        <input {{ attr(inputAttributes) }}>
+    {% endblock %}
+{% endembed %}

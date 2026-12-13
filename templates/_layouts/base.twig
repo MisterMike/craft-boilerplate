@@ -1,0 +1,78 @@
+{#
+ # Grundlayout aller Seiten: Kopf, Navigation, Hauptinhalt, Fuss und Toasts.
+ #
+ # Blöcke: content (Hauptinhalt), hero (vor dem Hauptinhalt), head (zusätzlicher <head>-Inhalt)
+ # Variablen: entry (optional), pageTitle, pageDescription
+ #}
+
+{%- set entry = entry ?? null -%}
+{%- set pageTitle = pageTitle ?? entry.title ?? '' -%}
+{%- set pageDescription = pageDescription ?? entry.summary ?? null -%}
+
+{# Navigation einmal pro Seite abfragen; Kinder werden mitgeladen #}
+{%- set activeIds = entry ? entry.ancestors.ids()|merge([entry.id]) : [] -%}
+{%- set navigationEntries = craft.entries()
+    .section('pages')
+    .level(1)
+    .with(['children'])
+    .all() -%}
+{%- set navigationItems = navigationEntries|map(page => {
+    label: page.title,
+    url: page.url,
+    current: entry and page.id == entry.id,
+    active: page.id in activeIds,
+    children: page.children|map(child => {
+        label: child.title,
+        url: child.url,
+        current: entry and child.id == entry.id,
+    }),
+}) -%}
+
+{# Sprachwechsel nur bei mehreren Sites; eine Abfrage für alle Sprachen #}
+{%- set languages = [] -%}
+{%- if craft.app.sites.allSites|length > 1 -%}
+    {%- set localized = entry ? craft.entries().id(entry.id).site('*').all()|index('siteId') : [] -%}
+    {%- for site in craft.app.sites.allSites -%}
+        {%- set languages = languages|merge([{
+            label: site.name,
+            shortLabel: site.language|split('-')|first|upper,
+            lang: site.language,
+            url: (localized[site.id] ?? null).url ?? site.baseUrl,
+            current: site.id == currentSite.id,
+        }]) -%}
+    {%- endfor -%}
+{%- endif -%}
+
+<!DOCTYPE html>
+<html lang="{{ currentSite.language }}">
+<head>
+    {% include '_partials/head.twig' with {
+        title: pageTitle,
+        description: pageDescription,
+        alternates: languages|filter(language => not language.current),
+    } only %}
+    {% block head %}{% endblock %}
+</head>
+<body>
+    {% include '_components/navigation/skip-link/skip-link.twig' only %}
+
+    {% include '_components/navigation/site-header/site-header.twig' with {
+        siteName: currentSite.name,
+        homeUrl: siteUrl(),
+        items: navigationItems,
+        languages: languages,
+    } only %}
+
+    <main id="main" tabindex="-1">
+        {% block hero %}{% endblock %}
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include '_components/navigation/site-footer/site-footer.twig' with {
+        siteName: currentSite.name,
+        links: navigationItems|map(item => { label: item.label, url: item.url }),
+    } only %}
+
+    {% include '_components/ui/toast/toast.twig' only %}
+</body>
+</html>

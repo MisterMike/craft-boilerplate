@@ -1,0 +1,20 @@
+# Generierte Dateien, Abhängigkeiten und Formate ohne Prettier-Unterstützung
+vendor/
+node_modules/
+web/
+storage/
+test-results/
+playwright-report/
+config/project/
+package-lock.json
+composer.lock
+*.twig
+*.php
+*.svg
+.ddev/
+docs/project.zip
+
+# Vorgaben und Craft-Standarddateien unverändert lassen
+AGENTS.md
+docs/CODEX-PROMPT.md
+config/htmlpurifier/

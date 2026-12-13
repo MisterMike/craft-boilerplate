@@ -1,0 +1,49 @@
+{#
+ # Dropdown – Disclosure-Menü mit Button und Linkliste.
+ # Schliesst mit Esc (Fokus zurück zum Button), bei Klick ausserhalb und beim Verlassen per Tab.
+ #
+ # @param string id     Eindeutige ID pro Seite
+ # @param string label  Beschriftung des Buttons
+ # @param array  items  Liste von { label, url, current? }
+ # @param bool   active Markiert den Button, wenn ein Unterpunkt aktiv ist
+ # @param string align  start | end (Standard: start)
+ #}
+
+<div
+    class="dropdown"
+    x-data="dropdown"
+    x-on:keydown.escape="close(true)"
+    x-on:click.outside="close()"
+    x-on:focusout="onFocusout($event)"
+>
+    <button
+        type="button"
+        {{ attr({ class: ['dropdown__toggle', (active ?? false) ? 'is-active'] }) }}
+        aria-expanded="false"
+        aria-controls="{{ id }}"
+        x-ref="toggle"
+        x-bind:aria-expanded="isOpen.toString()"
+        x-on:click="toggle()"
+    >
+        <span>{{ label }}</span>
+        {% include '_components/ui/icon/icon.twig' with { name: 'chevron-down', size: 'sm', class: 'dropdown__icon' } only %}
+    </button>
+
+    <ul
+        id="{{ id }}"
+        {{ attr({ class: ['dropdown__menu', (align ?? 'start') == 'end' ? 'dropdown__menu--end'] }) }}
+        role="list"
+        x-show="isOpen"
+        x-cloak
+    >
+        {% for item in items %}
+            <li>
+                <a {{ attr({
+                    class: 'dropdown__link',
+                    href: item.url,
+                    'aria-current': (item.current ?? false) ? 'page' : null,
+                }) }}>{{ item.label }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>

@@ -1,0 +1,20 @@
+/* Icon: quadratisch, skaliert mit der Schriftgrösse. */
+
+@layer components {
+    .icon {
+        flex-shrink: 0;
+        inline-size: 1.25em;
+        block-size: 1.25em;
+        vertical-align: -0.2em;
+    }
+
+    .icon--sm {
+        inline-size: 1em;
+        block-size: 1em;
+    }
+
+    .icon--lg {
+        inline-size: 1.75em;
+        block-size: 1.75em;
+    }
+}

@@ -1,0 +1,23 @@
+{#
+ # Icon – lokales SVG aus templates/_icons, eingefärbt über currentColor.
+ #
+ # @param string      name  Dateiname ohne Endung, z. B. "chevron-down"
+ # @param string|null label Zugänglicher Name; ohne Label ist das Icon dekorativ
+ # @param string|null class Zusätzliche Klassen
+ # @param string      size  sm | md | lg (Standard: md)
+ #}
+
+{%- set size = size ?? 'md' -%}
+{%- set label = label ?? null -%}
+{%- set path = '@templates/_icons/' ~ name ~ '.svg' -%}
+
+{#- Dekorative Icons verstecken, beschriftete als Bild auszeichnen -#}
+{%- set attributes = label
+    ? { role: 'img', 'aria-label': label, focusable: 'false' }
+    : { 'aria-hidden': 'true', focusable: 'false' } -%}
+
+{{- svg(path, sanitize=false, namespace=false)|attr({
+    class: ['icon', 'icon--' ~ size, class ?? null]|filter,
+    width: null,
+    height: null,
+})|attr(attributes) -}}

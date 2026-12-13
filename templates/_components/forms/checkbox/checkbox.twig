@@ -1,0 +1,39 @@
+{#
+ # Checkbox – einzelne native Checkbox mit Label rechts.
+ #
+ # @param string      name     Feldname
+ # @param string      label    Beschriftung
+ # @param string|null id       Eindeutige ID (Standard: aus dem Namen erzeugt)
+ # @param string      value    Wert beim Absenden (Standard: 1)
+ # @param bool        checked
+ # @param string|null help     Hilfetext
+ # @param string|null error    Fehlermeldung
+ # @param bool        required
+ # @param bool        disabled
+ #}
+
+{%- set id = id ?? 'field-' ~ name|kebab ~ '-' ~ random() -%}
+{%- set describedBy = [(help ?? null) ? id ~ '-help', (error ?? null) ? id ~ '-error']|filter|join(' ') -%}
+
+<div {{ attr({ class: ['choice', (error ?? null) ? 'choice--invalid'] }) }}>
+    <input {{ attr({
+        id: id,
+        type: 'checkbox',
+        name: name,
+        value: value ?? '1',
+        checked: checked ?? false,
+        required: required ?? false,
+        disabled: disabled ?? false,
+        'aria-invalid': (error ?? null) ? 'true' : null,
+        'aria-describedby': describedBy ?: null,
+    }) }}>
+    <div class="choice__text">
+        <label for="{{ id }}">{{ label }}</label>
+        {% if help ?? null %}
+            <p class="field__help" id="{{ id }}-help">{{ help }}</p>
+        {% endif %}
+        {% if error ?? null %}
+            <p class="field__error" id="{{ id }}-error">{{ error }}</p>
+        {% endif %}
+    </div>
+</div>

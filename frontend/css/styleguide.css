@@ -1,0 +1,224 @@
+/* Styleguide-Oberfläche (nur Entwicklung). Utilities aus den Styleguide-Templates
+   werden hier separat erzeugt, damit sie das Website-CSS nicht vergrössern. */
+
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+/* Nur Theme referenzieren: app.css schliesst _styleguide als Quelle aus */
+@reference "tailwindcss/theme.css";
+@reference "./theme.css";
+
+@source "../../templates/_styleguide";
+
+@layer components {
+    .sg-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--gap-large);
+    }
+
+    @media (width >= 64rem) {
+        .sg-layout {
+            grid-template-columns: 14rem minmax(0, 1fr);
+        }
+    }
+
+    .sg-nav {
+        position: sticky;
+        inset-block-start: 5rem;
+        align-self: start;
+    }
+
+    .sg-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    @media (width >= 64rem) {
+        .sg-nav ul {
+            flex-direction: column;
+        }
+    }
+
+    .sg-nav a {
+        display: flex;
+        align-items: center;
+        min-block-size: var(--target-size);
+        padding: 0.4rem 0.75rem;
+        border-radius: var(--radius-input);
+        color: var(--color-ink);
+        text-decoration: none;
+    }
+
+    .sg-nav a[aria-current="page"] {
+        background: var(--color-surface);
+        color: var(--color-link);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .sg-example {
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+    }
+
+    .sg-example__header {
+        display: flex;
+        gap: var(--gap-small);
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem var(--gap-medium);
+        border-block-end: 1px solid var(--color-border);
+        background: var(--color-surface);
+    }
+
+    .sg-example__title {
+        font-size: var(--text-body);
+        line-height: 1.4;
+    }
+
+    .sg-example__preview {
+        padding: var(--gap-medium) var(--gap-medium);
+    }
+
+    .sg-example__code {
+        border-block-start: 1px solid var(--color-border);
+    }
+
+    .sg-example__code summary {
+        min-block-size: var(--target-size);
+        padding: 0.5rem var(--gap-medium);
+        color: var(--color-muted);
+        font-size: var(--text-small);
+        cursor: pointer;
+    }
+
+    .sg-example__code pre {
+        max-block-size: 24rem;
+        margin: 0;
+        padding: var(--gap-medium);
+        overflow: auto;
+        background: var(--color-surface);
+        font-size: var(--text-small);
+    }
+
+    /* Token-Übersicht: Listen werden von tokens.js gefüllt */
+    .sg-tokens {
+        display: grid;
+        gap: var(--gap-small);
+        padding: 0;
+        list-style: none;
+    }
+
+    .sg-tokens--color,
+    .sg-tokens--shape {
+        grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    }
+
+    .sg-token {
+        display: grid;
+        gap: 0.25rem;
+        align-content: start;
+        min-inline-size: 0;
+        font-size: var(--text-small);
+    }
+
+    .sg-token__name {
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .sg-token__value {
+        color: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: 0.8em;
+        overflow-wrap: anywhere;
+    }
+
+    .sg-token__copy {
+        justify-self: start;
+        padding: 0.125rem 0.375rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-input);
+        background: transparent;
+        color: var(--color-link);
+        font-family: var(--font-mono);
+        font-size: 0.8em;
+        cursor: pointer;
+    }
+
+    .sg-token__copy:hover {
+        background: var(--color-hover);
+    }
+
+    /* Vorschau je Token-Art */
+    .sg-token--color .sg-token__preview {
+        block-size: 3.5rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-input);
+    }
+
+    .sg-token--heading,
+    .sg-token--text,
+    .sg-token--font,
+    .sg-token--length {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block-end: var(--gap-small);
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .sg-token--heading .sg-token__preview {
+        color: var(--color-heading);
+        font-family: var(--font-heading);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--leading-heading);
+    }
+
+    .sg-token--text .sg-token__preview,
+    .sg-token--font .sg-token__preview {
+        line-height: var(--leading-body);
+    }
+
+    .sg-token--length .sg-token__preview {
+        display: block;
+        max-inline-size: 100%;
+        block-size: 1rem;
+        border-radius: var(--radius-input);
+        background: var(--color-primary);
+    }
+
+    .sg-token--radius .sg-token__preview,
+    .sg-token--shadow .sg-token__preview {
+        display: block;
+        block-size: 4rem;
+        border: 1px solid var(--color-border-strong);
+        background: var(--color-surface);
+    }
+
+    .sg-token--shadow .sg-token__preview {
+        border-color: var(--color-border);
+        border-radius: var(--radius-card);
+        background: var(--color-background);
+    }
+
+    .sg-token-probe {
+        position: absolute;
+        inline-size: 0;
+        block-size: 0;
+        overflow: hidden;
+        visibility: hidden;
+    }
+
+    .sg-frame {
+        display: block;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        block-size: 70vh;
+        margin-inline: auto;
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-input);
+        background: var(--color-background);
+    }
+}

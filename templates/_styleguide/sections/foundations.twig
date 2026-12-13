@@ -1,0 +1,112 @@
+{#
+ # Styleguide: Design Tokens aus frontend/css/theme.css und Icons.
+ # Die Listen füllt frontend/js/styleguide/tokens.js aus den tatsächlichen
+ # CSS-Variablen; hier stehen nur Überschriften, keine Werte.
+ #
+ # @param array samples Beispieldaten
+ #}
+
+{# Gruppen in der Reihenfolge von theme.css; id entspricht der Gruppe in tokens.js #}
+{% set tokenSections = [
+    {
+        title: 'Farben',
+        description: 'Abschnitt 01 enthält die Grundpalette, Abschnitt 02 ordnet sie den Aufgaben zu. Komponenten verwenden ausschliesslich die semantischen Farben. Werte werden im aktuellen Theme aufgelöst, deshalb beide Themes prüfen.',
+        groups: [
+            { id: 'brand', title: 'Markenfarben und Text darauf', modifier: 'color' },
+            { id: 'neutral', title: 'Neutrale Farben', modifier: 'color' },
+            { id: 'status', title: 'Statusfarben', modifier: 'color' },
+            { id: 'semantic', title: 'Semantische Farben', modifier: 'color' },
+        ],
+    },
+    {
+        title: 'Typografie',
+        description: 'Abschnitt 03. Die fluiden Grössen gelten von 22.5rem bis 80rem Viewportbreite; die angezeigten Werte beziehen sich auf das aktuelle Fenster.',
+        groups: [
+            { id: 'fonts', title: 'Schriftfamilien', modifier: 'text' },
+            { id: 'headings', title: 'Überschriften H1 bis H6', modifier: 'text' },
+            { id: 'text', title: 'Fliesstext, Lead und kleiner Text', modifier: 'text' },
+        ],
+    },
+    {
+        title: 'Layout und Abstände',
+        description: 'Abschnitte 04 und 05. Für alle übrigen Abstände die Tailwind-Spacing-Utilities verwenden.',
+        groups: [
+            { id: 'layout', title: 'Inhaltsbreiten', modifier: 'length' },
+            { id: 'sections', title: 'Abschnittsabstände', modifier: 'length' },
+            { id: 'gaps', title: 'Komponentenabstände', modifier: 'length' },
+        ],
+    },
+    {
+        title: 'Radien und Schatten',
+        description: 'Abschnitt 06.',
+        groups: [
+            { id: 'radii', title: 'Radien', modifier: 'shape' },
+            { id: 'shadows', title: 'Schatten', modifier: 'shape' },
+        ],
+    },
+] %}
+
+<section class="stack" aria-labelledby="sg-tokens">
+    <h2 id="sg-tokens">Design Tokens</h2>
+    <p class="measure text-muted">
+        Alle projektspezifischen Gestaltungsentscheidungen stehen in <code>frontend/css/theme.css</code>.
+        Für ein neues Corporate Design genügen meist die Markenfarben, der Text darauf, die Schriftfamilien,
+        die Radien und die Abschnittsabstände. Ein Klick auf <code>var(…)</code> kopiert die Referenz.
+    </p>
+    <noscript>
+        <p>Die Token-Übersicht liest die Werte per JavaScript aus den Stylesheets.</p>
+    </noscript>
+</section>
+
+{% for tokenSection in tokenSections %}
+    <section class="stack" aria-labelledby="sg-tokens-{{ loop.index }}">
+        <h2 id="sg-tokens-{{ loop.index }}">{{ tokenSection.title }}</h2>
+        <p class="measure text-muted">{{ tokenSection.description }}</p>
+
+        {% for group in tokenSection.groups %}
+            <h3 class="h5">{{ group.title }}</h3>
+            <ul
+                class="sg-tokens sg-tokens--{{ group.modifier }}"
+                role="list"
+                data-token-list="{{ group.id }}"
+                data-copy-label="{{ 'Copy code'|t }}"
+                data-copy-success="{{ 'Copied to clipboard'|t }}"
+                data-copy-error="{{ 'Copying failed'|t }}"
+            ></ul>
+        {% endfor %}
+    </section>
+{% endfor %}
+
+<section class="stack" aria-labelledby="sg-headings">
+    <h2 id="sg-headings">Überschriften im Einsatz</h2>
+    <p class="measure text-muted">
+        Standarddarstellung aus <code>frontend/css/base/typography.css</code>. Die Klassen
+        <code>.h1</code> bis <code>.h6</code> trennen optische Grösse und HTML-Hierarchie.
+    </p>
+
+    <div class="stack stack--s">
+        <h1>Überschrift h1</h1>
+        <h2>Überschrift h2</h2>
+        <h3>Überschrift h3</h3>
+        <h4>Überschrift h4</h4>
+        <h5>Überschrift h5</h5>
+        <h6>Überschrift h6</h6>
+        <h2 class="h4">h2 mit der Grösse von h4 (<code>class="h4"</code>)</h2>
+        <p class="text-lead measure">Lead: {{ samples.longText }}</p>
+        <p class="measure">{{ samples.longText }}</p>
+        <p class="text-small text-muted">Kleiner Text für Hinweise und Metadaten.</p>
+    </div>
+</section>
+
+<section class="stack" aria-labelledby="sg-icons">
+    <h2 id="sg-icons">Icons</h2>
+    <p class="text-muted">Lokale SVGs aus <code>templates/_icons</code>, eingefärbt über <code>currentColor</code>.</p>
+    <ul class="grid grid-cols-3 gap-4 sm:grid-cols-6" role="list">
+        {% for icon in ['alert-triangle', 'arrow-right', 'check-circle', 'chevron-down', 'chevron-left', 'chevron-right', 'close', 'copy', 'download', 'external-link', 'file', 'globe', 'inbox', 'info', 'menu', 'monitor', 'moon', 'play', 'search', 'sun', 'x-circle', 'zoom-in'] %}
+            <li class="grid justify-items-center gap-2 rounded-input border border-border p-3 text-small">
+                {% include '_components/ui/icon/icon.twig' with { name: icon, size: 'lg' } only %}
+                <code>{{ icon }}</code>
+            </li>
+        {% endfor %}
+    </ul>
+</section>

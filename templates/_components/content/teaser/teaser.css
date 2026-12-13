@@ -1,0 +1,15 @@
+/* Teaser: automatisch umbrechendes Kartenraster. */
+
+@layer components {
+    .teaser__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+        gap: var(--gap-medium);
+        padding: 0;
+        list-style: none;
+    }
+
+    .teaser__grid > li {
+        display: grid;
+    }
+}

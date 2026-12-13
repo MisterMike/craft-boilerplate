@@ -1,0 +1,40 @@
+/* Hero: zweispaltig ab mittlerer Breite, sonst gestapelt. */
+
+@layer components {
+    .hero {
+        padding-block: var(--section-medium);
+        background: var(--color-surface);
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .hero__inner {
+        display: grid;
+        gap: var(--gap-large);
+        align-items: center;
+    }
+
+    .hero__eyebrow {
+        color: var(--color-link);
+        font-size: var(--text-small);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .hero__text {
+        max-inline-size: 60ch;
+        color: var(--color-muted);
+        font-size: var(--text-lead);
+    }
+
+    .hero__media img {
+        inline-size: 100%;
+        border-radius: var(--radius-card);
+    }
+
+    @media (width >= 64rem) {
+        .hero--with-image .hero__inner {
+            grid-template-columns: 1.1fr 1fr;
+        }
+    }
+}

@@ -1,0 +1,31 @@
+{#
+ # Switch – Ein/Aus-Schalter auf Basis einer nativen Checkbox mit role="switch".
+ #
+ # @param string      name     Feldname
+ # @param string      label    Beschriftung
+ # @param string|null id       Eindeutige ID (Standard: aus dem Namen erzeugt)
+ # @param bool        checked
+ # @param string|null help     Hilfetext
+ # @param bool        disabled
+ #}
+
+{%- set id = id ?? 'field-' ~ name|kebab ~ '-' ~ random() -%}
+{%- set describedBy = (help ?? null) ? id ~ '-help' : null -%}
+
+<div class="switch">
+    <input {{ attr({
+        id: id,
+        type: 'checkbox',
+        role: 'switch',
+        class: 'switch__input',
+        name: name,
+        value: '1',
+        checked: checked ?? false,
+        disabled: disabled ?? false,
+        'aria-describedby': describedBy,
+    }) }}>
+    <label class="switch__label" for="{{ id }}">{{ label }}</label>
+    {% if help ?? null %}
+        <p class="field__help switch__help" id="{{ id }}-help">{{ help }}</p>
+    {% endif %}
+</div>

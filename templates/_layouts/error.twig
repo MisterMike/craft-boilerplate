@@ -1,0 +1,35 @@
+{#
+ # Layout für Fehler- und Wartungsseiten. Bewusst ohne Datenbankabfragen
+ # (keine Navigation), damit es auch bei Teilausfällen gerendert werden kann.
+ #
+ # Variablen: statusCode, errorTitle, errorText, showHomeLink (Standard: true)
+ #}
+
+{%- set siteName = currentSite.name ?? (craft.app.systemName ?? 'Website') -%}
+
+<!DOCTYPE html>
+<html lang="{{ currentSite.language ?? craft.app.language }}">
+<head>
+    {% include '_partials/head.twig' with { title: errorTitle, siteName: siteName } only %}
+    <meta name="robots" content="noindex">
+</head>
+<body>
+    <main id="main" class="error-page">
+        <div class="wrapper wrapper--narrow stack stack--l py-24">
+            <p class="text-small font-semibold text-muted">{{ 'Error {code}'|t(params = { code: statusCode }) }}</p>
+            <h1>{{ errorTitle }}</h1>
+            <p class="text-lead">{{ errorText }}</p>
+
+            {% if showHomeLink ?? true %}
+                <div>
+                    {% include '_components/ui/button/button.twig' with {
+                        label: 'Back to the homepage'|t,
+                        url: siteUrl(),
+                        icon: 'arrow-right',
+                    } only %}
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

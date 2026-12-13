@@ -1,0 +1,39 @@
+{#
+ # Dateiupload – natives Dateifeld mit Hinweis zu Typen und Grösse.
+ #
+ # @param string      name     Feldname
+ # @param string      label    Beschriftung
+ # @param string|null id       Eindeutige ID (Standard: aus dem Namen erzeugt)
+ # @param string|null accept   Erlaubte Typen, z. B. ".pdf,image/*"
+ # @param bool        multiple Mehrere Dateien erlauben
+ # @param string|null help     Hilfetext, z. B. erlaubte Typen und maximale Grösse
+ # @param string|null error    Fehlermeldung
+ # @param bool        required
+ # @param bool        disabled
+ #}
+
+{%- set id = id ?? 'field-' ~ name|kebab ~ '-' ~ random() -%}
+{%- set describedBy = [(help ?? null) ? id ~ '-help', (error ?? null) ? id ~ '-error']|filter|join(' ') -%}
+
+{% embed '_components/forms/field/field.twig' with {
+    id: id,
+    label: label,
+    help: help ?? null,
+    error: error ?? null,
+    required: required ?? false,
+    fileAttributes: {
+        id: id,
+        name: name,
+        type: 'file',
+        accept: accept ?? null,
+        multiple: multiple ?? false,
+        required: required ?? false,
+        disabled: disabled ?? false,
+        'aria-invalid': (error ?? null) ? 'true' : null,
+        'aria-describedby': describedBy ?: null,
+    },
+} only %}
+    {% block control %}
+        <input {{ attr(fileAttributes) }}>
+    {% endblock %}
+{% endembed %}

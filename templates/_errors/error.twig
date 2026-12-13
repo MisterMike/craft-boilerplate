@@ -1,0 +1,7 @@
+{# Allgemeine Fehlerseite für alle übrigen Statuscodes. #}
+
+{% extends '_layouts/error.twig' %}
+
+{% set statusCode = statusCode ?? 500 %}
+{% set errorTitle = 'Something went wrong'|t %}
+{% set errorText = 'An unexpected error occurred. Please try again later.'|t %}

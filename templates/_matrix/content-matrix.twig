@@ -1,0 +1,58 @@
+{#
+ # Rendert Matrix-Blöcke über eine feste Zuordnung bekannter Handles zu Adaptern.
+ # Adapter lösen Felder auf und rufen UI-Komponenten auf. Unbekannte Typen werden
+ # übersprungen und nur in der Entwicklungsumgebung sichtbar gemeldet.
+ #
+ # @param array blocks Bereits abgefragte Matrix-Einträge (mit eager geladenen Assets)
+ #}
+
+{%- set adapters = {
+    image: '_matrix/blocks/image.twig',
+    text: '_matrix/blocks/text.twig',
+    textImage: '_matrix/blocks/text-image.twig',
+    callToAction: '_matrix/blocks/call-to-action.twig',
+    infobox: '_matrix/blocks/infobox.twig',
+    imageGallery: '_matrix/blocks/image-gallery.twig',
+    imageSlider: '_matrix/blocks/image-slider.twig',
+    colorbox: '_matrix/blocks/colorbox.twig',
+    downloads: '_matrix/blocks/downloads.twig',
+} -%}
+
+{#- Akzent-Optionen mit Farbregel in theme.css; unbekannte Werte bleiben neutral -#}
+{%- set accents = ['subtle', 'strong', 'brand'] -%}
+
+{#- Gleicher Hintergrund wie der vorherige Block: Abstand nur einmal (section--joined) -#}
+{%- set previousAccent = null -%}
+
+{% for block in blocks ?? [] %}
+    {%- set handle = block.type.handle -%}
+    {%- set adapter = adapters[handle] ?? null -%}
+    {%- set accent = block.akzent.value ?? null -%}
+    {%- set accent = accent in accents ? accent : null -%}
+
+    {% if adapter %}
+        <section {{ attr({
+            class: [
+                'section',
+                'matrix-block',
+                'matrix-block--' ~ handle|kebab,
+                not loop.first and accent == previousAccent ? 'section--joined' : null,
+            ],
+            'data-block': handle,
+            'data-accent': accent,
+        }) }}>
+            {% include adapter with { block: block } only %}
+        </section>
+
+        {%- set previousAccent = accent -%}
+    {% elseif craft.app.config.general.devMode %}
+        {%- set previousAccent = null -%}
+        <div class="wrapper section">
+            {% include '_components/ui/alert/alert.twig' with {
+                variant: 'warning',
+                title: 'Unknown block type'|t,
+                text: handle|e,
+            } only %}
+        </div>
+    {% endif %}
+{% endfor %}

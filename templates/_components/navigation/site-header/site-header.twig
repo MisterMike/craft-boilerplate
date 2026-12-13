@@ -1,0 +1,28 @@
+{#
+ # Seitenkopf – Logo bzw. Site-Name, Hauptnavigation, Sprach- und Theme-Wechsel.
+ #
+ # @param string siteName  Name der Website
+ # @param string homeUrl   URL der Startseite
+ # @param array  items     Navigationseinträge { label, url, current?, active?, children? }
+ # @param array  languages Sprachen für den Sprachwechsel (optional)
+ #}
+
+<header class="site-header">
+    <div class="wrapper wrapper--wide site-header__inner">
+        <a class="site-header__brand" href="{{ homeUrl }}">{{ siteName }}</a>
+
+        {% include '_components/navigation/main-navigation/main-navigation.twig' with { items: items ?? [] } only %}
+
+        <div class="site-header__tools">
+            <div class="hidden lg:flex lg:items-center lg:gap-2">
+                {% include '_components/navigation/language-switcher/language-switcher.twig' with { languages: languages ?? [] } only %}
+                {% include '_components/navigation/theme-switcher/theme-switcher.twig' with { id: 'header-theme' } only %}
+            </div>
+
+            {% include '_components/navigation/mobile-navigation/mobile-navigation.twig' with {
+                items: items ?? [],
+                languages: languages ?? [],
+            } only %}
+        </div>
+    </div>
+</header>

@@ -1,0 +1,135 @@
+# Umfassende Prüfung des Starterkits selbst, nur manuell über "Run workflow".
+#
+# Installiert Craft auf dem Runner aus der Project Config gegen eine isolierte
+# MariaDB, prüft Idempotenz, Twig, Felder, Bundle-Grössen und Browser-Tests.
+# Für die Weiterentwicklung und Freigabe des Starters gedacht; keine
+# Voraussetzung für Kundenprojekte und ohne jedes Deployment.
+name: Starterkit-Tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Starterkit prüfen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: craft
+          MARIADB_USER: craft
+          MARIADB_PASSWORD: craft
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      BASE_URL: http://127.0.0.1:8080
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # Werkzeuge: PHP und Composer für Craft, Node für Build und Playwright
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, gd, intl, mbstring, pdo_mysql, zip
+          tools: composer:v2
+          coverage: none
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: npm ci
+
+      # Frontend: Qualität, Build, Manifest und Bundle-Grössen
+      - name: Qualitätsprüfung
+        run: npm run check
+
+      - run: npm run build
+
+      # Im Starter ist auch der Styleguide-Einstiegspunkt Pflicht
+      - name: Build und Vite-Manifest prüfen
+        run: node scripts/check-build.js frontend/js/styleguide.js
+
+      - name: Bundle-Grössen
+        run: npm run analyze
+
+      # Craft: Umgebung aus .env.example, Installation aus der Project Config
+      - name: Umgebung aus .env.example ableiten
+        run: |
+          cp .env.example .env
+          sed -i \
+            -e "s|^CRAFT_DB_SERVER=.*|CRAFT_DB_SERVER=127.0.0.1|" \
+            -e "s|^CRAFT_DB_DATABASE=.*|CRAFT_DB_DATABASE=craft|" \
+            -e "s|^CRAFT_DB_USER=.*|CRAFT_DB_USER=craft|" \
+            -e "s|^CRAFT_DB_PASSWORD=.*|CRAFT_DB_PASSWORD=craft|" \
+            -e "s|^PRIMARY_SITE_URL=.*|PRIMARY_SITE_URL=${BASE_URL}|" \
+            -e "s|^VITE_DEV_SERVER_PUBLIC=.*|VITE_DEV_SERVER_PUBLIC=|" \
+            .env
+          php craft setup/app-id > /dev/null
+          php craft setup/keys > /dev/null
+          mkdir -p web/uploads/images web/uploads/documents storage
+
+      - name: Craft aus der Project Config installieren
+        run: |
+          printf '%s\n' "$(openssl rand -base64 24)" \
+            | bash scripts/setup/craft-install.sh ci@example.test admin
+
+      # Idempotenz: zweiter Lauf ohne Änderungen, Project Config ohne Diff
+      - name: Zweiter Lauf ohne Änderungen
+        run: |
+          bash scripts/setup/craft-install.sh ci@example.test admin < /dev/null
+          php craft up --interactive=0
+          php craft project-config/diff | tee /tmp/diff.txt
+          grep -q "No pending project config YAML changes" /tmp/diff.txt
+
+      - name: Twig-Syntax mit Craft prüfen
+        run: php scripts/craft/lint-twig.php
+
+      # Wiederverwendete Felder: zwei CTA-Instanzen derselben fieldUid
+      - name: Testinhalte anlegen und CTA-Instanzen prüfen
+        run: |
+          php scripts/craft/test-content.php seed
+          php scripts/craft/test-content.php check-cta
+
+      # Lokaler PHP-Webserver als Ziel für Smoke-Test und Browser-Tests
+      - name: Webserver starten und Smoke-Test
+        run: |
+          php -S 127.0.0.1:8080 -t web scripts/ci/router.php > /tmp/php-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs -o /dev/null "$BASE_URL/admin/login" && break; sleep 1; done
+          for path in / /styleguide /admin/login /starter-test; do
+            test "$(curl -s -o /dev/null -w '%{http_code}' "$BASE_URL$path")" = 200 || { echo "Fehler: $path"; exit 1; }
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$BASE_URL/setup-smoke-test-404")" = 404
+
+      # Playwright mit axe: Interaktionen, Accessibility, Kontrast, Screenshots
+      - name: Browser-Tests
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7

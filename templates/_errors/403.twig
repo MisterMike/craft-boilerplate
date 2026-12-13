@@ -1,0 +1,7 @@
+{# Fehlerseite 403: Zugriff verweigert. #}
+
+{% extends '_layouts/error.twig' %}
+
+{% set statusCode = 403 %}
+{% set errorTitle = 'Access denied'|t %}
+{% set errorText = 'You do not have permission to view this page.'|t %}

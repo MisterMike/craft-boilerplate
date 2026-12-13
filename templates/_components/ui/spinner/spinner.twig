@@ -1,0 +1,18 @@
+{#
+ # Spinner – Ladeindikator; mit Label als Statusmeldung, sonst dekorativ.
+ #
+ # @param string|null label Zugänglicher Text, z. B. "Wird geladen"
+ # @param string      size  sm | md | lg (Standard: md)
+ #}
+
+{%- set label = label ?? null -%}
+
+<span {{ attr({
+    class: ['spinner', 'spinner--' ~ (size ?? 'md')],
+    role: label ? 'status' : null,
+    'aria-hidden': label ? null : 'true',
+}) }}>
+    {%- if label -%}
+        <span class="sr-only">{{ label }}</span>
+    {%- endif -%}
+</span>

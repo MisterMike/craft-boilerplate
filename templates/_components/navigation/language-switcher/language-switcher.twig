@@ -1,0 +1,29 @@
+{#
+ # Sprachwechsel – Links auf dieselbe Seite in anderen Sprachen.
+ # Wird nur bei mehreren Sprachen ausgegeben.
+ #
+ # @param array languages Liste von { label, shortLabel, url, lang, current? }
+ #}
+
+{%- set languages = languages ?? [] -%}
+
+{% if languages|length > 1 %}
+    <nav class="language-switcher" aria-label="{{ 'Language'|t }}">
+        <ul class="language-switcher__list" role="list">
+            {% for language in languages %}
+                <li>
+                    <a {{ attr({
+                        class: 'language-switcher__link',
+                        href: language.url,
+                        hreflang: language.lang,
+                        lang: language.lang,
+                        'aria-current': (language.current ?? false) ? 'true' : null,
+                    }) }}>
+                        <span aria-hidden="true">{{ language.shortLabel ?? language.lang|upper }}</span>
+                        <span class="sr-only">{{ language.label }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+{% endif %}

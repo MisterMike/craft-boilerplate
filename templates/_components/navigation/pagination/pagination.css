@@ -1,0 +1,45 @@
+/* Pagination: Seitenzahlen mit hervorgehobener aktueller Seite. */
+
+@layer components {
+    .pagination__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .pagination__page,
+    .pagination__gap {
+        display: inline-grid;
+        place-items: center;
+        min-inline-size: var(--target-size);
+        min-block-size: var(--target-size);
+        padding-inline: 0.5rem;
+        border-radius: var(--radius-button);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .pagination__page {
+        color: var(--color-ink);
+        text-decoration: none;
+    }
+
+    .pagination__page:hover {
+        background: var(--color-hover);
+        color: var(--color-heading);
+    }
+
+    .pagination__page[aria-current="page"] {
+        background: var(--color-primary);
+        color: var(--color-on-primary);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .pagination__gap {
+        color: var(--color-muted);
+    }
+}

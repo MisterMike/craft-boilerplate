@@ -1,0 +1,8 @@
+/* Text und Bild: abgerundetes Bild neben dem Text. */
+
+@layer components {
+    .media-text__media img {
+        inline-size: 100%;
+        border-radius: var(--radius-card);
+    }
+}

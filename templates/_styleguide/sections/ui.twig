@@ -1,0 +1,130 @@
+{#
+ # Styleguide: UI-Komponenten mit Varianten, Zuständen und Grenzfällen.
+ #
+ # @param array samples Beispieldaten
+ #}
+
+{% set code %}{% verbatim %}
+<div class="cluster">
+    {% include '_components/ui/button/button.twig' with { label: 'Primary' } only %}
+    {% include '_components/ui/button/button.twig' with { label: 'Secondary', variant: 'secondary' } only %}
+    {% include '_components/ui/button/button.twig' with { label: 'Outline', variant: 'outline' } only %}
+    {% include '_components/ui/button/button.twig' with { label: 'Ghost', variant: 'ghost' } only %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Button: Varianten', code: code } only %}
+
+{% set code %}{% verbatim %}
+<div class="cluster">
+    {% include '_components/ui/button/button.twig' with { label: 'Mit Icon', icon: 'arrow-right' } only %}
+    {% include '_components/ui/button/button.twig' with { label: 'Klein', size: 'sm', variant: 'outline' } only %}
+    {% include '_components/ui/button/button.twig' with { label: 'Link', url: '#', variant: 'secondary' } only %}
+    {% include '_components/ui/button/button.twig' with { label: 'Extern', url: 'https://craftcms.com', external: true, icon: 'external-link', variant: 'outline' } only %}
+    {% include '_components/ui/button/button.twig' with { label: 'Deaktiviert', disabled: true } only %}
+    {% include '_components/ui/button/button.twig' with { label: 'Wird gesendet', loading: true } only %}
+    {% include '_components/ui/button/button.twig' with { label: 'Ein sehr langer Buttontext, der auf schmalen Bildschirmen umbrechen muss', variant: 'outline' } only %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Button: Zustände und Grenzfälle', code: code } only %}
+
+{% set code %}{% verbatim %}
+<div class="cluster">
+    {% include '_components/ui/icon-button/icon-button.twig' with { icon: 'search', label: 'Suchen' } only %}
+    {% include '_components/ui/icon-button/icon-button.twig' with { icon: 'close', label: 'Schliessen', variant: 'outline' } only %}
+    {% include '_components/ui/icon-button/icon-button.twig' with { icon: 'arrow-right', label: 'Weiter', variant: 'primary' } only %}
+    {% include '_components/ui/icon-button/icon-button.twig' with { icon: 'download', label: 'Herunterladen', size: 'sm', variant: 'outline' } only %}
+    {% include '_components/ui/icon-button/icon-button.twig' with { icon: 'chevron-right', label: 'Deaktiviert', disabled: true, variant: 'outline' } only %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Icon-Button', code: code } only %}
+
+{% set code %}{% verbatim %}
+<div class="cluster">
+    {% for variant in ['neutral', 'primary', 'info', 'success', 'warning', 'danger'] %}
+        {% include '_components/ui/badge/badge.twig' with { label: variant|capitalize, variant: variant } only %}
+    {% endfor %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Badge', code: code } only %}
+
+{% set code %}{% verbatim %}
+<div class="stack">
+    {% include '_components/ui/alert/alert.twig' with { title: 'Information', text: 'Ein neutraler Hinweis mit <a href="#">Link</a>.' } only %}
+    {% include '_components/ui/alert/alert.twig' with { variant: 'success', title: 'Gespeichert', text: 'Die Änderungen wurden übernommen.' } only %}
+    {% include '_components/ui/alert/alert.twig' with { variant: 'warning', title: 'Achtung', text: 'Bitte prüfen Sie die Angaben.' } only %}
+    {% include '_components/ui/alert/alert.twig' with { variant: 'danger', title: 'Fehler', text: 'Das Formular konnte nicht gesendet werden.', role: 'alert' } only %}
+    {% include '_components/ui/alert/alert.twig' with { text: 'Ohne Titel und mit sehr langem Text: Donaudampfschifffahrtsgesellschaftskapitänskajütenschlüsselanhänger, damit der Umbruch geprüft werden kann.' } only %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Alert', code: code } only %}
+
+{% set code %}{% verbatim %}
+<div class="cluster" x-data>
+    {% include '_components/ui/button/button.twig' with {
+        label: 'Erfolg melden',
+        variant: 'outline',
+        attributes: { 'x-on:click': "$store.notifications.notify('Gespeichert.', { type: 'success' })" },
+    } only %}
+    {% include '_components/ui/button/button.twig' with {
+        label: 'Fehler melden',
+        variant: 'outline',
+        attributes: { 'x-on:click': "$store.notifications.notify('Das hat nicht geklappt.', { type: 'danger', timeout: 0 })" },
+    } only %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with {
+    title: 'Toast',
+    description: 'Meldungen über den Store; der Toast-Bereich ist im Grundlayout eingebunden. timeout: 0 blendet nicht automatisch aus.',
+    code: code,
+} only %}
+
+{% set code %}{% verbatim %}
+{% embed '_components/ui/dialog/dialog.twig' with { id: 'sg-dialog', title: 'Beispieldialog', triggerLabel: 'Dialog öffnen' } only %}
+    {% block body %}
+        <p>Der Fokus bleibt im Dialog. Esc, der Schliessen-Button oder ein Klick auf den Hintergrund schliessen ihn; danach kehrt der Fokus zum Auslöser zurück.</p>
+        {% include '_components/forms/input/input.twig' with { name: 'dialogName', label: 'Name', id: 'sg-dialog-name' } only %}
+    {% endblock %}
+{% endembed %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Dialog', code: code } only %}
+
+{% set code %}{% verbatim %}
+<p>
+    Die Bearbeitungszeit beträgt
+    {% include '_components/ui/tooltip/tooltip.twig' with { id: 'sg-tooltip', label: 'drei Werktage', text: 'Gerechnet ab Eingang der vollständigen Unterlagen.' } only %}.
+    Ohne Label:
+    {% include '_components/ui/tooltip/tooltip.twig' with { id: 'sg-tooltip-icon', text: 'Ergänzender Hinweis' } only %}
+</p>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Tooltip', code: code } only %}
+
+{% set code %}{% verbatim %}
+<div class="grid gap-6 sm:grid-cols-3">
+    <div class="cluster">
+        {% include '_components/ui/spinner/spinner.twig' with { size: 'sm' } only %}
+        {% include '_components/ui/spinner/spinner.twig' with { label: 'Wird geladen' } only %}
+        {% include '_components/ui/spinner/spinner.twig' with { size: 'lg' } only %}
+    </div>
+    {% include '_components/ui/skeleton/skeleton.twig' with { lines: 3 } only %}
+    {% include '_components/ui/skeleton/skeleton.twig' with { variant: 'block', ratio: '4 / 3' } only %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Ladeindikator und Skeleton', code: code } only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/ui/empty-state/empty-state.twig' with {
+    title: 'Keine Einträge gefunden',
+    text: 'Passen Sie die Filter an oder versuchen Sie es später erneut.',
+    action: { label: 'Filter zurücksetzen', url: '#' },
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Leerzustand', code: code } only %}
+
+{% set code %}{% verbatim %}
+<p>Oberhalb</p>
+{% include '_components/ui/divider/divider.twig' only %}
+<p>Zwischen den Trennern</p>
+{% include '_components/ui/divider/divider.twig' with { label: 'oder' } only %}
+<p>Unterhalb</p>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Trenner', code: code } only %}

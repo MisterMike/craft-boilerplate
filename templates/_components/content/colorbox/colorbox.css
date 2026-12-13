@@ -1,0 +1,42 @@
+/* Farbbox: flächige Hervorhebung in drei neutralen Farben. */
+
+@layer components {
+    .colorbox {
+        --colorbox-bg: color-mix(in oklch, currentcolor 6%, transparent);
+        --colorbox-text: var(--color-ink);
+
+        display: flex;
+        gap: var(--gap-medium);
+        align-items: flex-start;
+        padding: var(--gap-medium);
+        border-radius: var(--radius-card);
+        background: var(--colorbox-bg);
+        color: var(--colorbox-text);
+    }
+
+    .colorbox--primary {
+        --colorbox-bg: var(--color-primary);
+        --colorbox-text: var(--color-on-primary);
+    }
+
+    .colorbox--contrast {
+        --colorbox-bg: var(--color-ink);
+        --colorbox-text: var(--color-background);
+    }
+
+    .colorbox :is(h2, h3, h4, a, a:hover) {
+        color: inherit;
+    }
+
+    .colorbox__icon {
+        flex-shrink: 0;
+        inline-size: 2rem;
+        block-size: 2rem;
+    }
+
+    .colorbox__icon svg {
+        inline-size: 100%;
+        block-size: 100%;
+        fill: currentcolor;
+    }
+}

@@ -1,0 +1,238 @@
+# Deployment auf Shared Hosting (z. B. Hostpoint) per rsync über SSH.
+#
+# Ein Job auf einem Runner: prüfen, bauen, übertragen, Craft aktualisieren.
+# Der Server braucht PHP und Composer, aber weder Node noch Docker.
+#
+#   develop → Environment "staging"
+#   main    → Environment "production"
+#   "Run workflow" deployt den gewählten Branch nach derselben Zuordnung,
+#   standardmässig als Dry-Run (zeigt nur die Dateiänderungen).
+#
+# Im Starter ausgeschaltet. Aktivieren mit der Repository-Variable
+# DEPLOY_ENABLED=true und den Environments aus docs/DEPLOYMENT.md.
+name: Deploy
+
+on:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Nur Dateiänderungen anzeigen'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+      url: ${{ vars.SITE_URL }}
+    # Nie zwei Deployments auf dasselbe Ziel; ein laufendes wird nicht abgebrochen
+    concurrency:
+      group: deploy-${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+      cancel-in-progress: false
+    env:
+      DEPLOY_ENV: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+      REMOTE_PHP: ${{ vars.REMOTE_PHP || 'php' }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      CLEAR_CP_RESOURCES: ${{ vars.CLEAR_CP_RESOURCES || 'false' }}
+      # Push-Deployments sind immer echt; Dry-Run nur über "Run workflow"
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+
+    steps:
+      # 1. Repository auschecken
+      - uses: actions/checkout@v5
+
+      # 2. Konfiguration prüfen, bevor irgendetwas auf dem Server passiert
+      - name: Konfiguration prüfen
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+
+          # Production nur aus main, Staging nur aus develop
+          case "$GITHUB_REF:$DEPLOY_ENV" in
+            refs/heads/main:production | refs/heads/develop:staging) ;;
+            *) fail "Branch $GITHUB_REF_NAME wird nicht deployt (nur main und develop)." ;;
+          esac
+
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_PATH SITE_URL SSH_PRIVATE_KEY SSH_KNOWN_HOSTS; do
+            [ -n "${!name}" ] || fail "$name fehlt im Environment $DEPLOY_ENV."
+          done
+
+          # Zielpfad relativ zum Home (www/ch.example.staging) oder absolut;
+          # keine versteckten Segmente, kein .., kein ~, keine Leerzeichen
+          segment='[A-Za-z0-9_-][A-Za-z0-9._-]*'
+          [[ "$DEPLOY_PATH" =~ ^/?$segment(/$segment)*/?$ ]] || fail "DEPLOY_PATH '$DEPLOY_PATH' ist unzulässig."
+          [[ "$DEPLOY_HOST$DEPLOY_USER" =~ ^[A-Za-z0-9._-]+$ ]] || fail "DEPLOY_HOST oder DEPLOY_USER ist unzulässig."
+          [[ "$DEPLOY_PORT" =~ ^[0-9]+$ ]] || fail "DEPLOY_PORT ist keine Zahl."
+          [[ "$REMOTE_PHP" =~ ^[A-Za-z0-9._/-]+$ ]] || fail "REMOTE_PHP ist unzulässig."
+          [[ "$SITE_URL" =~ ^https?://[^[:space:]]+$ ]] || fail "SITE_URL muss mit http:// oder https:// beginnen."
+          echo "DEPLOY_PATH=${DEPLOY_PATH%/}" >> "$GITHUB_ENV"
+          echo "SITE_URL=${SITE_URL%/}" >> "$GITHUB_ENV"
+
+          # Ohne diese Einträge würde rsync --delete Serverdaten löschen
+          for path in /.env /config/license.key /storage/ /vendor/ /web/uploads/ /web/cpresources/ /web/.well-known/; do
+            grep -qxF "$path" deployment-exclude-list.txt 2>/dev/null || fail "$path fehlt in deployment-exclude-list.txt."
+          done
+
+      # 3.–7. Frontend nur auf dem Runner bauen und prüfen
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Qualitätsprüfung (Komponenten, Tokens, Lint, Format)
+        run: npm run check
+
+      - run: npm run build
+
+      - name: Build und Vite-Manifest prüfen
+        run: node scripts/check-build.js
+
+      # 8. SSH nur mit hinterlegtem Host-Schlüssel; Ziel muss existieren, darf
+      #    nicht Root oder Home sein und braucht eine .env mit passendem
+      #    CRAFT_ENVIRONMENT (verhindert Verwechslungen zwischen den Zielen)
+      - name: SSH einrichten und Zielverzeichnis prüfen
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host deploy-target
+            HostName $DEPLOY_HOST
+            User $DEPLOY_USER
+            Port $DEPLOY_PORT
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            UserKnownHostsFile ~/.ssh/known_hosts
+          EOF
+
+          ssh deploy-target bash -s -- "$DEPLOY_PATH" "$DEPLOY_ENV" <<'EOF'
+          set -euo pipefail
+          cd "$1" 2>/dev/null || { echo "::error::Zielverzeichnis $1 fehlt auf dem Server."; exit 1; }
+          target="$(pwd -P)"
+          home="$(cd ~ && pwd -P)"
+          if [ "$target" = / ] || [[ "$home/" == "$target"/* ]]; then
+            echo "::error::Ziel $target ist Root, Home oder ein übergeordnetes Verzeichnis."; exit 1
+          fi
+          grep -Eq "^CRAFT_ENVIRONMENT=[\"']?$2[\"']?[[:space:]]*$" .env 2>/dev/null \
+            || { echo "::error::$target/.env fehlt oder enthält nicht CRAFT_ENVIRONMENT=$2."; exit 1; }
+          echo "Ziel geprüft: $target"
+          EOF
+
+      # 9. Optional (DEPLOY_BACKUP=true): DB-Backup vor der Übertragung nach
+      #    storage/backups. Setzt ein installiertes Craft voraus; fehlt etwas,
+      #    bricht das Deployment ab. Bei der Erstinstallation nicht aktivieren.
+      #    craft up sichert ohnehin vor ausstehenden Migrationen.
+      - name: Datenbank-Backup
+        if: vars.DEPLOY_BACKUP == 'true' && env.DRY_RUN != 'true'
+        run: |
+          ssh deploy-target bash -s -- "$DEPLOY_PATH" "$REMOTE_PHP" <<'EOF'
+          set -euo pipefail
+          cd "$1"
+          fail() { echo "::error::Backup nicht möglich: $1 DEPLOY_BACKUP erst nach der Erstinstallation aktivieren."; exit 1; }
+          [ -f craft ] || fail "craft fehlt auf dem Server."
+          [ -f vendor/autoload.php ] || fail "vendor/ fehlt auf dem Server."
+          "$2" craft install/check >/dev/null 2>&1 || fail "Craft ist nicht installiert oder die Datenbank ist nicht erreichbar."
+          "$2" craft db/backup --interactive=0 || fail "craft db/backup ist fehlgeschlagen."
+          EOF
+
+      # 10. Alles übertragen ausser den Einträgen der Exclude-Liste;
+      #     dort genannte Serverpfade bleiben trotz --delete unangetastet.
+      #     Im Dry-Run nur anzeigen: ">f" = Übertragung, "*deleting" = Löschung.
+      - name: ${{ env.DRY_RUN == 'true' && 'Dateiänderungen anzeigen (Dry-Run)' || 'Dateien übertragen' }}
+        run: |
+          dry_run=()
+          if [ "$DRY_RUN" = true ]; then dry_run=(--dry-run); fi
+          rsync -az --delete --delay-updates --itemize-changes --stats "${dry_run[@]}" \
+            --exclude-from=deployment-exclude-list.txt \
+            ./ "deploy-target:$DEPLOY_PATH/"
+
+      # 11. vendor/ entsteht auf dem Server, mit derselben PHP-CLI wie Craft
+      - name: Composer auf dem Server
+        if: env.DRY_RUN != 'true'
+        run: |
+          ssh deploy-target bash -s -- "$DEPLOY_PATH" "$REMOTE_PHP" <<'EOF'
+          set -euo pipefail
+          cd "$1"
+          echo "PHP $("$2" -r 'echo PHP_VERSION;')"
+          composer=(composer)
+          [ "$2" = php ] || composer=("$2" "$(command -v composer)")
+          "${composer[@]}" install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress
+          EOF
+
+      # 12.–14. Migrationen und Project Config, Caches, optional CP Resources
+      - name: Craft aktualisieren
+        if: env.DRY_RUN != 'true'
+        run: |
+          ssh deploy-target bash -s -- "$DEPLOY_PATH" "$REMOTE_PHP" "$CLEAR_CP_RESOURCES" <<'EOF'
+          set -euo pipefail
+          cd "$1"
+          mkdir -p storage web/uploads web/cpresources
+
+          if ! "$2" craft install/check >/dev/null 2>&1; then
+            echo "::error::Craft ist nicht installiert oder die Datenbank ist nicht erreichbar."
+            echo "Bei der Erstinstallation: siehe docs/DEPLOYMENT.md, danach Workflow erneut ausführen."
+            exit 1
+          fi
+
+          "$2" craft up --interactive=0
+          "$2" craft clear-caches/all --interactive=0
+
+          # Hostpoint/NFS: Craft überspringt beim Leeren Dateien in grossen
+          # Ordnern und publiziert sie danach nicht neu. Deshalb hier gründlich
+          # leeren, aber nur, wenn der Ordner wirklich im Projekt liegt.
+          if [ "$3" = true ]; then
+            cp_dir="$(pwd -P)/web/cpresources"
+            [ "$(cd "$cp_dir" && pwd -P)" = "$cp_dir" ] \
+              || { echo "::error::$cp_dir ist ein Symlink oder liegt ausserhalb."; exit 1; }
+            find "$cp_dir" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+            echo "web/cpresources geleert."
+          fi
+          EOF
+
+      # 15. Startseite 200 und ohne Vite-Devserver, Styleguide nicht öffentlich.
+      #     SITE_BASIC_AUTH für geschütztes Staging (nur an SITE_URL gesendet).
+      - name: Smoke-Test
+        if: env.DRY_RUN != 'true'
+        env:
+          SITE_BASIC_AUTH: ${{ secrets.SITE_BASIC_AUTH }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          auth=()
+          if [ -n "$SITE_BASIC_AUTH" ]; then auth=(--user "$SITE_BASIC_AUTH"); fi
+          status() {
+            curl -sS -L --max-time 20 --retry 3 --retry-delay 5 "${auth[@]}" -o "${2:-/dev/null}" -w '%{http_code}' "$1"
+          }
+
+          [ "$(status "$SITE_URL/" home.html)" = 200 ] || fail "Startseite antwortet nicht mit 200."
+          ! grep -Eq ':5173|@vite/client' home.html || fail "Startseite verweist auf den Vite-Devserver."
+
+          [ "$(status "$SITE_URL/styleguide")" = 404 ] || fail "Styleguide ist öffentlich erreichbar."
+
+      - name: SSH-Schlüssel entfernen
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

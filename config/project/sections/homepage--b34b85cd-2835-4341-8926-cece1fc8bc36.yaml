@@ -1,0 +1,22 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 6f40c66f-1789-4971-87ea-b7e1c7bbf8a8 # Startseite
+handle: homepage
+maxAuthors: 1
+minAuthors: 1
+name: Startseite
+previewTargets:
+  -
+    label: Seite
+    refresh: true
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  eb027733-4a31-486a-b08e-21443b9cd9ec: # $CRAFT_SITE_NAME
+    enabledByDefault: true
+    hasUrls: true
+    template: _entries/homepage
+    uriFormat: __home__
+type: single

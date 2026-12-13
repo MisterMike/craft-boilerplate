@@ -1,0 +1,63 @@
+{#
+ # Button – Aktion oder Link in vier Varianten.
+ #
+ # @param string      label        Sichtbarer Text
+ # @param string|null url          Mit URL entsteht ein Link, sonst ein <button>
+ # @param string      variant      primary | secondary | outline | ghost (Standard: primary)
+ # @param string      size         md | sm (Standard: md)
+ # @param string      type         button | submit | reset, nur ohne URL (Standard: button)
+ # @param string|null icon         Icon-Name aus templates/_icons
+ # @param string      iconPosition start | end (Standard: end)
+ # @param bool        disabled     Deaktiviert den Button
+ # @param bool        loading      Zeigt einen Ladeindikator und deaktiviert den Button
+ # @param bool        external     Öffnet den Link in einem neuen Tab
+ # @param array       attributes   Zusätzliche HTML-Attribute, z. B. für Alpine
+ #}
+
+{%- set variant = variant ?? 'primary' -%}
+{%- set loading = loading ?? false -%}
+{%- set isDisabled = (disabled ?? false) or loading -%}
+{%- set external = external ?? false -%}
+{%- set iconPosition = iconPosition ?? 'end' -%}
+
+{%- set classes = [
+    'button',
+    'button--' ~ variant,
+    (size ?? 'md') == 'sm' ? 'button--sm',
+    loading ? 'is-loading',
+]|filter -%}
+
+{#- Inhalt: optionales Icon, Text und Ladeindikator -#}
+{%- set content -%}
+    {%- if loading -%}
+        {% include '_components/ui/spinner/spinner.twig' with { size: 'sm' } only %}
+    {%- elseif (icon ?? null) and iconPosition == 'start' -%}
+        {% include '_components/ui/icon/icon.twig' with { name: icon } only %}
+    {%- endif -%}
+    <span>{{ label }}</span>
+    {%- if external -%}
+        <span class="sr-only"> {{ '(opens in a new tab)'|t }}</span>
+    {%- endif -%}
+    {%- if (icon ?? null) and iconPosition == 'end' and not loading -%}
+        {% include '_components/ui/icon/icon.twig' with { name: icon } only %}
+    {%- endif -%}
+{%- endset -%}
+
+{#- Link, deaktivierter Link oder Button -#}
+{%- if url ?? null -%}
+    <a {{ attr({
+        class: classes,
+        href: isDisabled ? null : url,
+        role: isDisabled ? 'link' : null,
+        'aria-disabled': isDisabled ? 'true' : null,
+        target: external ? '_blank' : null,
+        rel: external ? 'noopener' : null,
+    }|merge(attributes ?? {})) }}>{{ content }}</a>
+{%- else -%}
+    <button {{ attr({
+        class: classes,
+        type: type ?? 'button',
+        disabled: isDisabled,
+        'aria-busy': loading ? 'true' : null,
+    }|merge(attributes ?? {})) }}>{{ content }}</button>
+{%- endif -%}

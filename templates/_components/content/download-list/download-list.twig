@@ -1,0 +1,34 @@
+{#
+ # Download-Liste – Dateien mit Typ und Grösse.
+ # Die Assets werden vor dem Aufruf in einfache Daten umgewandelt.
+ #
+ # @param array       items Liste von { title, url, extension, size } (size in Bytes)
+ # @param string|null title Überschrift
+ # @param string      headingLevel h2–h4 (Standard: h2)
+ #}
+
+{%- set items = items ?? [] -%}
+{%- set headingTag = headingLevel ?? 'h2' -%}
+
+{% if items is not empty %}
+    <div class="download-list stack stack--s">
+        {% if title ?? null %}
+            <{{ headingTag }} class="download-list__title">{{ title }}</{{ headingTag }}>
+        {% endif %}
+
+        <ul class="download-list__items" role="list">
+            {% for item in items %}
+                <li>
+                    <a class="download-list__link" href="{{ item.url }}" download>
+                        {% include '_components/ui/icon/icon.twig' with { name: 'file', class: 'download-list__icon' } only %}
+                        <span class="download-list__name">{{ item.title }}</span>
+                        <span class="download-list__meta">
+                            {{- [item.extension|upper, item.size ? item.size|filesize]|filter|join(', ') -}}
+                        </span>
+                        {% include '_components/ui/icon/icon.twig' with { name: 'download' } only %}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}

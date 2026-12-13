@@ -1,0 +1,35 @@
+{#
+ # Hauptnavigation – horizontale Navigation ab grossen Bildschirmen.
+ # Unterpunkte erscheinen in einem Dropdown; der erste Eintrag verlinkt die Elternseite.
+ #
+ # @param array  items    Liste von { label, url, current?, active?, children? }
+ # @param string label    Zugänglicher Name (Standard: "Main navigation" übersetzt)
+ # @param string idPrefix Präfix für Dropdown-IDs bei mehreren Instanzen (Standard: main-navigation)
+ #}
+
+<nav class="main-navigation" aria-label="{{ label ?? 'Main navigation'|t }}">
+    <ul class="main-navigation__list" role="list">
+        {% for item in items ?? [] %}
+            <li>
+                {% if item.children ?? [] is not empty %}
+                    {% include '_components/navigation/dropdown/dropdown.twig' with {
+                        id: (idPrefix ?? 'main-navigation') ~ '-' ~ loop.index,
+                        label: item.label,
+                        active: (item.active ?? false) or (item.current ?? false),
+                        items: [{
+                            label: 'Overview: {page}'|t(params = { page: item.label }),
+                            url: item.url,
+                            current: item.current ?? false,
+                        }]|merge(item.children),
+                    } only %}
+                {% else %}
+                    <a {{ attr({
+                        class: ['main-navigation__link', (item.active ?? false) ? 'is-active'],
+                        href: item.url,
+                        'aria-current': (item.current ?? false) ? 'page' : null,
+                    }) }}>{{ item.label }}</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</nav>

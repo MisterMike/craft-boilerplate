@@ -1,0 +1,48 @@
+{#
+ # Pagination – Seitennavigation für Listen.
+ # Die Seitenliste wird vor dem Aufruf aufbereitet (z. B. aus Craft paginate).
+ #
+ # @param array       pages   Liste von { number, url, current? }; number null für Auslassung
+ # @param string|null prevUrl URL der vorherigen Seite
+ # @param string|null nextUrl URL der nächsten Seite
+ #}
+
+<nav class="pagination" aria-label="{{ 'Pagination'|t }}">
+    <ul class="pagination__list" role="list">
+        <li>
+            {% include '_components/ui/icon-button/icon-button.twig' with {
+                icon: 'chevron-left',
+                label: 'Previous page'|t,
+                variant: 'outline',
+                url: prevUrl ?? null,
+                disabled: not (prevUrl ?? null),
+            } only %}
+        </li>
+
+        {% for page in pages ?? [] %}
+            <li>
+                {% if page.number is null %}
+                    <span class="pagination__gap" aria-hidden="true">…</span>
+                {% elseif page.current ?? false %}
+                    <a class="pagination__page" aria-current="page" href="{{ page.url }}">
+                        <span class="sr-only">{{ 'Page'|t }}</span> {{ page.number }}
+                    </a>
+                {% else %}
+                    <a class="pagination__page" href="{{ page.url }}">
+                        <span class="sr-only">{{ 'Page'|t }}</span> {{ page.number }}
+                    </a>
+                {% endif %}
+            </li>
+        {% endfor %}
+
+        <li>
+            {% include '_components/ui/icon-button/icon-button.twig' with {
+                icon: 'chevron-right',
+                label: 'Next page'|t,
+                variant: 'outline',
+                url: nextUrl ?? null,
+                disabled: not (nextUrl ?? null),
+            } only %}
+        </li>
+    </ul>
+</nav>

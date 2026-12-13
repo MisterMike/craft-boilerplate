@@ -1,0 +1,76 @@
+{#
+ # Galerie – Bildraster mit Grossansicht im nativen Dialog.
+ # Pfeiltasten wechseln das Bild, Esc schliesst, der Fokus kehrt zurück.
+ # Ohne JavaScript verlinken die Vorschaubilder direkt auf die Originale.
+ #
+ # @param array       images Assets oder Bilddaten
+ # @param string      id     Eindeutige ID pro Seite
+ # @param string|null title  Zugänglicher Name der Galerie
+ #}
+
+{%- set images = images ?? [] -%}
+{%- set label = title ?? 'Image gallery'|t -%}
+
+{% if images is not empty %}
+    <div class="gallery" x-data="gallery" x-on:keydown="onKeydown($event)">
+        <ul class="gallery__grid" role="list" aria-label="{{ label }}">
+            {% for image in images %}
+                {%- set altText = image.alt ?? '' -%}
+                <li>
+                    <a
+                        class="gallery__item"
+                        href="{{ image.url }}"
+                        data-gallery-item
+                        x-on:click.prevent="open({{ loop.index0 }})"
+                    >
+                        {% include '_components/media/image/image.twig' with { image: image, profile: 'gallery' } only %}
+                        <span class="sr-only">
+                            {{- 'Open image {current} of {total}'|t(params = {
+                                current: loop.index,
+                                total: images|length,
+                            }) -}}
+                        </span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <dialog class="gallery__dialog" aria-label="{{ label }}" x-ref="dialog" x-on:close="restoreFocus()">
+            <figure class="gallery__stage">
+                {% for image in images %}
+                    <div class="gallery__slide" x-show="current === {{ loop.index0 }}" x-cloak>
+                        {% include '_components/media/image/image.twig' with {
+                            image: image,
+                            profile: 'full',
+                            class: 'gallery__full',
+                        } only %}
+                    </div>
+                {% endfor %}
+                <figcaption class="gallery__status" aria-live="polite">
+                    <span x-text="(current + 1) + ' / ' + total"></span>
+                </figcaption>
+            </figure>
+
+            <div class="gallery__controls">
+                {% include '_components/ui/icon-button/icon-button.twig' with {
+                    icon: 'chevron-left',
+                    label: 'Previous image'|t,
+                    variant: 'outline',
+                    attributes: { 'x-on:click': 'previous()' },
+                } only %}
+                {% include '_components/ui/icon-button/icon-button.twig' with {
+                    icon: 'chevron-right',
+                    label: 'Next image'|t,
+                    variant: 'outline',
+                    attributes: { 'x-on:click': 'next()' },
+                } only %}
+                {% include '_components/ui/icon-button/icon-button.twig' with {
+                    icon: 'close',
+                    label: 'Close gallery'|t,
+                    variant: 'outline',
+                    attributes: { 'x-on:click': 'close()' },
+                } only %}
+            </div>
+        </dialog>
+    </div>
+{% endif %}

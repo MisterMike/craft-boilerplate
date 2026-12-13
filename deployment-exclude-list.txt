@@ -1,0 +1,92 @@
+# Ausschlussliste für rsync in .github/workflows/deploy.yml (mit --delete).
+#
+# Alles, was hier nicht steht, wird übertragen. Neue Verzeichnisse wie modules/
+# oder migrations/ gehen damit automatisch mit.
+# Ausgeschlossene Pfade werden weder übertragen noch auf dem Server gelöscht.
+# Deshalb nie --delete-excluded verwenden.
+#
+# Schreibweise:
+#   /pfad/   "/" am Anfang verankert am Projekt-Root, "/" am Ende nur Verzeichnisse.
+#            Ohne führenden "/" gilt ein Muster in jeder Tiefe:
+#            "src/" träfe auch modules/example/src/.
+#   *        passt nicht über "/" hinweg, ** schon.
+
+# Serverseitige Daten: nie überschreiben oder löschen
+# deploy.yml bricht ab, wenn eine dieser Zeilen fehlt.
+/.env
+/config/license.key
+/storage/
+/vendor/
+/web/uploads/
+/web/cpresources/
+/web/.well-known/
+
+# Projektspezifische Serverpfade bei Bedarf ergänzen, z. B.:
+# /web/.user.ini
+# /web/media/
+
+# Versionsverwaltung und CI
+/.git/
+/.github/
+/.gitignore
+/.gitattributes
+
+# Lokale Umgebung, Zugangsdaten und Editoren
+/.env.*
+/auth.json
+/.npmrc
+/.ddev/
+/.idea/
+/.vscode/
+/.editorconfig
+/.nvmrc
+/node_modules/
+
+# Frontend-Quellen: Vite baut sie auf dem Runner nach web/dist.
+# Was Twig zur Laufzeit liest, liegt unter templates/ (z. B. templates/_icons/).
+/frontend/
+/templates/_components/**/*.css
+/templates/_components/**/*.js
+
+# Build- und Prüfkonfiguration
+/package.json
+/package-lock.json
+/vite.config.js
+/eslint.config.js
+/stylelint.config.js
+/playwright.config.js
+/.prettierrc.json
+/.prettierignore
+/.eslintcache
+/.stylelintcache
+
+# Tests und Testberichte
+/tests/
+/test-results/
+/playwright-report/
+/coverage/
+
+# Entwicklungs-, Prüf- und CI-Skripte (scripts/ einzeln, damit neue
+# Laufzeitskripte, z. B. scripts/cron/, automatisch übertragen werden)
+/scripts/*.js
+/scripts/ci/
+/scripts/craft/
+/scripts/lib/
+/scripts/setup/
+/scripts/vite/
+/setup.sh
+
+# Dokumentation und Agentenanweisungen
+/docs/
+/README.md
+/CHANGELOG.md
+/AGENTS.md
+/CLAUDE.md
+/CODEX-PROMPT.md
+/project.zip
+/deployment-exclude-list.txt
+
+# Temporäre Dateien und Systemdateien (in jeder Tiefe)
+.DS_Store
+Thumbs.db
+*.swp

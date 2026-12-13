@@ -1,0 +1,40 @@
+/* Tabelle: lesbare Zeilen, auf kleinen Bildschirmen horizontal scrollbar.
+   Die Regeln gelten auch für Tabellen aus dem Rich-Text-Editor. */
+
+@layer components {
+    .table-scroll {
+        max-inline-size: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+    }
+
+    .table {
+        inline-size: 100%;
+        border-collapse: collapse;
+        font-size: var(--text-small);
+    }
+
+    .table__caption {
+        padding: 0.5rem var(--gap-small);
+        color: var(--color-muted);
+        text-align: start;
+    }
+
+    .table :is(th, td) {
+        padding: 0.6rem var(--gap-small);
+        border-block-start: 1px solid var(--color-border);
+        text-align: start;
+        vertical-align: top;
+    }
+
+    .table thead th {
+        background: var(--color-surface);
+        color: var(--color-heading);
+        white-space: nowrap;
+    }
+
+    .table tbody tr:nth-child(even) {
+        background: var(--color-surface);
+    }
+}

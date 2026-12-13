@@ -1,0 +1,77 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  ee303d96-3208-4937-b958-c3f7a5ff3189:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 84c99c48-daf3-4cee-ab7c-ffe18784796f # Text einzeilig
+            handle: headline
+            instructions: null
+            label: 'Titel (optional)'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8bb056f1-c28e-4075-88d0-9150043af6b5
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b84afc09-560a-4cdc-972f-2c4a27571cfe # Rich Text
+            handle: null
+            instructions: null
+            label: Text
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8f8606d0-b28c-43fc-93da-215f6a28959e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bf537191-3d40-4f39-a5e8-f43aab4c8dd3 # Akzent
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3d1bef82-86dd-4356-b0b0-706bcb21e343
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: eb23ed93-fc1b-4fba-8dcd-60849ec18c3a
+        userCondition: null
+    thumbFieldKey: null
+handle: text
+hasTitleField: false
+icon: paragraph
+name: Text
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: '{headline}'
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

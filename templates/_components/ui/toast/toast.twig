@@ -1,0 +1,21 @@
+{#
+ # Toast-Bereich – zeigt Meldungen aus dem Store $store.notifications an.
+ # Einmal pro Seite im Layout einbinden. Meldungen auslösen mit
+ # $store.notifications.notify('Text', { type: 'success' }).
+ #
+ # Keine Parameter.
+ #}
+
+<div class="toast-region" x-data aria-live="polite" aria-atomic="false">
+    <template x-for="item in $store.notifications.items" :key="item.id">
+        <div class="toast" :class="'toast--' + item.type" role="status">
+            <p class="toast__message" x-text="item.message"></p>
+            {% include '_components/ui/icon-button/icon-button.twig' with {
+                icon: 'close',
+                label: 'Dismiss message'|t,
+                size: 'sm',
+                attributes: { 'x-on:click': '$store.notifications.dismiss(item.id)' },
+            } only %}
+        </div>
+    </template>
+</div>

@@ -1,0 +1,109 @@
+/* Layout-Bausteine: Wrapper, Section, Stack, Cluster, Split und Lesebreite. */
+
+@layer layout {
+    /* Zentrierter Inhaltsbereich mit seitlichem Abstand */
+    .wrapper {
+        inline-size: 100%;
+        max-inline-size: calc(var(--wrapper-width) + 2 * var(--wrapper-gutter));
+        margin-inline: auto;
+        padding-inline: var(--wrapper-gutter);
+    }
+
+    .wrapper--narrow {
+        max-inline-size: calc(var(--wrapper-narrow) + 2 * var(--wrapper-gutter));
+    }
+
+    .wrapper--wide {
+        max-inline-size: calc(var(--wrapper-wide) + 2 * var(--wrapper-gutter));
+    }
+
+    /* Vertikaler Seitenabschnitt; Innenabstand statt Aussenabstand, damit
+       Hintergründe von Akzentflächen den ganzen Abstand füllen */
+    .section {
+        padding-block: var(--section-space, var(--section-medium));
+    }
+
+    .section--compact {
+        --section-space: var(--section-small);
+    }
+
+    .section--large {
+        --section-space: var(--section-large);
+    }
+
+    /* Akzentfläche: Farben stammen aus den data-accent-Regeln in theme.css */
+    [data-accent] {
+        background: var(--color-background);
+        color: var(--color-ink);
+    }
+
+    /* Folgt ein Abschnitt auf denselben Hintergrund, genügt der untere Abstand des
+       vorherigen. Matrix-Blöcke erhalten section--joined aus dem Template, weil
+       CSS gleiche Werte benachbarter Elemente nicht vergleichen kann. */
+    .section--joined,
+    .section:not([data-accent]) + .section:not([data-accent]) {
+        padding-block-start: 0;
+    }
+
+    /* Ein neutraler letzter Abschnitt überlässt den Abstand zum Footer diesem */
+    main > .section:not([data-accent]):last-child {
+        padding-block-end: 0;
+    }
+
+    /* Gleichmässiger vertikaler Abstand zwischen Kindelementen */
+    .stack {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .stack > * {
+        margin-block: 0;
+    }
+
+    .stack > * + * {
+        margin-block-start: var(--stack-space, var(--gap-medium));
+    }
+
+    .stack--s {
+        --stack-space: var(--gap-small);
+    }
+
+    .stack--l {
+        --stack-space: var(--gap-large);
+    }
+
+    /* Umbrechende Reihe, etwa für Buttons oder Tags */
+    .cluster {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--cluster-space, var(--gap-small));
+        align-items: center;
+    }
+
+    /* Zweispaltig ab ausreichender Containerbreite */
+    .split {
+        container-type: inline-size;
+    }
+
+    .split__inner {
+        display: grid;
+        gap: var(--split-space, var(--gap-large));
+        align-items: center;
+    }
+
+    @container (min-width: 44rem) {
+        .split__inner {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .split--reverse .split__inner > :first-child {
+            order: 2;
+        }
+    }
+
+    /* Angenehme Lesebreite für Fliesstext */
+    .measure {
+        max-inline-size: var(--content-measure);
+    }
+}

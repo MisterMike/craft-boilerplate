@@ -1,0 +1,44 @@
+/* Download-Liste: Zeilen mit Dateityp und Grösse. */
+
+@layer components {
+    .download-list__items {
+        padding: 0;
+        border-block-start: 1px solid var(--color-border);
+        list-style: none;
+    }
+
+    .download-list__items > li {
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .download-list__link {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem var(--gap-small);
+        align-items: center;
+        padding: var(--gap-small) 0.5rem;
+        color: var(--color-ink);
+        text-decoration: none;
+    }
+
+    .download-list__link:hover {
+        background: var(--color-surface);
+        color: var(--color-link);
+    }
+
+    .download-list__icon {
+        color: var(--color-muted);
+    }
+
+    .download-list__name {
+        flex: 1 1 12rem;
+        font-weight: var(--font-weight-semibold);
+        overflow-wrap: anywhere;
+    }
+
+    .download-list__meta {
+        color: var(--color-muted);
+        font-size: var(--text-small);
+        font-variant-numeric: tabular-nums;
+    }
+}

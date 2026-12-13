@@ -1,0 +1,37 @@
+/* Seitenkopf: haftet oben, Inhalte in einer Zeile. */
+
+@layer components {
+    .site-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: var(--z-header);
+        border-block-end: 1px solid var(--color-border);
+        background: color-mix(in oklch, var(--color-background) 92%, transparent);
+        backdrop-filter: blur(8px);
+    }
+
+    .site-header__inner {
+        display: flex;
+        gap: var(--gap-medium);
+        align-items: center;
+        justify-content: space-between;
+        min-block-size: 4rem;
+    }
+
+    .site-header__brand {
+        color: var(--color-heading);
+        font-size: var(--text-lead);
+        font-weight: var(--font-weight-bold);
+        text-decoration: none;
+    }
+
+    .site-header__brand:hover {
+        color: var(--color-link);
+    }
+
+    .site-header__tools {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+}

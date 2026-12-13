@@ -1,0 +1,85 @@
+{#
+ # Styleguide: Navigationskomponenten mit Beispieldaten.
+ # Hauptmenü, Offcanvas, Theme-Umschalter und Skip-Link sind im Seitenkopf live sichtbar.
+ #
+ # @param array samples Beispieldaten
+ #}
+
+{% set code %}{% verbatim %}
+{% include '_components/navigation/breadcrumbs/breadcrumbs.twig' with {
+    items: [
+        { label: 'Startseite', url: '/' },
+        { label: 'Angebot', url: '#' },
+        { label: 'Eine Unterseite mit langem Titel', url: '#' },
+    ],
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Breadcrumbs', code: code } only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/navigation/pagination/pagination.twig' with {
+    prevUrl: '#',
+    nextUrl: '#',
+    pages: [
+        { number: 1, url: '#' },
+        { number: null },
+        { number: 4, url: '#' },
+        { number: 5, url: '#', current: true },
+        { number: 6, url: '#' },
+        { number: null },
+        { number: 12, url: '#' },
+    ],
+} only %}
+{% include '_components/navigation/pagination/pagination.twig' with {
+    nextUrl: '#',
+    pages: [{ number: 1, url: '#', current: true }, { number: 2, url: '#' }],
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Pagination', description: 'Zweites Beispiel: erste Seite, "Zurück" deaktiviert.', code: code } only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/navigation/dropdown/dropdown.twig' with {
+    id: 'sg-dropdown',
+    label: 'Angebot',
+    items: [
+        { label: 'Übersicht', url: '#' },
+        { label: 'Beratung', url: '#', current: true },
+        { label: 'Weiterbildung', url: '#' },
+    ],
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Dropdown', description: 'Esc schliesst und gibt den Fokus an den Button zurück.', code: code } only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/navigation/language-switcher/language-switcher.twig' with {
+    languages: [
+        { label: 'Deutsch', shortLabel: 'DE', lang: 'de-CH', url: '#', current: true },
+        { label: 'Français', shortLabel: 'FR', lang: 'fr-CH', url: '#' },
+        { label: 'Italiano', shortLabel: 'IT', lang: 'it-CH', url: '#' },
+    ],
+} only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Sprachwechsel', description: 'Erscheint auf der Website nur bei mehreren Sites.', code: code } only %}
+
+{% set code %}{% verbatim %}
+{% include '_components/navigation/theme-switcher/theme-switcher.twig' with { id: 'sg-theme' } only %}
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Theme-Umschalter', code: code } only %}
+
+{% set code %}{% verbatim %}
+<div class="rounded-input border border-border p-2">
+    {% include '_components/navigation/main-navigation/main-navigation.twig' with {
+        label: 'Beispielnavigation',
+        idPrefix: 'sg-navigation',
+        items: [
+            { label: 'Angebot', url: '#', active: true, children: [
+                { label: 'Beratung', url: '#', current: true },
+                { label: 'Weiterbildung', url: '#' },
+            ] },
+            { label: 'Über uns', url: '#' },
+            { label: 'Kontakt', url: '#' },
+        ],
+    } only %}
+</div>
+{% endverbatim %}{% endset %}
+{% include '_styleguide/_example.twig' with { title: 'Hauptnavigation', description: 'Ab 64rem Breite sichtbar; darunter übernimmt die mobile Navigation im Seitenkopf.', code: code } only %}

@@ -1,0 +1,31 @@
+/* Feld-Wrapper: Abstände zwischen Label, Hilfe, Element und Fehler. */
+
+@layer components {
+    .field {
+        display: grid;
+        gap: 0.35rem;
+    }
+
+    .field__label {
+        color: var(--color-heading);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .field__required {
+        color: var(--color-danger);
+    }
+
+    .field__help {
+        color: var(--color-muted);
+        font-size: var(--text-small);
+    }
+
+    .field__error {
+        display: flex;
+        gap: 0.35rem;
+        align-items: center;
+        color: var(--color-danger);
+        font-size: var(--text-small);
+        font-weight: var(--font-weight-medium);
+    }
+}

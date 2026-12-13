@@ -1,0 +1,20 @@
+{#
+ # Farbbox – farbig hinterlegter Inhalt mit optionalem Icon.
+ #
+ # @param string      html    Inhalt aus dem Rich-Text-Feld
+ # @param string      color   neutral | primary | contrast (Standard: neutral)
+ # @param string|null iconSvg SVG-Markup eines Icons (z. B. aus dem Craft-Icon-Feld)
+ #}
+
+{%- set color = color ?? 'neutral' -%}
+{%- set iconSvg = iconSvg ?? null -%}
+
+<div class="colorbox colorbox--{{ color }}">
+    {% if iconSvg %}
+        <span class="colorbox__icon" aria-hidden="true">
+            {{- svg(iconSvg)|attr({ 'aria-hidden': 'true', focusable: 'false' }) -}}
+        </span>
+    {% endif %}
+
+    {% include '_components/content/rich-text/rich-text.twig' with { html: html ?? null } only %}
+</div>

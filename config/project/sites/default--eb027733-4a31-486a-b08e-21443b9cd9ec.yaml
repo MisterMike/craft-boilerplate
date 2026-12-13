@@ -1,0 +1,9 @@
+baseUrl: $PRIMARY_SITE_URL
+enabled: true
+handle: default
+hasUrls: true
+language: $CRAFT_SITE_LANGUAGE
+name: $CRAFT_SITE_NAME
+primary: true
+siteGroup: 15a93129-ff1f-43ef-b653-52d59db9d67e # Website
+sortOrder: 1

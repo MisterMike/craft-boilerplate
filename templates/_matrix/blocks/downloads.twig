@@ -1,0 +1,18 @@
+{#
+ # Adapter Downloads: downloadItems als Liste mit Dateityp und Grösse.
+ #
+ # @param Entry block Matrix-Eintrag vom Typ downloads
+ #}
+
+<div class="wrapper">
+    <div class="measure">
+        {% include '_components/content/download-list/download-list.twig' with {
+            items: block.downloadItems.all()|map(asset => {
+                title: asset.title,
+                url: asset.url,
+                extension: asset.extension,
+                size: asset.size,
+            }),
+        } only %}
+    </div>
+</div>

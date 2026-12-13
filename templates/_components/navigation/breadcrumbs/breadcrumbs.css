@@ -1,0 +1,36 @@
+/* Breadcrumbs: einzeilig umbrechende Pfadangabe. */
+
+@layer components {
+    .breadcrumbs__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.4rem;
+        margin: 0;
+        padding: 0;
+        font-size: var(--text-small);
+        list-style: none;
+    }
+
+    .breadcrumbs__item {
+        display: inline-flex;
+        gap: 0.4rem;
+        align-items: center;
+        min-inline-size: 0;
+    }
+
+    .breadcrumbs__item [aria-current="page"] {
+        color: var(--color-muted);
+        overflow-wrap: anywhere;
+    }
+
+    /* Mindestgrösse der Zielfläche nach WCAG 2.5.8 */
+    .breadcrumbs__item a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 1.5rem;
+    }
+
+    .breadcrumbs__separator {
+        color: var(--color-muted);
+    }
+}

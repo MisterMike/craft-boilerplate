@@ -1,0 +1,12 @@
+/* News-Card: Datum hervorheben, Höhe in Rastern angleichen. */
+
+@layer components {
+    .news-card {
+        display: grid;
+    }
+
+    .news-card .card__meta {
+        order: -1;
+        font-variant-numeric: tabular-nums;
+    }
+}

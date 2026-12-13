@@ -1,0 +1,40 @@
+/* Slider: ein Bild pro Ansicht, einrastend beim Scrollen. */
+
+@layer components {
+    .slider__track {
+        display: grid;
+        grid-auto-columns: 100%;
+        grid-auto-flow: column;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+        border-radius: var(--radius-card);
+    }
+
+    .slider__slide {
+        scroll-snap-align: start;
+    }
+
+    .slider__slide img {
+        inline-size: 100%;
+        border-radius: var(--radius-card);
+    }
+
+    .slider__controls {
+        display: flex;
+        gap: var(--gap-small);
+        align-items: center;
+        justify-content: center;
+        margin-block-start: var(--gap-small);
+    }
+
+    .slider__status {
+        min-inline-size: 4rem;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+    }
+}

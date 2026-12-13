@@ -1,0 +1,38 @@
+{#
+ # Styleguide: responsive Vorschau eines Abschnitts im iframe mit festen Breiten.
+ #
+ # @param array samples Beispieldaten
+ #}
+
+<div class="stack" x-data="{ width: 390, section: 'content' }">
+    <div class="cluster">
+        <label class="flex items-center gap-2">
+            <span>Abschnitt</span>
+            <select class="w-auto" x-model="section">
+                <option value="foundations">Grundlagen</option>
+                <option value="ui">UI</option>
+                <option value="content">Inhalt</option>
+                <option value="navigation">Navigation</option>
+                <option value="media">Medien</option>
+                <option value="forms">Formulare</option>
+            </select>
+        </label>
+
+        <fieldset class="cluster">
+            <legend class="sr-only">Breite</legend>
+            {% for width in [390, 768, 1024, 1440] %}
+                <label class="flex items-center gap-1">
+                    <input type="radio" name="sg-preview-width" value="{{ width }}" x-model.number="width">
+                    {{ width }} px
+                </label>
+            {% endfor %}
+        </fieldset>
+    </div>
+
+    <iframe
+        class="sg-frame"
+        title="Responsive Vorschau"
+        x-bind:src="'{{ url('styleguide') }}/' + section + '?frame=1'"
+        x-bind:style="'inline-size: ' + width + 'px'"
+    ></iframe>
+</div>

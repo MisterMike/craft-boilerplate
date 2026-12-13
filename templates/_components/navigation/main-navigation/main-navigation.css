@@ -1,0 +1,47 @@
+/* Hauptnavigation: Linkleiste, erst ab grossen Bildschirmen sichtbar. */
+
+@layer components {
+    .main-navigation {
+        display: none;
+    }
+
+    @media (width >= 64rem) {
+        .main-navigation {
+            display: block;
+        }
+    }
+
+    .main-navigation__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .main-navigation__link {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: var(--target-size);
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--radius-button);
+        color: var(--color-ink);
+        font-weight: var(--font-weight-medium);
+        text-decoration: none;
+    }
+
+    .main-navigation__link:hover {
+        background: var(--color-hover);
+        color: var(--color-heading);
+        text-decoration: none;
+    }
+
+    .main-navigation__link:is(.is-active, [aria-current="page"]) {
+        color: var(--color-link);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.4em;
+    }
+}

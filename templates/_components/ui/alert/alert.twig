@@ -1,0 +1,37 @@
+{#
+ # Alert – hervorgehobener Hinweis, auch für Infobox-Blöcke.
+ #
+ # @param string      variant info | success | warning | danger (Standard: info)
+ # @param string|null title   Optionaler Titel
+ # @param string      text    Inhalt; HTML nur aus vertrauenswürdigen Quellen (z. B. CKEditor)
+ # @param string|null icon    Eigenes Icon statt des Standard-Icons der Variante
+ # @param string      role    status | alert | none (Standard: none, alert nur für dringende Meldungen)
+ # @param string      headingLevel h2–h4 für den Titel (Standard: h2)
+ #}
+
+{%- set variant = variant ?? 'info' -%}
+{%- set icons = {
+    info: 'info',
+    success: 'check-circle',
+    warning: 'alert-triangle',
+    danger: 'x-circle',
+} -%}
+{%- set role = role ?? 'none' -%}
+{%- set headingTag = headingLevel ?? 'h2' -%}
+
+<div {{ attr({
+    class: ['alert', 'alert--' ~ variant],
+    role: role != 'none' ? role : null,
+}) }}>
+    {% include '_components/ui/icon/icon.twig' with {
+        name: icon ?? icons[variant] ?? 'info',
+        class: 'alert__icon',
+    } only %}
+
+    <div class="alert__body">
+        {% if title ?? null %}
+            <{{ headingTag }} class="alert__title">{{ title }}</{{ headingTag }}>
+        {% endif %}
+        <div class="alert__text">{{ text|raw }}</div>
+    </div>
+</div>

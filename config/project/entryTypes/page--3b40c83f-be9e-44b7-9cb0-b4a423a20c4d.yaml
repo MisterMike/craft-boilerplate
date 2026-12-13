@@ -1,0 +1,105 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  3a3f2284-a757-414a-a852-5eb7bed6790a:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: e623dca2-0d12-4156-b360-1c350900ee01
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: fc924cd3-242b-49e8-94b4-530f9d2cc109 # Text mehrzeilig
+            handle: summary
+            instructions: 'Erscheint im Seitenkopf, in Teasern und als Meta-Beschreibung.'
+            label: Kurzbeschreibung
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 07f56374-5e44-4469-baa3-5b1f578922bf
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3e610b8e-c202-4c52-914b-90e1238f150d # Asset einzeln
+            handle: heroImage
+            instructions: 'Wird im Seitenkopf und in Teasern verwendet.'
+            label: Titelbild
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0f16b74f-38d5-41f0-8bbf-4e62259a623b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e79478c1-031b-4fe9-998b-5bb46f59c44d # Inhaltsblöcke
+            handle: null
+            instructions: null
+            label: Inhalt
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: fe46b15a-c90f-438a-843e-20074796a072
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: 0de5e679-dc5b-439c-add5-6df2db54d5be
+        userCondition: null
+    thumbFieldKey: null
+handle: page
+hasTitleField: true
+icon: file-lines
+name: Seite
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

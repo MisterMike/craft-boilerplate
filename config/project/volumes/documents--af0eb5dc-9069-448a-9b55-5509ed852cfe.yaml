@@ -1,0 +1,51 @@
+altTranslationKeyFormat: null
+altTranslationMethod: site
+fieldLayouts:
+  9c5a9d13-477f-4c3f-bf23-f57c2759f16c:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AssetTitleField
+            uid: 70018b4b-7871-4bf9-b48c-7fbf98e5919f
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhalt
+        uid: 0ad04cdd-284e-4039-8ba9-782a6713bdcd
+        userCondition: null
+    thumbFieldKey: null
+fs: documentsLocal
+handle: documents
+name: Dokumente
+propagationMethod: custom
+sortOrder: 2
+subpath: ''
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+transformFs: ''
+transformSubpath: _transforms

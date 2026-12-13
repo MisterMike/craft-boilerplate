@@ -1,0 +1,26 @@
+{#
+ # Figure – Bild mit optionaler Bildlegende.
+ #
+ # @param mixed       image   Asset oder Bilddaten für media/image
+ # @param string|null caption Bildlegende
+ # @param string      profile Bildprofil (Standard: content)
+ # @param string|null mode    crop | fit
+ # @param bool        narrow  Schmale Darstellung in Lesebreite
+ #}
+
+{%- set image = image ?? null -%}
+
+{% if image %}
+    <figure {{ attr({ class: ['figure', (narrow ?? false) ? 'figure--narrow'] }) }}>
+        {% include '_components/media/image/image.twig' with {
+            image: image,
+            profile: profile ?? 'content',
+            mode: mode ?? null,
+            sizes: (narrow ?? false) ? '(min-width: 48rem) 48rem, 100vw' : null,
+        } only %}
+
+        {% if caption ?? null %}
+            <figcaption class="figure__caption">{{ caption }}</figcaption>
+        {% endif %}
+    </figure>
+{% endif %}

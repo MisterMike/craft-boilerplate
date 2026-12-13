@@ -1,0 +1,70 @@
+columnSuffix: null
+handle: boxTyp
+instructions: null
+name: Box-Typ
+searchable: false
+settings:
+  customOptions: false
+  iconsOnly: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Information
+        -
+          - value
+          - info
+        -
+          - default
+          - '1'
+        -
+          - icon
+          - circle-info
+    -
+      __assoc__:
+        -
+          - label
+          - Erfolg
+        -
+          - value
+          - success
+        -
+          - default
+          - ''
+        -
+          - icon
+          - circle-check
+    -
+      __assoc__:
+        -
+          - label
+          - Warnung
+        -
+          - value
+          - warning
+        -
+          - default
+          - ''
+        -
+          - icon
+          - triangle-exclamation
+    -
+      __assoc__:
+        -
+          - label
+          - Fehler
+        -
+          - value
+          - danger
+        -
+          - default
+          - ''
+        -
+          - icon
+          - circle-xmark
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\ButtonGroup
+warning: null

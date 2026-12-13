@@ -1,0 +1,44 @@
+/* Tabs: Registerleiste mit Unterstrich für den aktiven Tab. */
+
+@layer components {
+    .tabs__list {
+        display: flex;
+        gap: 0.25rem;
+        overflow-x: auto;
+        border-block-end: 1px solid var(--color-border);
+    }
+
+    .tabs__tab {
+        flex-shrink: 0;
+        min-block-size: var(--target-size);
+        padding: 0.5rem 1rem;
+        border: 0;
+        border-block-end: 3px solid transparent;
+        background: none;
+        color: var(--color-muted);
+        font-weight: var(--font-weight-semibold);
+        cursor: pointer;
+    }
+
+    .tabs__tab:hover {
+        color: var(--color-heading);
+    }
+
+    .tabs__tab[aria-selected="true"] {
+        border-block-end-color: var(--color-control);
+        color: var(--color-heading);
+    }
+
+    .tabs__panel {
+        padding-block: var(--gap-medium);
+    }
+
+    .tabs__panel > * + * {
+        margin-block-start: 0.75em;
+    }
+
+    /* Überschriften nur ohne JavaScript zeigen */
+    .tabs.is-enhanced .tabs__fallback-title {
+        display: none;
+    }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <!-- Statische Wartungsseite, unabhängig von PHP, Datenbank und Build.
+         Wird vom Webserver bei 502/503/504 ausgeliefert (siehe .htaccess und docs/DEPLOYMENT.md). -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="color-scheme" content="light dark">
+    <title>Wartungsarbeiten</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: light-dark(oklch(21% 0.014 255), oklch(96.5% 0.005 255));
+            background: light-dark(oklch(100% 0 0), oklch(16% 0.012 255));
+        }
+
+        main {
+            max-width: 40rem;
+            margin: 0 auto;
+            padding: 15vh 1.5rem;
+        }
+
+        h1 {
+            font-size: clamp(1.875rem, 1.6rem + 1.15vw, 2.75rem);
+            line-height: 1.15;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Wartungsarbeiten</h1>
+        <p>Die Website wird gerade aktualisiert und ist in Kürze wieder erreichbar.</p>
+        <p lang="en">The website is being updated and will be available again shortly.</p>
+    </main>
+</body>
+</html>

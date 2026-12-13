@@ -1,0 +1,314 @@
+/* Zentrale Gestaltungsentscheidungen des Projekts.
+   Für ein neues Corporate Design die Abschnitte 01, 03, 05 und 06 anpassen.
+   Farben ausschliesslich in OKLCH; neutrale Farben mit Farbton "none", damit
+   color-mix() beim Aufhellen und Abdunkeln den Farbton der Markenfarbe behält.
+   Weitere Variablen erst bei konkretem Bedarf ergänzen. */
+
+/* Jeder nummerierte Abschnitt hat bewusst einen eigenen :root-Block */
+/* stylelint-disable no-duplicate-selectors */
+
+/* ==========================================================================
+   01. CORPORATE DESIGN UND GRUNDFARBEN
+   ========================================================================== */
+
+:root {
+    /* Markenfarben */
+    --primary: oklch(50% 0.17 256deg);
+    --secondary: oklch(30% 0.03 256deg);
+    --accent: oklch(80% 0.14 75deg);
+
+    /* Text auf Markenfarben: bei hellen Markenfarben dunkel wählen */
+    --on-primary: var(--white);
+    --on-secondary: var(--white);
+    --on-accent: var(--black);
+
+    /* Neutrale Farben */
+    --white: oklch(100% 0 none);
+    --black: oklch(16% 0 none);
+    --grey-light: oklch(97.5% 0 none);
+    --grey: oklch(55% 0 none);
+    --grey-dark: oklch(25% 0 none);
+
+    /* Statusfarben: dunkel genug für Text auf hellem Grund */
+    --success: oklch(48% 0.13 150deg);
+    --warning: oklch(49% 0.12 65deg);
+    --danger: oklch(50% 0.19 28deg);
+    --info: oklch(48% 0.13 245deg);
+}
+
+/* ==========================================================================
+   02. SEMANTISCHE FARBEN
+   ========================================================================== */
+
+/* light-dark(hell, dunkel) folgt color-scheme (Abschnitt 11).
+   static: alle Farben stehen auch ohne Utility-Verwendung im Build,
+   etwa für den Styleguide und eigene Komponenten. */
+@theme static {
+    --color-*: initial;
+
+    /* Markenfarben und Text darauf */
+    --color-primary: var(--primary);
+    --color-secondary: var(--secondary);
+    --color-accent: var(--accent);
+    --color-on-primary: var(--on-primary);
+    --color-on-secondary: var(--on-secondary);
+    --color-on-accent: var(--on-accent);
+
+    /* Flächen */
+    --color-background: light-dark(var(--white), var(--black));
+    --color-surface: light-dark(var(--grey-light), var(--grey-dark));
+    --color-surface-strong: light-dark(
+        color-mix(in oklch, var(--primary) 12%, var(--white)),
+        color-mix(in oklch, var(--primary) 30%, var(--black))
+    );
+
+    /* Text */
+    --color-ink: light-dark(var(--grey-dark), var(--grey-light));
+    --color-heading: light-dark(var(--black), var(--white));
+    --color-muted: light-dark(
+        color-mix(in oklch, var(--grey) 80%, var(--black)),
+        color-mix(in oklch, var(--grey) 60%, var(--white))
+    );
+
+    /* Links, Fokus und ausgewählte Bedienelemente (Checkbox, Radio, Switch, Tabs):
+       Markenfarbe, Helligkeit für ausreichenden Kontrast begrenzt */
+    --color-link: light-dark(
+        oklch(from var(--primary) min(l, 0.5) c h),
+        oklch(from var(--primary) max(l, 0.78) min(c, 0.12) h)
+    );
+    --color-focus: light-dark(
+        oklch(from var(--primary) min(l, 0.55) c h),
+        oklch(from var(--primary) max(l, 0.72) min(c, 0.14) h)
+    );
+    --color-control: light-dark(
+        oklch(from var(--primary) min(l, 0.55) c h),
+        oklch(from var(--primary) max(l, 0.72) min(c, 0.14) h)
+    );
+
+    /* Rahmen; border-strong für Formularfelder mit mindestens 3:1 */
+    --color-border: light-dark(
+        color-mix(in oklch, var(--grey) 15%, var(--grey-light)),
+        color-mix(in oklch, var(--grey) 20%, var(--grey-dark))
+    );
+    --color-border-strong: light-dark(
+        color-mix(in oklch, var(--grey) 85%, var(--white)),
+        color-mix(in oklch, var(--grey) 90%, var(--white))
+    );
+
+    /* Statusfarben für Text und Icons; im Dark Mode aufgehellt, Sättigung bleibt.
+       Flächen und Rahmen per color-mix() in den Komponenten */
+    --color-success: light-dark(var(--success), oklch(from var(--success) max(l, 0.78) min(c, 0.13) h));
+    --color-warning: light-dark(var(--warning), oklch(from var(--warning) max(l, 0.8) min(c, 0.13) h));
+    --color-danger: light-dark(var(--danger), oklch(from var(--danger) max(l, 0.76) min(c, 0.13) h));
+    --color-info: light-dark(var(--info), oklch(from var(--info) max(l, 0.78) min(c, 0.13) h));
+}
+
+:root {
+    /* Hover-Tönung auf jedem Hintergrund, abgeleitet von der Textfarbe */
+    --color-hover: color-mix(in oklch, currentcolor 8%, transparent);
+
+    /* Abdunklung hinter Dialogen und Offcanvas */
+    --color-overlay: oklch(from var(--black) l c h / 60%);
+}
+
+/* Akzentflächen: eine Regel pro Option des Matrix-Feldes akzent (data-accent).
+   Sie belegen die semantischen Farben lokal neu, damit Text, Links, Buttons,
+   Fokus und innere Flächen ohne Sonderregeln in den Komponenten passen.
+   --color-surface ist die Fläche für Karten innerhalb des Abschnitts.
+   Projektfarben als neue Regel ergänzen und im Feld akzent als Option anlegen. */
+[data-accent="subtle"] {
+    --color-background: light-dark(var(--grey-light), var(--grey-dark));
+    --color-surface: light-dark(var(--white), var(--black));
+}
+
+[data-accent="strong"] {
+    --color-background: light-dark(
+        color-mix(in oklch, var(--primary) 12%, var(--white)),
+        color-mix(in oklch, var(--primary) 30%, var(--black))
+    );
+    --color-surface: light-dark(var(--white), var(--black));
+}
+
+/* Markenfläche in beiden Themes: alles im Abschnitt in der Kontrastfarbe,
+   Buttons invertiert, Statusfarben einheitlich (Bedeutung tragen Icon und Text).
+   Innere Flächen etwas dunkler, damit Tönungen den Kontrast nicht senken. */
+[data-accent="brand"] {
+    --color-background: var(--primary);
+    --color-surface: oklch(from var(--primary) calc(l - 0.06) c h);
+    --color-surface-strong: oklch(from var(--primary) calc(l - 0.06) c h);
+    --color-ink: var(--on-primary);
+    --color-heading: var(--on-primary);
+    --color-muted: color-mix(in oklch, var(--on-primary) 92%, var(--primary));
+    --color-link: var(--on-primary);
+    --color-focus: var(--on-primary);
+    --color-control: var(--on-primary);
+    --color-border: color-mix(in oklch, var(--on-primary) 30%, var(--primary));
+    --color-border-strong: color-mix(in oklch, var(--on-primary) 75%, var(--primary));
+    --color-primary: var(--on-primary);
+    --color-on-primary: var(--primary);
+    --color-success: var(--on-primary);
+    --color-warning: var(--on-primary);
+    --color-danger: var(--on-primary);
+    --color-info: var(--on-primary);
+}
+
+/* ==========================================================================
+   03. SCHRIFTFAMILIEN UND TYPOGRAFIE
+   ========================================================================== */
+
+/* Fluide Grössen: Minimum bei 22.5rem, Maximum bei 80rem Viewportbreite.
+   Neue Werte: Steigung = (max − min) / 57.5rem, Achsenabschnitt = min − Steigung × 22.5rem. */
+@theme static {
+    --font-*: initial;
+    --text-*: initial;
+
+    /* Schriftfamilien: Systemschriften; Webfonts nur mit Lizenz und lokal */
+    --font-body: system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+    --font-heading: var(--font-body);
+    --font-mono: ui-monospace, "SFMono-Regular", menlo, consolas, "Liberation Mono", monospace;
+
+    /* Überschriften */
+    --text-h1: clamp(2.25rem, 1.663rem + 2.609vw, 3.75rem);
+    --text-h2: clamp(1.875rem, 1.533rem + 1.522vw, 2.75rem);
+    --text-h3: clamp(1.5rem, 1.304rem + 0.87vw, 2rem);
+    --text-h4: clamp(1.25rem, 1.152rem + 0.435vw, 1.5rem);
+    --text-h5: clamp(1.125rem, 1.076rem + 0.217vw, 1.25rem);
+    --text-h6: clamp(1rem, 0.951rem + 0.217vw, 1.125rem);
+
+    /* Fliesstext */
+    --text-body: clamp(1rem, 0.951rem + 0.217vw, 1.125rem);
+    --text-lead: clamp(1.125rem, 1.027rem + 0.435vw, 1.375rem);
+    --text-small: clamp(0.875rem, 0.851rem + 0.109vw, 0.9375rem);
+
+    /* Zeilenhöhen */
+    --leading-heading: 1.2;
+    --leading-body: 1.6;
+
+    /* Schriftgewichte */
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+}
+
+/* ==========================================================================
+   04. LAYOUT UND CONTAINER
+   ========================================================================== */
+
+:root {
+    /* Inhaltsbreiten */
+    --wrapper-width: 76rem;
+    --wrapper-narrow: 48rem;
+    --wrapper-wide: 90rem;
+    --wrapper-gutter: clamp(1rem, 0.609rem + 1.739vw, 2rem);
+
+    /* Lesebreite */
+    --content-measure: 68ch;
+}
+
+/* ==========================================================================
+   05. ABSTÄNDE
+   ========================================================================== */
+
+/* Für alles Weitere die Tailwind-Spacing-Utilities verwenden */
+:root {
+    /* Abschnittsabstände */
+    --section-small: clamp(2rem, 1.804rem + 0.87vw, 2.5rem);
+    --section-medium: clamp(3rem, 2.609rem + 1.739vw, 4rem);
+    --section-large: clamp(4.5rem, 3.522rem + 4.348vw, 7rem);
+
+    /* Komponentenabstände */
+    --gap-small: 0.75rem;
+    --gap-medium: 1.25rem;
+    --gap-large: 2rem;
+}
+
+/* ==========================================================================
+   06. RADIEN UND SCHATTEN
+   ========================================================================== */
+
+@theme static {
+    --radius-*: initial;
+    --shadow-*: initial;
+
+    /* Radien */
+    --radius-button: 0.5rem;
+    --radius-input: 0.5rem;
+    --radius-card: 1rem;
+
+    /* Schatten: Hover-Anhebung und schwebende Ebenen wie Dialog oder Dropdown */
+    --shadow-hover: 0 4px 12px light-dark(oklch(0% 0 none / 10%), oklch(0% 0 none / 50%));
+    --shadow-overlay: 0 12px 32px light-dark(oklch(0% 0 none / 16%), oklch(0% 0 none / 60%));
+}
+
+/* ==========================================================================
+   07. ANIMATIONEN UND TRANSITIONS
+   ========================================================================== */
+
+:root {
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-fast: 0ms;
+        --duration-normal: 0ms;
+    }
+}
+
+/* ==========================================================================
+   08. BREAKPOINTS
+   ========================================================================== */
+
+/* Grundlage für die Tailwind-Varianten sm:, md:, lg: und xl: */
+@theme static {
+    --breakpoint-sm: 40rem;
+    --breakpoint-md: 48rem;
+    --breakpoint-lg: 64rem;
+    --breakpoint-xl: 80rem;
+}
+
+/* ==========================================================================
+   09. Z-INDEX
+   ========================================================================== */
+
+:root {
+    --z-header: 100;
+    --z-dropdown: 200;
+    --z-offcanvas: 300;
+    --z-toast: 400;
+    --z-tooltip: 500;
+}
+
+/* ==========================================================================
+   10. ACCESSIBILITY
+   ========================================================================== */
+
+:root {
+    /* Sichtbarer Fokus; Farbe über --color-focus, damit sie Akzentflächen folgt */
+    --focus-width: 2px;
+    --focus-offset: 2px;
+
+    /* Mindestgrösse für Bedienelemente (WCAG 2.5.8 empfiehlt mindestens 24px) */
+    --target-size: 2.75rem;
+}
+
+/* ==========================================================================
+   11. THEME-VERWALTUNG
+   ========================================================================== */
+
+/* Ohne Auswahl und ohne JavaScript gilt die Systemeinstellung.
+   data-theme setzt templates/_partials/theme-init.twig vor dem ersten Paint. */
+:root {
+    color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}

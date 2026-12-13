@@ -1,0 +1,44 @@
+{#
+ # Card – generische Karte mit Bild, Titel, Text und Link über die ganze Fläche.
+ #
+ # @param string      title        Titel
+ # @param string|null url          Ziel; die gesamte Karte wird klickbar
+ # @param string|null text         Kurzer Text
+ # @param mixed       image        Asset oder Bilddaten für media/image
+ # @param string|null meta         Zusatzzeile, z. B. ein Datum (bereits formatiert)
+ # @param string|null badge        Kennzeichnung über dem Titel
+ # @param string      headingLevel h2–h4 (Standard: h3)
+ #}
+
+{%- set headingTag = headingLevel ?? 'h3' -%}
+{%- set url = url ?? null -%}
+
+<article class="card">
+    {% if image ?? null %}
+        <div class="card__media">
+            {% include '_components/media/image/image.twig' with { image: image, profile: 'card' } only %}
+        </div>
+    {% endif %}
+
+    <div class="card__body">
+        {% if badge ?? null %}
+            {% include '_components/ui/badge/badge.twig' with { label: badge, variant: 'primary' } only %}
+        {% endif %}
+
+        <{{ headingTag }} class="card__title">
+            {%- if url -%}
+                <a class="card__link" href="{{ url }}">{{ title }}</a>
+            {%- else -%}
+                {{ title }}
+            {%- endif -%}
+        </{{ headingTag }}>
+
+        {% if meta ?? null %}
+            <p class="card__meta">{{ meta }}</p>
+        {% endif %}
+
+        {% if text ?? null %}
+            <p class="card__text">{{ text }}</p>
+        {% endif %}
+    </div>
+</article>

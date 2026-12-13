@@ -1,0 +1,56 @@
+{#
+ # Styleguide: Zuordnung der Matrix-Blöcke zu Adaptern und UI-Komponenten.
+ # Die Darstellung mit echten Craft-Daten prüft der Integrationstest.
+ #
+ # @param array samples Beispieldaten
+ #}
+
+{% set mapping = [
+    ['image', 'imageAsset, imageCaption, akzent, imageTransformSettings, isNarrow', 'media/figure'],
+    ['text', 'headline, richText, akzent', 'content/rich-text'],
+    ['textImage', 'image, richText, reverse, akzent', 'content/media-text'],
+    ['callToAction', 'headline, text, assetSingle, buttonLink, buttonText, akzent', 'content/call-to-action'],
+    ['infobox', 'boxTitle, boxText, boxTyp, akzent', 'ui/alert'],
+    ['imageGallery', 'galleryImages', 'media/gallery'],
+    ['imageSlider', 'akzent, sliderImages', 'media/slider'],
+    ['colorbox', 'boxText, boxIcon, colorboxColor', 'content/colorbox'],
+    ['downloads', 'downloadItems', 'content/download-list'],
+] %}
+
+<p class="measure">Matrix-Einträge werden in <code>templates/_matrix/content-matrix.twig</code> über eine feste Zuordnung an Adapter in <code>templates/_matrix/blocks/</code> übergeben. Die Adapter lösen die Felder auf und rufen die UI-Komponenten auf. Unbekannte Blocktypen werden übersprungen und nur in der Entwicklung gemeldet.</p>
+
+{% include '_components/content/table/table.twig' with {
+    caption: 'Matrix-Blöcke, Feld-Handles und Komponenten',
+    headers: ['Blocktyp', 'Feld-Handles', 'Komponente'],
+    rows: mapping,
+    rowHeaders: true,
+} only %}
+
+<h2>Akzent-Varianten</h2>
+<p class="measure">Das Feld <code>akzent</code> setzt <code>data-accent</code> am Abschnitt. Die Regeln in <code>theme.css</code> belegen dort die semantischen Farben neu, deshalb passen Text, Links, Buttons, Fokus und innere Flächen ohne Sonderregeln. Folgt ein Block mit demselben Akzent, erhält er <code>section--joined</code> und verzichtet auf den oberen Abstand. Für Projektfarben eine neue Regel in <code>theme.css</code> und eine Option im Feld anlegen.</p>
+
+{#- Jede Akzentfläche mit typischen Inhalten; brand zweimal, um section--joined zu zeigen -#}
+<div class="overflow-hidden rounded-card border border-border">
+    {% for accent in [null, 'subtle', 'strong', 'brand', 'brand'] %}
+        <div {{ attr({
+            class: ['section', 'section--compact', loop.index == 5 ? 'section--joined' : null],
+            'data-accent': accent,
+        }) }}>
+            <div class="wrapper stack">
+                {% include '_components/content/call-to-action/call-to-action.twig' with {
+                    headline: 'Akzent: ' ~ (accent ?? 'neutral') ~ (loop.index == 5 ? ' (section--joined)' : ''),
+                    text: 'Call to Action auf dem jeweiligen Hintergrund.',
+                    url: '#',
+                } only %}
+
+                <p>Fliesstext mit <a href="#">Link</a> und <span class="text-muted">gedämpftem Text</span>.</p>
+
+                {% include '_components/ui/alert/alert.twig' with {
+                    variant: 'warning',
+                    title: 'Hinweis',
+                    text: 'Statusmeldung auf der Akzentfläche.',
+                } only %}
+            </div>
+        </div>
+    {% endfor %}
+</div>

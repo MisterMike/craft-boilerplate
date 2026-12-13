@@ -1,0 +1,54 @@
+{#
+ # Dialog – nativer modaler <dialog> mit Auslöser, Fokusrückgabe und Esc-Schliessen.
+ #
+ # Aufruf als embed, Inhalt über den Block "body":
+ #   {% embed '_components/ui/dialog/dialog.twig' with { id: 'demo', title: 'Titel', triggerLabel: 'Öffnen' } only %}
+ #       {% block body %}<p>Inhalt</p>{% endblock %}
+ #   {% endembed %}
+ #
+ # @param string      id           Eindeutige ID pro Seite
+ # @param string      title        Überschrift, dient als zugänglicher Name
+ # @param string|null triggerLabel Text des Auslösers; ohne Wert kein Auslöser
+ # @param string      triggerVariant Button-Variante (Standard: outline)
+ # @param string      size         md | lg (Standard: md)
+ #}
+
+{%- set titleId = id ~ '-title' -%}
+
+<div class="dialog-root" x-data="dialog">
+    {% if triggerLabel ?? null %}
+        {% include '_components/ui/button/button.twig' with {
+            label: triggerLabel,
+            variant: triggerVariant ?? 'outline',
+            attributes: {
+                'x-on:click': 'open()',
+                'aria-haspopup': 'dialog',
+                'aria-controls': id,
+            },
+        } only %}
+    {% endif %}
+
+    <dialog
+        id="{{ id }}"
+        class="dialog dialog--{{ size ?? 'md' }}"
+        aria-labelledby="{{ titleId }}"
+        x-ref="dialog"
+        x-on:click="closeOnBackdrop($event)"
+        x-on:close="restoreFocus()"
+    >
+        <div class="dialog__header">
+            <h2 id="{{ titleId }}" class="dialog__title">{{ title }}</h2>
+            {% include '_components/ui/icon-button/icon-button.twig' with {
+                icon: 'close',
+                label: 'Close dialog'|t,
+                attributes: { 'x-on:click': 'close()' },
+            } only %}
+        </div>
+
+        <div class="dialog__body">
+            {% block body %}{% endblock %}
+        </div>
+
+        {% block footer %}{% endblock %}
+    </dialog>
+</div>

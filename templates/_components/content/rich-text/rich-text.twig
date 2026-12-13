@@ -1,0 +1,10 @@
+{#
+ # Rich Text – gestaltete Ausgabe von CKEditor-Inhalten.
+ #
+ # @param string      html  Bereinigtes HTML aus dem Rich-Text-Feld
+ # @param string|null class Zusätzliche Klassen, z. B. "measure"
+ #}
+
+{%- if html ?? null -%}
+    <div class="{{ ['rich-text', class ?? null]|filter|join(' ') }}">{{ html|raw }}</div>
+{%- endif -%}

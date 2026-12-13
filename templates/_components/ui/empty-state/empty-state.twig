@@ -1,0 +1,28 @@
+{#
+ # Leerzustand – Hinweis, wenn keine Inhalte vorhanden sind.
+ #
+ # @param string      title  Überschrift
+ # @param string|null text   Erklärung
+ # @param string      icon   Icon-Name (Standard: inbox)
+ # @param array|null  action Button-Parameter, z. B. { label: '…', url: '…' }
+ # @param string      headingLevel h2–h4 (Standard: h2)
+ #}
+
+{%- set headingTag = headingLevel ?? 'h2' -%}
+
+<div class="empty-state">
+    {% include '_components/ui/icon/icon.twig' with {
+        name: icon ?? 'inbox',
+        size: 'lg',
+        class: 'empty-state__icon',
+    } only %}
+    <{{ headingTag }} class="empty-state__title">{{ title }}</{{ headingTag }}>
+
+    {% if text ?? null %}
+        <p class="empty-state__text">{{ text }}</p>
+    {% endif %}
+
+    {% if action ?? null %}
+        {% include '_components/ui/button/button.twig' with action|merge({ variant: action.variant ?? 'outline' }) only %}
+    {% endif %}
+</div>

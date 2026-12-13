@@ -1,0 +1,48 @@
+/* Skeleton: dezente Platzhalterflächen mit optionalem Schimmer. */
+
+@layer components {
+    .skeleton {
+        --skeleton-color: var(--color-border);
+    }
+
+    .skeleton--text {
+        display: grid;
+        gap: 0.6em;
+    }
+
+    .skeleton__line,
+    .skeleton--block,
+    .skeleton--circle {
+        display: block;
+        border-radius: var(--radius-input);
+        background: var(--skeleton-color);
+    }
+
+    .skeleton__line {
+        block-size: 0.9em;
+    }
+
+    .skeleton__line:last-child:not(:first-child) {
+        inline-size: 60%;
+    }
+
+    .skeleton--circle {
+        inline-size: 3rem;
+        block-size: 3rem;
+        border-radius: 50%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .skeleton__line,
+        .skeleton--block,
+        .skeleton--circle {
+            animation: skeleton-fade 1.4s ease-in-out infinite;
+        }
+    }
+
+    @keyframes skeleton-fade {
+        50% {
+            opacity: 0.5;
+        }
+    }
+}
