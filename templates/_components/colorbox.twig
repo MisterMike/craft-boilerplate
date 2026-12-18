@@ -1,0 +1,24 @@
+{#
+ # Matrix-Block colorbox: Felder und Darstellung direkt im Template.
+ #
+ # @param Entry component Matrix-Eintrag mit eager geladenen Assets
+ #}
+
+{%- set color = component.colorboxColor.value ?? 'neutral' -%}
+{%- set color = color in ['neutral', 'primary', 'contrast'] ? color : 'neutral' -%}
+{%- set html = component.boxText ?? null -%}
+{%- set iconSvg = component.boxIcon ? component.boxIcon.svg : null -%}
+
+{% if html %}
+    <div class="wrapper">
+        <div class="colorbox colorbox--{{ color }}">
+            {% if iconSvg %}
+                <span class="colorbox__icon" aria-hidden="true">
+                    {{- svg(iconSvg)|attr({ 'aria-hidden': 'true', focusable: 'false' }) -}}
+                </span>
+            {% endif %}
+
+            {% include '_components/content/rich-text/rich-text.twig' with { html: html ?? null } only %}
+        </div>
+    </div>
+{% endif %}

@@ -15,7 +15,7 @@
 
 {% block content %}
     {% if entry.contentMatrix.exists() %}
-        {% include '_partials/content-blocks.twig' with { entry: entry } only %}
+        {% include '_routers/matrix.twig' with { entry: entry } only %}
     {% else %}
         {% include '_partials/first-run.twig' only %}
     {% endif %}

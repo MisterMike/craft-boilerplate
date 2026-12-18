@@ -1,0 +1,29 @@
+{#
+ # Matrix-Block image: Felder und Darstellung direkt im Template.
+ #
+ # @param Entry component Matrix-Eintrag mit eager geladenen Assets
+ #}
+
+{%- set image = component.imageAsset.one() -%}
+{%- set caption = component.imageCaption ?? null -%}
+{%- set fit = (component.imageTransformSettings.value ?? 'crop') == 'fit' -%}
+{%- set profile = fit ? 'full' : 'content' -%}
+{%- set mode = fit ? 'fit' : 'crop' -%}
+{%- set narrow = component.isNarrow ?? false -%}
+
+<div class="wrapper">
+    {% if image %}
+        <figure {{ attr({ class: ['figure', (narrow ?? false) ? 'figure--narrow'] }) }}>
+            {% include '_components/media/image/image.twig' with {
+                image: image,
+                profile: profile ?? 'content',
+                mode: mode ?? null,
+                sizes: (narrow ?? false) ? '(min-width: 48rem) 48rem, 100vw' : null,
+            } only %}
+
+            {% if caption ?? null %}
+                <figcaption class="figure__caption">{{ caption }}</figcaption>
+            {% endif %}
+        </figure>
+    {% endif %}
+</div>

@@ -1,27 +1,27 @@
 {#
- # Styleguide: Zuordnung der Matrix-Blöcke zu Adaptern und UI-Komponenten.
+ # Styleguide: direkte Matrix-Templates und ihre Felder.
  # Die Darstellung mit echten Craft-Daten prüft der Integrationstest.
  #
  # @param array samples Beispieldaten
  #}
 
 {% set mapping = [
-    ['image', 'imageAsset, imageCaption, akzent, imageTransformSettings, isNarrow', 'media/figure'],
-    ['text', 'headline, richText, akzent', 'content/rich-text'],
-    ['textImage', 'image, richText, reverse, akzent', 'content/media-text'],
-    ['callToAction', 'headline, text, assetSingle, buttonLink, buttonText, akzent', 'content/call-to-action'],
-    ['infobox', 'boxTitle, boxText, boxTyp, akzent', 'ui/alert'],
-    ['imageGallery', 'galleryImages', 'media/gallery'],
-    ['imageSlider', 'akzent, sliderImages', 'media/slider'],
-    ['colorbox', 'boxText, boxIcon, colorboxColor', 'content/colorbox'],
-    ['downloads', 'downloadItems', 'content/download-list'],
+    ['image', 'imageAsset, imageCaption, akzent, imageTransformSettings, isNarrow', 'image.twig'],
+    ['text', 'headline, richText, akzent', 'text.twig'],
+    ['textImage', 'image, richText, reverse, akzent', 'text-image.twig'],
+    ['callToAction', 'headline, text, assetSingle, buttonLink, buttonText, akzent', 'call-to-action.twig'],
+    ['infobox', 'boxTitle, boxText, boxTyp, akzent', 'infobox.twig'],
+    ['imageGallery', 'galleryImages', 'image-gallery.twig'],
+    ['imageSlider', 'akzent, sliderImages', 'image-slider.twig'],
+    ['colorbox', 'boxText, boxIcon, colorboxColor', 'colorbox.twig'],
+    ['downloads', 'downloadItems', 'downloads.twig'],
 ] %}
 
-<p class="measure">Matrix-Einträge werden in <code>templates/_matrix/content-matrix.twig</code> über eine feste Zuordnung an Adapter in <code>templates/_matrix/blocks/</code> übergeben. Die Adapter lösen die Felder auf und rufen die UI-Komponenten auf. Unbekannte Blocktypen werden übersprungen und nur in der Entwicklung gemeldet.</p>
+<p class="measure">Matrix-Einträge laden direkt <code>templates/_components/&lt;typ-handle-in-kebab-case&gt;.twig</code>, zum Beispiel <code>call-to-action.twig</code> für <code>callToAction</code>. Jedes Template erhält den Eintrag als <code>component</code> und enthält Felder und Markup. Neue Blöcke benötigen nur ein passendes Template, keine Zuordnung und keinen Adapter. Fehlt das Template, greift <code>default.twig</code>: In der Entwicklung erscheint ein Hinweis, sonst keine Ausgabe.</p>
 
 {% include '_components/content/table/table.twig' with {
     caption: 'Matrix-Blöcke, Feld-Handles und Komponenten',
-    headers: ['Blocktyp', 'Feld-Handles', 'Komponente'],
+    headers: ['Blocktyp', 'Feld-Handles', 'Template in _components/'],
     rows: mapping,
     rowHeaders: true,
 } only %}

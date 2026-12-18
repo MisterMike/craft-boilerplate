@@ -1,0 +1,7 @@
+{# Wählt die Seitenvorlage anhand der Sektion und des Eintragstyps. #}
+{% include [
+    '_pages/' ~ entry.section.handle|kebab ~ '/' ~ entry.type|kebab ~ '.twig',
+    '_pages/' ~ entry.type|kebab ~ '.twig',
+    '_pages/' ~ entry.section.handle|kebab ~ '/default.twig',
+    '_pages/default.twig'
+] %}

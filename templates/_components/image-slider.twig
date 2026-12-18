@@ -1,0 +1,49 @@
+{#
+ # Matrix-Block image-slider: Felder und Darstellung direkt im Template.
+ #
+ # @param Entry component Matrix-Eintrag mit eager geladenen Assets
+ #}
+
+{%- set images = component.sliderImages.all()|filter(asset => asset.kind == 'image') -%}
+
+<div class="wrapper">
+    {%- set label = 'Image slider'|t -%}
+
+    {% if images is not empty %}
+        <section class="slider" aria-roledescription="carousel" aria-label="{{ label }}" x-data="slider">
+            <div
+                class="slider__track"
+                x-ref="track"
+                x-on:scroll.passive.debounce.100ms="updateCurrent()"
+                tabindex="0"
+                aria-label="{{ label }}"
+            >
+                {% for image in images %}
+                    <div class="slider__slide" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} / {{ images|length }}">
+                        {% include '_components/media/image/image.twig' with {
+                            image: image,
+                            profile: 'content',
+                            sizes: '(min-width: 76rem) 76rem, 100vw',
+                        } only %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="slider__controls" x-cloak>
+                {% include '_components/ui/icon-button/icon-button.twig' with {
+                    icon: 'chevron-left',
+                    label: 'Previous image'|t,
+                    variant: 'outline',
+                    attributes: { 'x-on:click': 'go(current - 1)', 'x-bind:disabled': 'current === 0' },
+                } only %}
+                <p class="slider__status" aria-live="polite" x-text="(current + 1) + ' / ' + total"></p>
+                {% include '_components/ui/icon-button/icon-button.twig' with {
+                    icon: 'chevron-right',
+                    label: 'Next image'|t,
+                    variant: 'outline',
+                    attributes: { 'x-on:click': 'go(current + 1)', 'x-bind:disabled': 'current === total - 1' },
+                } only %}
+            </div>
+        </section>
+    {% endif %}
+</div>

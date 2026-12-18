@@ -1,0 +1,17 @@
+{#
+ # Matrix-Block Text mit optionalem Titel und formatiertem Inhalt.
+ #
+ # @param Entry component Matrix-Eintrag vom Typ text
+ #}
+
+<div class="wrapper">
+    <div class="measure stack">
+        {% if component.headline ?? null %}
+            <h2>{{ component.headline }}</h2>
+        {% endif %}
+
+        {% if component.richText ?? null %}
+            <div class="rich-text">{{ component.richText }}</div>
+        {% endif %}
+    </div>
+</div>

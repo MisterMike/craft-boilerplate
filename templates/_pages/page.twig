@@ -25,7 +25,7 @@
 {% endblock %}
 
 {% block content %}
-    {% include '_partials/content-blocks.twig' with { entry: entry } only %}
+    {% include '_routers/matrix.twig' with { entry: entry } only %}
 
     {% if childPages is not empty %}
         <section class="section">

@@ -1,0 +1,23 @@
+{#
+ # Matrix-Block text-image: Felder und Darstellung direkt im Template.
+ #
+ # @param Entry component Matrix-Eintrag mit eager geladenen Assets
+ #}
+
+{%- set image = component.image.one() -%}
+{%- set html = component.richText ?? null -%}
+{%- set reverse = component.reverse ?? false -%}
+
+<div class="wrapper">
+    <div {{ attr({ class: ['split', 'media-text', (reverse ?? false) ? 'split--reverse'] }) }}>
+        <div class="split__inner">
+            {% if image %}
+                <div class="media-text__media">
+                    {% include '_components/media/image/image.twig' with { image: image, profile: 'content' } only %}
+                </div>
+            {% endif %}
+
+            {% include '_components/content/rich-text/rich-text.twig' with { html: html ?? null } only %}
+        </div>
+    </div>
+</div>

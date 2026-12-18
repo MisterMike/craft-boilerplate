@@ -1,0 +1,30 @@
+{#
+ # Matrix-Block downloads: Felder und Darstellung direkt im Template.
+ #
+ # @param Entry component Matrix-Eintrag mit eager geladenen Assets
+ #}
+
+{%- set items = component.downloadItems.all() -%}
+
+<div class="wrapper">
+    <div class="measure">
+        {% if items is not empty %}
+            <div class="download-list stack stack--s">
+                <ul class="download-list__items" role="list">
+                    {% for item in items %}
+                        <li>
+                            <a class="download-list__link" href="{{ item.url }}" download>
+                                {% include '_components/ui/icon/icon.twig' with { name: 'file', class: 'download-list__icon' } only %}
+                                <span class="download-list__name">{{ item.title }}</span>
+                                <span class="download-list__meta">
+                                    {{- [item.extension|upper, item.size ? item.size|filesize]|filter|join(', ') -}}
+                                </span>
+                                {% include '_components/ui/icon/icon.twig' with { name: 'download' } only %}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+</div>

@@ -1,0 +1,15 @@
+{#
+ # Meldet fehlende Block-Templates nur in der Entwicklungsumgebung.
+ #
+ # @param Entry component Matrix-Eintrag ohne passendes Template
+ #}
+
+{% if craft.app.config.general.devMode %}
+    <div class="wrapper">
+        {% include '_components/ui/alert/alert.twig' with {
+            variant: 'warning',
+            title: 'Unknown block type'|t,
+            text: component.type.handle|e,
+        } only %}
+    </div>
+{% endif %}

@@ -1,0 +1,52 @@
+{#
+ # Rendert Matrix-Blöcke direkt über ihren Typ-Handle in kebab-case.
+ # Fehlt das Template, übernimmt _components/default.twig.
+ #
+ # @param Entry entry Eintrag mit dem Feld contentMatrix
+ #}
+
+{#- Assets für alle Blöcke gebündelt laden, um Einzelabfragen in der Schleife zu vermeiden -#}
+{%- set blocks = entry.contentMatrix
+    .with([
+        'imageAsset',
+        'image',
+        'assetSingle',
+        'galleryImages',
+        'sliderImages',
+        'downloadItems',
+    ])
+    .all() -%}
+
+{#- Akzent-Optionen mit Farbregel in theme.css; unbekannte Werte bleiben neutral -#}
+{%- set accents = ['subtle', 'strong', 'brand'] -%}
+{%- set previousAccent = null -%}
+
+{% for component in blocks %}
+    {%- set handle = component.type.handle -%}
+    {%- set accent = component.akzent.value ?? null -%}
+    {%- set accent = accent in accents ? accent : null -%}
+
+    {#- Leere Fallbacks erzeugen in Produktion keinen Abschnitt -#}
+    {% set content %}
+        {% include ['_components/' ~ handle|kebab ~ '.twig', '_components/default.twig'] with {
+            component: component,
+        } only %}
+    {% endset %}
+
+    {% if content|trim %}
+        <section {{ attr({
+            class: [
+                'section',
+                'matrix-block',
+                'matrix-block--' ~ handle|kebab,
+                not loop.first and accent == previousAccent ? 'section--joined' : null,
+            ],
+            'data-block': handle,
+            'data-accent': accent,
+        }) }}>
+            {{ content }}
+        </section>
+
+        {%- set previousAccent = accent -%}
+    {% endif %}
+{% endfor %}

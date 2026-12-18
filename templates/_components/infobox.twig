@@ -1,0 +1,38 @@
+{#
+ # Matrix-Block infobox: Felder und Darstellung direkt im Template.
+ #
+ # @param Entry component Matrix-Eintrag mit eager geladenen Assets
+ #}
+
+{%- set variant = component.boxTyp.value ?? 'info' -%}
+{%- set variant = variant in ['info', 'success', 'warning', 'danger'] ? variant : 'info' -%}
+{%- set title = component.boxTitle ?? null -%}
+{%- set text = component.boxText ?? null -%}
+
+{% if text %}
+    <div class="wrapper">
+        <div class="measure">
+            {%- set icons = {
+                info: 'info',
+                success: 'check-circle',
+                warning: 'alert-triangle',
+                danger: 'x-circle',
+            } -%}
+            <div {{ attr({
+                class: ['alert', 'alert--' ~ variant],
+            }) }}>
+                {% include '_components/ui/icon/icon.twig' with {
+                    name: icons[variant],
+                    class: 'alert__icon',
+                } only %}
+
+                <div class="alert__body">
+                    {% if title ?? null %}
+                        <h2 class="alert__title">{{ title }}</h2>
+                    {% endif %}
+                    <div class="alert__text">{{ text|raw }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}

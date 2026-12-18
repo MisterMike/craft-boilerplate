@@ -1,0 +1,42 @@
+{#
+ # Matrix-Block call-to-action: Felder und Darstellung direkt im Template.
+ #
+ # @param Entry component Matrix-Eintrag mit eager geladenen Assets
+ #}
+
+{%- set headline = component.headline -%}
+{%- set text = component.text ?? null -%}
+{%- set image = component.assetSingle.one() -%}
+{%- set link = component.buttonLink ?? null -%}
+{%- set url = link ? link.url : null -%}
+{%- set external = link ? link.target == '_blank' : false -%}
+{%- set buttonText = component.buttonText ?? null -%}
+
+<div class="wrapper">
+    <div {{ attr({ class: ['cta', image ? 'cta--with-image'] }) }}>
+        {% if image %}
+            <div class="cta__media">
+                {% include '_components/media/image/image.twig' with { image: image, profile: 'card' } only %}
+            </div>
+        {% endif %}
+
+        <div class="cta__body stack">
+            <h2 class="cta__title">{{ headline }}</h2>
+
+            {% if text ?? null %}
+                <p class="cta__text">{{ text|nl2br }}</p>
+            {% endif %}
+
+            {% if url ?? null %}
+                <div>
+                    {% include '_components/ui/button/button.twig' with {
+                        label: (buttonText ?? null)|default('Learn more'|t),
+                        url: url,
+                        icon: 'arrow-right',
+                        external: external ?? false,
+                    } only %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
