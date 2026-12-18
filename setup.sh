@@ -19,6 +19,34 @@ source scripts/setup/env.sh
 
 NONINTERACTIVE="${SETUP_NONINTERACTIVE:-0}"
 
+# Hilfe und Argumente funktionieren auch ohne installierte Containerwerkzeuge.
+case "${1:-}" in
+    -h|--help)
+        cat <<'HELP'
+Aufruf: ./init.sh [--non-interactive]
+
+Startet DDEV, installiert Abhängigkeiten und Craft und baut das Frontend.
+Vorhandene Umgebungswerte, Schlüssel und Inhalte bleiben erhalten.
+
+Optionen:
+    --non-interactive   Standardwerte und SETUP_*-Variablen ohne Rückfragen nutzen
+    -h, --help          Diese Hilfe anzeigen
+
+Projektdaten: SETUP_PROJECT_NAME, SETUP_HANDLE, SETUP_DOMAIN,
+             SETUP_LANGUAGE, SETUP_TIMEZONE
+Neue Installation: SETUP_ADMIN_EMAIL, SETUP_ADMIN_USER, SETUP_ADMIN_PASSWORD
+Das Admin-Passwort muss mindestens 8 Zeichen lang sein.
+HELP
+        exit 0
+        ;;
+    --non-interactive)
+        NONINTERACTIVE=1
+        shift
+        ;;
+esac
+
+[ "$#" -eq 0 ] || { printf 'Unbekanntes Argument: %s\n' "$1" >&2; exit 1; }
+
 # Ausgabe
 step() { printf '\n\033[1m==> %s\033[0m\n' "$1"; }
 info() { printf '    %s\n' "$1"; }
@@ -35,7 +63,8 @@ ask() {
         return
     fi
 
-    read -r -p "    ${prompt} [${default}]: " answer </dev/tty
+    read -r -p "    ${prompt} [${default}]: " answer </dev/tty \
+        || fail "Keine Terminaleingabe möglich. Für Automatisierung --non-interactive verwenden."
     printf '%s' "${answer:-$default}"
 }
 
@@ -45,14 +74,15 @@ ask_password() {
 
     if [ "$NONINTERACTIVE" = "1" ]; then
         [ -n "${SETUP_ADMIN_PASSWORD:-}" ] || fail "SETUP_ADMIN_PASSWORD fehlt."
+        [ "${#SETUP_ADMIN_PASSWORD}" -ge 8 ] || fail "Das Admin-Passwort muss mindestens 8 Zeichen lang sein."
         printf '%s' "$SETUP_ADMIN_PASSWORD"
         return
     fi
 
     while true; do
-        read -r -s -p "    Admin-Passwort (mind. 8 Zeichen): " first </dev/tty
+        read -r -s -p "    Admin-Passwort (mind. 8 Zeichen): " first </dev/tty || fail "Passworteingabe abgebrochen."
         printf '\n' >&2
-        read -r -s -p "    Passwort wiederholen: " second </dev/tty
+        read -r -s -p "    Passwort wiederholen: " second </dev/tty || fail "Passworteingabe abgebrochen."
         printf '\n' >&2
 
         if [ "${#first}" -lt 8 ]; then
@@ -72,6 +102,8 @@ craft() { ddev exec php craft "$@"; }
 step "Voraussetzungen prüfen"
 
 command -v ddev >/dev/null || fail "DDEV ist nicht installiert: https://ddev.readthedocs.io"
+command -v docker >/dev/null || fail "Die Docker-CLI fehlt. Bitte eine Containerumgebung installieren."
+command -v curl >/dev/null || fail "curl ist nicht installiert."
 docker info >/dev/null 2>&1 || fail "Die Containerumgebung (z. B. Docker, OrbStack) läuft nicht."
 info "DDEV $(ddev --version | awk '{print $3}') gefunden."
 
@@ -100,14 +132,20 @@ else
 
     # DDEV-Konfiguration nur bei Abweichungen anpassen
     ddev_args=()
-    [ "$handle" != "$current_name" ] && ddev_args+=("--project-name=${handle}")
+    if [ "$handle" != "$current_name" ]; then
+        # DDEV bindet den Projektpfad an den bisherigen Namen. Nur die lokale
+        # Registrierung lösen; Datenvolumes des alten Namens bleiben erhalten.
+        info "DDEV-Registrierung für ${current_name} vor der Umbenennung lösen."
+        ddev stop --unlist
+        ddev_args+=("--project-name=${handle}")
+    fi
     [ "$domain" != "${handle}.ddev.site" ] && ddev_args+=("--additional-fqdns=${domain}")
     ddev_args+=("--timezone=${timezone}")
     ddev config "${ddev_args[@]}" >/dev/null
 
     # .env aus der Vorlage erzeugen
-    cp .env.example .env
-    for key in CRAFT_SYSTEM_NAME CRAFT_SITE_NAME CRAFT_SITE_LANGUAGE CRAFT_TIMEZONE PRIMARY_SITE_URL VITE_DEV_SERVER_PUBLIC; do
+    (umask 077; cp .env.example .env)
+    for key in CRAFT_SYSTEM_NAME CRAFT_SITE_NAME CRAFT_SITE_LANGUAGE CRAFT_TIMEZONE PRIMARY_SITE_URL; do
         awk -v key="$key" -F= '$1 != key' .env > .env.tmp && cat .env.tmp > .env && rm -f .env.tmp
     done
     env_set_default CRAFT_SYSTEM_NAME "$project_name"
@@ -115,12 +153,16 @@ else
     env_set_default CRAFT_SITE_LANGUAGE "$language"
     env_set_default CRAFT_TIMEZONE "$timezone"
     env_set_default PRIMARY_SITE_URL "https://${domain}"
-    env_set_default VITE_DEV_SERVER_PUBLIC "https://${domain}:5173"
     info ".env erstellt."
 fi
 
 site_url="$(env_get PRIMARY_SITE_URL)"
 [ -n "$site_url" ] || fail "PRIMARY_SITE_URL fehlt in .env."
+
+# Der Tabellencheck und alle Craft-Befehle müssen dieselbe lokale Datenbank verwenden.
+[ "$(env_get CRAFT_ENVIRONMENT)" = "dev" ] || fail "Init ist nur für CRAFT_ENVIRONMENT=dev vorgesehen."
+[ "$(env_get CRAFT_DB_SERVER)" = "db" ] && [ "$(env_get CRAFT_DB_DATABASE)" = "db" ] \
+    || fail "Init benötigt die lokale DDEV-Datenbank (CRAFT_DB_SERVER=db, CRAFT_DB_DATABASE=db)."
 
 # ---------------------------------------------------------------------------
 step "DDEV starten"
@@ -131,8 +173,8 @@ info "Projekt $(awk -F': ' '/^name:/ {print $2}' .ddev/config.yaml) läuft."
 # ---------------------------------------------------------------------------
 step "Abhängigkeiten installieren"
 
-ddev composer install --no-interaction --no-progress 2>&1 | tail -n 1
-ddev npm ci --no-audit --no-fund 2>&1 | tail -n 1
+ddev composer install --no-interaction --no-progress
+ddev npm ci --no-audit --no-fund
 
 # ---------------------------------------------------------------------------
 step "Schlüssel und Verzeichnisse"
@@ -151,7 +193,7 @@ step "Craft installieren"
 
 if craft install/check >/dev/null 2>&1; then
     info "Craft ist bereits installiert. Ausstehende Migrationen und Project Config werden angewendet."
-    craft up --interactive=0 2>&1 | tail -n 2
+    craft up --interactive=0
 else
     table_count="$(ddev mysql -N -e 'SHOW TABLES' 2>/dev/null | wc -l | tr -d ' ')"
 
@@ -165,8 +207,7 @@ else
     admin_password="$(ask_password)"
 
     # Passwort nur über stdin an den Container übergeben
-    printf '%s\n' "$admin_password" | ddev exec bash scripts/setup/craft-install.sh "$admin_email" "$admin_user" 2>&1 \
-        | grep -E 'installed|übersprungen|rror' || true
+    printf '%s\n' "$admin_password" | ddev exec bash scripts/setup/craft-install.sh "$admin_email" "$admin_user"
     unset admin_password
 
     craft install/check >/dev/null 2>&1 || fail "Die Craft-Installation ist fehlgeschlagen."
@@ -176,8 +217,9 @@ fi
 # ---------------------------------------------------------------------------
 step "Frontend bauen"
 
-ddev npm run build 2>&1 | grep -E 'built in|error' || true
-[ -f web/dist/.vite/manifest.json ] || fail "Build fehlgeschlagen: Manifest fehlt."
+ddev npm run check
+ddev npm run build
+ddev exec node scripts/check-build.js frontend/js/styleguide.js
 
 # ---------------------------------------------------------------------------
 step "Smoke-Test"
@@ -188,7 +230,7 @@ check_url() {
     local expected="$2"
     local status
 
-    status="$(curl -sk -o /dev/null -w '%{http_code}' "$url" || true)"
+    status="$(curl -sk --connect-timeout 5 --max-time 30 -o /dev/null -w '%{http_code}' "$url" || true)"
 
     if [ "$status" = "$expected" ]; then
         info "OK   ${status}  ${url}"
@@ -204,7 +246,7 @@ check_url "${site_url}/admin/login" 200
 check_url "${site_url}/setup-smoke-test-404" 404
 
 # Erreichbarkeit aus dem PHP-Container prüfen
-if ddev exec curl -sk -o /dev/null -w '%{http_code}' "${site_url}/" | grep -q 200; then
+if [ "$(ddev exec curl -sk --connect-timeout 5 --max-time 30 -o /dev/null -w '%{http_code}' "${site_url}/")" = "200" ]; then
     info "OK   200  ${site_url}/ (aus dem Web-Container)"
 else
     info "FEHL Startseite aus dem Web-Container nicht erreichbar"

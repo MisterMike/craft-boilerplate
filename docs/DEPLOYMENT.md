@@ -168,15 +168,14 @@ Mit `CLEAR_CP_RESOURCES=true` leert der Workflow nach `clear-caches/all` den Inh
 
 `.env` auf dem Server aus `.env.example` anlegen und anpassen:
 
-| Variable                               | Staging                  | Produktion               |
-| -------------------------------------- | ------------------------ | ------------------------ |
-| `CRAFT_ENVIRONMENT`                    | `staging`                | `production`             |
-| `CRAFT_DEV_MODE`                       | `false`                  | `false`                  |
-| `CRAFT_ALLOW_ADMIN_CHANGES`            | `false`                  | `false`                  |
-| `CRAFT_DISALLOW_ROBOTS`                | `true`                   | `false`                  |
-| `PRIMARY_SITE_URL`                     | Staging-URL              | Live-URL                 |
-| `CRAFT_DB_*`                           | Zugangsdaten des Hosters | Zugangsdaten des Hosters |
-| `VITE_DEV_SERVER_PUBLIC` / `_INTERNAL` | leer                     | leer                     |
+| Variable                    | Staging                  | Produktion               |
+| --------------------------- | ------------------------ | ------------------------ |
+| `CRAFT_ENVIRONMENT`         | `staging`                | `production`             |
+| `CRAFT_DEV_MODE`            | `false`                  | `false`                  |
+| `CRAFT_ALLOW_ADMIN_CHANGES` | `false`                  | `false`                  |
+| `CRAFT_DISALLOW_ROBOTS`     | `true`                   | `false`                  |
+| `PRIMARY_SITE_URL`          | Staging-URL              | Live-URL                 |
+| `CRAFT_DB_*`                | Zugangsdaten des Hosters | Zugangsdaten des Hosters |
 
 - `CRAFT_APP_ID` und `CRAFT_SECURITY_KEY` pro Umgebung einmalig erzeugen und danach nie mehr ändern. Ein neuer Security Key macht verschlüsselte Daten und Sitzungen ungültig.
 - Ausserhalb von `dev` gilt: Styleguide-Route nicht registriert (404), kein Devserver, keine Updates über das Control Panel, keine Strukturänderungen im Control Panel.

@@ -81,7 +81,6 @@ jobs:
             -e "s|^CRAFT_DB_USER=.*|CRAFT_DB_USER=craft|" \
             -e "s|^CRAFT_DB_PASSWORD=.*|CRAFT_DB_PASSWORD=craft|" \
             -e "s|^PRIMARY_SITE_URL=.*|PRIMARY_SITE_URL=${BASE_URL}|" \
-            -e "s|^VITE_DEV_SERVER_PUBLIC=.*|VITE_DEV_SERVER_PUBLIC=|" \
             .env
           php craft setup/app-id > /dev/null
           php craft setup/keys > /dev/null

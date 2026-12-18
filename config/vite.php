@@ -14,10 +14,10 @@ use craft\helpers\App;
 $isDev = App::env('CRAFT_ENVIRONMENT') === 'dev';
 
 return [
-    'useDevServer' => $isDev && (bool) App::env('VITE_DEV_SERVER_PUBLIC'),
+    'useDevServer' => $isDev,
     'checkDevServer' => $isDev,
-    'devServerPublic' => App::env('VITE_DEV_SERVER_PUBLIC') ?: '',
-    'devServerInternal' => App::env('VITE_DEV_SERVER_INTERNAL') ?: '',
+    'devServerPublic' => $isDev ? rtrim(App::env('PRIMARY_SITE_URL') ?: '', '/') . ':5173' : '',
+    'devServerInternal' => $isDev ? 'http://localhost:5173' : '',
     'manifestPath' => '@webroot/dist/.vite/manifest.json',
     'serverPublic' => '@web/dist/',
     'errorEntry' => '',

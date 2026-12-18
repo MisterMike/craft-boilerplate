@@ -75,12 +75,16 @@
 /scripts/setup/
 /scripts/vite/
 /setup.sh
+/init.sh
 
 # Dokumentation und Agentenanweisungen
 /docs/
 /README.md
 /CHANGELOG.md
 /AGENTS.md
+/PRODUCT.md
+/DESIGN.md
+/.impeccable/
 /CLAUDE.md
 /CODEX-PROMPT.md
 /project.zip
